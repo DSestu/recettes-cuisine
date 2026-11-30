@@ -1,0 +1,87 @@
+# Steps for _recipes/creme_de_champignons_pancetta.md — schema: scripts/validate_steps.py
+source_hash: 8215f2cea43d
+steps:
+  - id: s1
+    label: "faire tremper les cèpes"
+    detail: "30 min"
+    inputs:
+      - line: "15 g de cèpes séchés"
+      - line: "250 ml d'eau bouillante"
+    technique: tremper
+    duration: 30
+  - id: s2
+    label: "égoutter, hacher"
+    inputs: [s1]
+    technique: egoutter
+    duration: 5
+  - id: s3
+    label: "faire revenir"
+    inputs:
+      - line: "45 g de beurre"
+      - line: "1 oignon jaune (150 g) grossièrement haché"
+      - line: "1 petit poireau (200 g) émincé"
+    technique: revenir
+    duration: 5
+  - id: s4
+    label: "ajouter les champignons"
+    detail: "10 min, jusqu'à évaporation"
+    inputs:
+      - s3
+      - line: "250 g de champignons de Paris grossièrement émincés"
+    technique: sauter
+    duration: 10
+  - id: s5
+    label: "verser le vin, réduire"
+    detail: "de moitié, 5 min"
+    inputs:
+      - s4
+      - line: "80 ml de vin blanc sec"
+    technique: reduire
+    duration: 5
+  - id: s6
+    label: "ajouter le bouillon"
+    detail: "avec la pomme de terre, puis 10 min"
+    inputs:
+      - s5
+      - line: "750 ml de bouillon de poulet"
+      - line: "1 grosse pomme de terre (300 g) grossièrement hachée"
+    technique: mijoter
+    duration: 15
+  - id: s7
+    label: "laisser refroidir"
+    detail: "15 min hors du feu"
+    inputs: [s6]
+    technique: refroidir
+    duration: 15
+  - id: s8
+    label: "mixer en plusieurs fois"
+    inputs: [s7]
+    technique: mixer
+    duration: 5
+  - id: s9
+    label: "ajouter la crème, réchauffer"
+    inputs:
+      - s8
+      - line: "300 ml de crème liquide"
+    technique: chauffer
+    duration: 5
+  - id: s10
+    label: "incorporer l'estragon"
+    detail: "hors du feu"
+    inputs:
+      - s9
+      - line: "2 c. à s. d'estragon grossièrement ciselé"
+    technique: incorporer
+    duration: 1
+  - id: s11
+    label: "faire frire la pancetta"
+    inputs:
+      - line: "6 tranches de pancetta (100 g)"
+    technique: frire
+    duration: 5
+  - id: s12
+    label: "dresser, garnir"
+    detail: "cèpes et pancetta émiettée"
+    inputs: [s10, s2, s11]
+    technique: dresser
+    duration: 3

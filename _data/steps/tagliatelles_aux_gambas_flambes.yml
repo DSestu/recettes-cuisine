@@ -1,0 +1,114 @@
+# Steps for _recipes/tagliatelles_aux_gambas_flambes.md — schema: scripts/validate_steps.py
+source_hash: 396c7e6db6b1
+steps:
+  - id: s1
+    label: "décortiquer, fendre, sécher"
+    detail: "garder la queue, retirer le boyau"
+    inputs:
+      - line: "28 gambas crues"
+    technique: couper
+    duration: 10
+  - id: s2
+    label: "couper en quartiers"
+    inputs:
+      - line: "250 g de tomates cocktail"
+    technique: couper
+    duration: 2
+  - id: s3
+    label: "effeuiller, hacher"
+    inputs:
+      - line: "1 botte de coriandre"
+    technique: hacher
+    duration: 3
+  - id: s4
+    label: "peler, hacher finement"
+    inputs:
+      - line: "3 gousses d'ail"
+    technique: hacher
+    duration: 2
+  - id: s5
+    label: "presser pour le jus"
+    inputs:
+      - line: "1 citron vert"
+    technique: ecraser
+    duration: 1
+  - id: s6
+    label: "cuire les tagliatelles"
+    detail: "eau salée, al dente"
+    inputs:
+      - line: "500 g de tagliatelles"
+      - { line: "Sel", part: eau }
+    technique: bouillir
+    duration: 10
+  - id: s7
+    label: "faire revenir les gambas"
+    detail: "5 min, sel, poivre, piment"
+    inputs:
+      - s1
+      - { line: "15 cl d'huile d'olive vierge extra", part: moitié }
+      - { line: "Sel", part: gambas }
+      - line: "Poivre du moulin"
+      - line: "1 c. à soupe de piment doux moulu"
+    technique: saisir
+    duration: 6
+  - id: s8
+    label: "flamber au whisky"
+    detail: "jusqu'à extinction"
+    inputs:
+      - s7
+      - line: "8 cl de whisky"
+    technique: flamber
+    duration: 2
+  - id: s9
+    label: "réduire, déglacer"
+    detail: "5 min, puis Worcestershire"
+    inputs:
+      - s8
+      - line: "3 c. à soupe de sauce Worcestershire"
+    technique: reduire
+    duration: 6
+  - id: s10
+    label: "ajouter l'ail, faire revenir"
+    detail: "2 min en remuant"
+    inputs: [s9, s4]
+    technique: revenir
+    duration: 2
+  - id: s11
+    label: "incorporer concentré, citron"
+    detail: "eau de cuisson, sauce onctueuse"
+    inputs:
+      - s10
+      - line: "1 c. à soupe de concentré de tomate"
+      - s5
+    technique: incorporer
+    duration: 3
+  - id: s12
+    label: "ajouter les tomates, réduire"
+    detail: "5 min"
+    inputs: [s11, s2]
+    technique: reduire
+    duration: 5
+  - id: s13
+    label: "ajouter les pâtes, mélanger"
+    detail: "avec le reste d'huile d'olive"
+    inputs:
+      - s12
+      - s6
+      - { line: "15 cl d'huile d'olive vierge extra", part: reste }
+    technique: melanger
+    duration: 3
+  - id: s14
+    label: "dresser en assiettes creuses"
+    detail: "répartir les gambas"
+    inputs: [s13]
+    technique: dresser
+    duration: 3
+  - id: s15
+    label: "parsemer coriandre, parmesan"
+    detail: "reste de parmesan à part"
+    inputs:
+      - s14
+      - s3
+      - line: "100 g de parmesan"
+    technique: saupoudrer
+    duration: 2

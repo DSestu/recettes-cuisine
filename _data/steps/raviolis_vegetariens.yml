@@ -1,0 +1,32 @@
+# Steps for _recipes/raviolis_vegetariens.md — schema: scripts/validate_steps.py
+source_hash: 4c5e53254032
+steps:
+  - id: s1
+    label: "mélanger les ingrédients farce"
+    inputs:
+      - line: "4 ciboules émincées"
+      - line: "1 gousse d'ail écrasée"
+      - line: "1 petite carotte (70 g) râpée"
+      - line: "40 g de chou chinois en fines lanières"
+      - line: "1 c. à s. de sauce hoisin"
+      - line: "1 c. à s. de feuilles de coriandre"
+      - line: "100 g de tofu ferme coupé finement"
+    technique: melanger
+    duration: 12
+  - id: s2
+    label: "garnir, badigeonner, plier"
+    detail: "1 c. de farce, bords pincés"
+    inputs:
+      - s1
+      - line: "32 disques de pâte à raviolis"
+      - line: "1 œuf légèrement battu"
+    technique: faconner
+    duration: 20
+  - id: s3
+    label: "frire, égoutter, servir"
+    detail: "par petites quantités"
+    inputs:
+      - s2
+      - line: "Huile végétale pour friture"
+    technique: frire
+    duration: 12

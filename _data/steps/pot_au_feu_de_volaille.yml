@@ -1,0 +1,69 @@
+# Steps for _recipes/pot_au_feu_de_volaille.md — schema: scripts/validate_steps.py
+source_hash: 0758da8c29b2
+steps:
+  - id: s1
+    label: "fariner le poulet"
+    detail: "farine, ½ sel, ½ poivre ; ôter l'excédent"
+    inputs:
+      - line: "4 cuisses de poulet, désossées et découpées en petits morceaux"
+      - line: "2 c. à s. de farine"
+      - { line: "1 c. à c. de sel fin", part: moitié }
+      - { line: "½ c. à c. de poivre noir du moulin", part: moitié }
+    technique: fariner
+    duration: 5
+  - id: s2
+    label: "faire dorer, réserver"
+    detail: "5 min, en plusieurs fois"
+    inputs:
+      - s1
+      - line: "2 c. à s. d'huile d'olive"
+    technique: dorer
+    duration: 8
+  - id: s3
+    label: "faire revenir"
+    detail: "jusqu'à oignon tendre"
+    inputs:
+      - line: "1 gros oignon haché"
+      - line: "2 gousses d'ail écrasées"
+    technique: revenir
+    duration: 5
+  - id: s4
+    label: "ajouter les légumes"
+    detail: "2 min, en mélangeant"
+    inputs:
+      - s3
+      - line: "250 g de patate douce, pelée et coupée en morceaux de 2 cm"
+      - line: "2 carottes coupées en rondelles"
+      - line: "2 branches de céleri nettoyées et émincées"
+    technique: revenir
+    duration: 4
+  - id: s5
+    label: "porter à ébullition"
+    detail: "en remuant, puis baisser le feu"
+    inputs:
+      - s4
+      - line: "2 bananes vertes, pelées et coupées en tranches"
+      - line: "50 g de lentilles corail"
+      - s2
+      - line: "1,5 litre de bouillon de poulet"
+      - { line: "1 c. à c. de sel fin", part: reste }
+      - { line: "½ c. à c. de poivre noir du moulin", part: reste }
+      - line: "1 c. à c. de sauce chili"
+      - line: "1 bouquet garni (thym, laurier, persil plat)"
+    technique: bouillir
+    active: true
+    duration: 5
+  - id: s6
+    label: "cuire à couvert"
+    detail: "15 min, feu doux"
+    inputs: [s5]
+    technique: mijoter
+    duration: 15
+  - id: s7
+    label: "ajouter les pâtes, cuire"
+    detail: "10 min à couvert, ôter le bouquet"
+    inputs:
+      - s6
+      - line: "150 g de pâtes (penne, macaronis, coquillettes…)"
+    technique: cuire
+    duration: 10

@@ -1,0 +1,36 @@
+# Steps for _recipes/salade_chou_rouge.md — schema: scripts/validate_steps.py
+source_hash: 5cde26f1ea21
+steps:
+  - id: s1
+    label: "effeuiller, ôter les côtes"
+    detail: "laver les feuilles"
+    inputs:
+      - line: "1 petit chou rouge"
+    technique: laver
+    duration: 8
+  - id: s2
+    label: "égoutter, tailler en julienne"
+    inputs: [s1]
+    technique: emincer
+    duration: 7
+  - id: s3
+    label: "ébouillanter, égoutter"
+    detail: "6 min"
+    inputs: [s2]
+    technique: blanchir
+    duration: 8
+  - id: s4
+    label: "mariner en couches"
+    detail: "marinade vinaigre, ail, laurier, 2 jours"
+    inputs: [s3]
+    technique: mariner
+    duration: 2880
+  - id: s5
+    label: "égoutter, assaisonner"
+    inputs:
+      - s4
+      - line: "3 cuillères à soupe d'huile d'olive"
+      - line: "Sel fin"
+      - line: "Poivre du moulin"
+    technique: assaisonner
+    duration: 3

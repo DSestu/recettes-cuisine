@@ -14,7 +14,7 @@ tags:
 - curry
 - poulet
 - beurre
-- oignons
+- oignon
 - ail
 - piment antillais
 - safran

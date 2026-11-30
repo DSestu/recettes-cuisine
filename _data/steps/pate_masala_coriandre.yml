@@ -1,0 +1,21 @@
+# Steps for _components/pate_masala_coriandre.md — schema: scripts/validate_steps.py
+source_hash: f0c02151ba5d
+steps:
+  - id: s1
+    label: "mixer en pommade"
+    inputs:
+      - line: "3 grosses poignées de feuilles de coriandre"
+      - line: "1 grosse poignée de feuilles de menthe"
+      - line: "2 c. à s. d'eau"
+      - line: "2 c. à c. d'huile de sésame"
+      - line: "2 gousses d'ail hachées"
+      - line: "2 c. à s. de vinaigre blanc"
+      - line: "1 c. à s. de gingembre frais haché"
+      - line: "1 c. à c. de curcuma moulu"
+      - line: "1 c. à c. de cumin moulu"
+      - line: "1 c. à c. de piment en poudre"
+      - line: "1 c. à c. de fenouil moulu"
+      - line: "½ c. à c. de cannelle"
+      - line: "1 c. à c. de sel"
+    technique: mixer
+    duration: 10

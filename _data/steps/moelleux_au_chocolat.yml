@@ -1,0 +1,66 @@
+# Steps for _recipes/moelleux_au_chocolat.md — schema: scripts/validate_steps.py
+source_hash: e0e9fac53ece
+steps:
+  - id: s0
+    label: "Préchauffer le four"
+    detail: "180 °C"
+    before: true
+    technique: prechauffer
+    duration: 10
+  - id: s00
+    label: "Beurrer un moule"
+    detail: "environ 30 cm de diamètre"
+    before: true
+    technique: beurrer
+    duration: 2
+  - id: s1
+    label: "faire fondre le chocolat"
+    detail: "au bain-marie"
+    inputs:
+      - line: "300 g de chocolat noir"
+    technique: fondre
+    duration: 8
+  - id: s2
+    label: "mélanger sucre et beurre"
+    inputs:
+      - line: "200 g de sucre"
+      - line: "200 g de beurre fondu"
+    technique: melanger
+    duration: 3
+  - id: s3
+    label: "séparer, ajouter les jaunes"
+    detail: "bien mélanger"
+    inputs:
+      - s2
+      - { line: "6 œufs", part: jaunes }
+    technique: ajouter
+    duration: 3
+  - id: s4
+    label: "ajouter le chocolat fondu"
+    inputs: [s3, s1]
+    technique: ajouter
+    duration: 2
+  - id: s5
+    label: "monter les blancs en neige"
+    detail: "bien ferme"
+    inputs:
+      - { line: "6 œufs", part: blancs }
+    technique: monter
+    duration: 5
+  - id: s6
+    label: "incorporer les blancs"
+    detail: "délicatement, à la spatule"
+    inputs: [s4, s5]
+    technique: incorporer
+    duration: 3
+  - id: s7
+    label: "verser dans le moule"
+    inputs: [s6]
+    technique: verser
+    duration: 2
+  - id: s8
+    label: "cuire 40 min"
+    detail: "180 °C"
+    inputs: [s7]
+    technique: cuire-four
+    duration: 40

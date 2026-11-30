@@ -1,0 +1,45 @@
+# Steps for _recipes/canard_glace_sauce_prunes.md — schema: scripts/validate_steps.py
+source_hash: 90866dcb5142
+steps:
+  - id: s0
+    label: "Préchauffer le four"
+    detail: "200 °C"
+    before: true
+    technique: prechauffer
+    duration: 15
+  - id: s1
+    label: "garnir, fermer, ficeler"
+    detail: "badiane, ail, gingembre"
+    inputs:
+      - line: "1 canard de 1,8 kg"
+      - line: "3 étoiles de badiane"
+      - line: "2 gousses d'ail pelées"
+      - line: "5 cm de gingembre frais, tranché"
+    technique: assembler
+    duration: 10
+  - id: s2
+    label: "rôtir sans couvrir"
+    detail: "30 min, eau dans le plat"
+    inputs:
+      - s1
+      - line: "500 ml d'eau"
+    technique: rotir
+    duration: 30
+  - id: s3
+    label: "badigeonner de sauce, rôtir"
+    detail: "30 min à 180 °C, ailes couvertes"
+    inputs: [s2]
+    technique: rotir
+    duration: 30
+  - id: s4
+    label: "arroser, rôtir en couvrant"
+    detail: "30 min à 160 °C"
+    inputs: [s3]
+    technique: rotir
+    duration: 30
+  - id: s5
+    label: "couper en morceaux, servir"
+    detail: "avec le reste de sauce"
+    inputs: [s4]
+    technique: servir
+    duration: 5

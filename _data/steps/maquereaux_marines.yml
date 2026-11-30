@@ -1,0 +1,43 @@
+# Steps for _recipes/maquereaux_marines.md — schema: scripts/validate_steps.py
+source_hash: cf59b96b1906
+steps:
+  - id: s1
+    label: "ranger dans un plat"
+    detail: "plat en terre allant au four"
+    inputs:
+      - line: "12 petits maquereaux vidés et nettoyés"
+    technique: dresser
+    duration: 5
+  - id: s2
+    label: "saler, poivrer"
+    inputs:
+      - s1
+      - line: "Sel"
+      - line: "Poivre du moulin"
+    technique: assaisonner
+    duration: 2
+  - id: s3
+    label: "verser la marinade chaude"
+    inputs: [s2]
+    technique: verser
+    duration: 2
+  - id: s4
+    label: "cuire au four"
+    detail: "8 à 10 min, 180 °C (th. 6)"
+    inputs: [s3]
+    technique: cuire-four
+    duration: 10
+  - id: s5
+    label: "laisser refroidir"
+    detail: "dans la marinade"
+    inputs: [s4]
+    technique: refroidir
+    duration: 60
+  - id: s6
+    label: "servir froid avec citron"
+    detail: "rondelle pelée à vif"
+    inputs:
+      - s5
+      - line: "Citron"
+    technique: servir
+    duration: 5

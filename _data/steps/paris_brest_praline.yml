@@ -1,0 +1,75 @@
+# Steps for _recipes/paris_brest_praline.md — schema: scripts/validate_steps.py
+source_hash: 78c64b4e8fb9
+steps:
+  - id: s0
+    label: "Préchauffer le four"
+    detail: "180 °C"
+    before: true
+    technique: prechauffer
+    duration: 15
+  - id: s1
+    label: "porter à ébullition"
+    detail: "avec 12,5 cl d'eau"
+    inputs:
+      - line: "12,5 cl de lait"
+      - line: "100 g de beurre coupé en cubes"
+      - line: "10 g de sucre"
+      - line: "Sel"
+    technique: bouillir
+    duration: 5
+  - id: s2
+    label: "ajouter la farine, mélanger"
+    detail: "hors du feu, d'un seul coup"
+    inputs:
+      - s1
+      - line: "150 g de farine"
+    technique: melanger
+    duration: 2
+  - id: s3
+    label: "dessécher la pâte"
+    detail: "feu doux, jusqu'à former une boule"
+    inputs: [s2]
+    technique: cuire
+    active: true
+    duration: 3
+  - id: s4
+    label: "laisser tiédir"
+    inputs: [s3]
+    technique: refroidir
+    duration: 10
+  - id: s5
+    label: "incorporer les œufs un à un"
+    inputs:
+      - s4
+      - line: "4 œufs"
+    technique: incorporer
+    duration: 8
+  - id: s6
+    label: "pocher la couronne"
+    detail: "cercle de 20 cm, 3 cordons"
+    inputs: [s5]
+    technique: faconner
+    duration: 10
+  - id: s7
+    label: "parsemer, enfourner"
+    detail: "40 min, uniformément dorée"
+    inputs:
+      - s6
+      - line: "40 g d'amandes effilées"
+      - line: "10 g de noisettes concassées"
+    technique: cuire-four
+    duration: 40
+  - id: s8
+    label: "laisser refroidir, couper en 2"
+    detail: "dans le four éteint"
+    inputs: [s7]
+    technique: refroidir
+    duration: 30
+  - id: s9
+    label: "garnir de crème, saupoudrer"
+    detail: "crème pralinée fouettée, sucre glace"
+    inputs:
+      - s8
+      - line: "Sucre glace"
+    technique: assembler
+    duration: 5

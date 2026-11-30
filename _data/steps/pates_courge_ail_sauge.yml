@@ -1,0 +1,83 @@
+# Steps for _recipes/pates_courge_ail_sauge.md — schema: scripts/validate_steps.py
+source_hash: "3261ab57c02a"
+steps:
+  - id: s0
+    label: "Préchauffer le four"
+    detail: "180 °C"
+    before: true
+    technique: prechauffer
+    duration: 10
+  - id: s1
+    label: "préparer courge et ail"
+    detail: "courge ouverte, quadrillée, ail étêté"
+    inputs:
+      - line: "1 petite courge butternut"
+      - line: "1 tête d'ail"
+    technique: couper
+    duration: 8
+  - id: s2
+    label: "assaisonner, enfourner"
+    detail: "45 min, chair fondante"
+    inputs:
+      - s1
+      - line: "Huile d'olive"
+      - line: "1 bouquet de sauge fraîche"
+      - line: "Fleur de sel et poivre"
+    technique: rotir
+    duration: 45
+  - id: s3
+    label: "cuire les pâtes"
+    detail: "3 à 4 min, eau salée"
+    inputs:
+      - line: "400 g de pâtes fraîches (type paccheris)"
+    technique: cuire
+    duration: 8
+  - id: s4
+    label: "égoutter, garder l'eau"
+    detail: "1 à 2 louches"
+    inputs: [s3]
+    technique: egoutter
+    duration: 2
+  - id: s5
+    label: "mixer en sauce"
+    detail: "chair, ail confit, eau de cuisson"
+    inputs:
+      - s2
+      - line: "1 c. à soupe de mascarpone ou de ricotta"
+    technique: mixer
+    duration: 4
+  - id: s6
+    label: "chauffer pâtes et sauce"
+    detail: "à feu doux"
+    inputs: [s5, s4]
+    technique: chauffer
+    duration: 3
+  - id: s7
+    label: "ajouter le parmesan râpé"
+    detail: "mélanger jusqu'à fondre"
+    inputs:
+      - s6
+      - { line: "100 g de parmesan", part: râpé }
+    technique: incorporer
+    duration: 3
+  - id: s8
+    label: "griller la pancetta"
+    detail: "poêle à sec"
+    inputs:
+      - line: "8 tranches de pancetta"
+    technique: griller
+    duration: 5
+  - id: s9
+    label: "hacher la pancetta"
+    inputs: [s8]
+    technique: hacher
+    duration: 2
+  - id: s10
+    label: "dresser, copeaux de parmesan"
+    detail: "poivrer, feuilles de sauge"
+    inputs:
+      - s7
+      - s9
+      - { line: "100 g de parmesan", part: copeaux }
+    technique: dresser
+    duration: 3

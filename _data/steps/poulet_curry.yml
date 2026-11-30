@@ -1,0 +1,56 @@
+# Steps for _recipes/poulet_curry.md — schema: scripts/validate_steps.py
+source_hash: cbf5d7c54a2d
+steps:
+  - id: s1
+    label: "couper très finement"
+    inputs:
+      - line: "1 gros oignon"
+    technique: emincer
+    duration: 4
+  - id: s2
+    label: "caraméliser à couvert"
+    detail: "feu vif, huile d'olive et beurre"
+    inputs: [s1]
+    technique: carameliser
+    duration: 12
+  - id: s3
+    label: "cuire le riz"
+    inputs:
+      - line: "riz"
+    technique: bouillir
+    duration: 12
+  - id: s4
+    label: "couper en dés de 2 cm"
+    inputs:
+      - line: "300-400g de filet de poulet ou d'émincé de dinde (encore mieux)"
+    technique: couper
+    duration: 5
+  - id: s5
+    label: "ajouter sauce huître, épices"
+    detail: "poivre, piment d'Espelette"
+    inputs:
+      - s2
+      - line: "Sauce huître"
+      - line: "Poivre"
+      - line: "Piment d'Espelette"
+    technique: assaisonner
+    duration: 2
+  - id: s6
+    label: "ajouter la viande, cuire"
+    inputs: [s5, s4]
+    technique: cuire
+    active: true
+    duration: 10
+  - id: s7
+    label: "ajouter crème, curry, réduire"
+    detail: "2 c. à c. de curry"
+    inputs:
+      - s6
+      - line: "Crème fraîche semi-épaisse"
+    technique: reduire
+    duration: 5
+  - id: s8
+    label: "servir avec le riz"
+    inputs: [s7, s3]
+    technique: servir
+    duration: 2

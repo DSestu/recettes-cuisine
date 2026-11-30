@@ -1,0 +1,26 @@
+# Steps for _recipes/poulet_yakitori.md — schema: scripts/validate_steps.py
+source_hash: "266594018820"
+steps:
+  - id: s1
+    label: "hacher au mixeur"
+    detail: "poulet, oignon, chapelure, sel, poivre"
+    inputs:
+      - line: "1 kg de blancs de poulet"
+      - line: "1 oignon"
+      - line: "100g de chapelure"
+    technique: mixer
+    duration: 8
+  - id: s2
+    label: "cuire les boulettes"
+    detail: "à la poêle"
+    inputs: [s1]
+    technique: dorer
+    duration: 15
+  - id: s3
+    label: "ajouter la sauce, enrober"
+    detail: "recuire quelques min, ajouter le miel"
+    inputs:
+      - s2
+      - line: "sauce yakitori"
+    technique: ajouter
+    duration: 5

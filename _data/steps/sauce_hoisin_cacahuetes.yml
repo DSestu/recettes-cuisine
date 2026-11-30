@@ -1,0 +1,12 @@
+# Steps for _components/sauce_hoisin_cacahuetes.md — schema: scripts/validate_steps.py
+source_hash: 0d75821c5afd
+steps:
+  - id: s1
+    label: "mélanger dans un bol"
+    inputs:
+      - line: "2 c. à s. de sauce hoisin"
+      - line: "1 c. à s. de beurre de cacahuète"
+      - line: "1 c. à s. d'huile d'arachide"
+      - line: "1 c. à s. de saké"
+    technique: melanger
+    duration: 2

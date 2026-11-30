@@ -1,0 +1,73 @@
+# Steps for _recipes/boulettes_agneau_cachemire.md — schema: scripts/validate_steps.py
+source_hash: 9bcbe189f331
+steps:
+  - id: s1
+    label: "réunir les épices"
+    inputs:
+      - line: "2 c. à c. de cumin moulu"
+      - line: "2 c. à c. de coriandre moulue"
+      - line: "2 c. à c. de garam masala"
+      - line: "1 c. à c. de piment en poudre"
+      - line: "½ c. à c. de curcuma moulu"
+    technique: melanger
+    duration: 2
+  - id: s2
+    label: "mélanger"
+    detail: "avec la moitié des épices"
+    inputs:
+      - line: "750 g d'agneau haché"
+      - line: "4 gousses d'ail écrasées"
+      - line: "2 c. à c. de gingembre frais râpé"
+      - { line: "240 ml de yaourt", qty: "15 ml" }
+      - s1
+    technique: melanger
+    duration: 4
+  - id: s3
+    label: "former les boulettes"
+    detail: "1 c. à soupe, farinées"
+    inputs: [s2]
+    technique: faconner
+    duration: 10
+  - id: s4
+    label: "raffermir au réfrigérateur"
+    detail: "30 min"
+    inputs: [s3]
+    technique: refrigerer
+    duration: 30
+  - id: s5
+    label: "faire revenir l'oignon"
+    inputs:
+      - line: "2 c. à s. de ghee"
+      - line: "1 gros oignon (200 g) haché"
+    technique: revenir
+    duration: 5
+  - id: s6
+    label: "ajouter progressivement"
+    inputs:
+      - s5
+      - { line: "240 ml de yaourt", qty: "150 ml" }
+      - line: "2 c. à s. de lait entier en poudre"
+      - line: "2 c. à s. de poudre d'amandes"
+      - line: "1 c. à c. de sucre"
+      - line: "375 ml d'eau chaude"
+    technique: ajouter
+    duration: 3
+  - id: s7
+    label: "porter à ébullition, frémir"
+    detail: "5 min sans couvrir"
+    inputs: [s6]
+    technique: mijoter
+    duration: 8
+  - id: s8
+    label: "ajouter les boulettes, cuire"
+    detail: "10 min couvert, 10 min sans"
+    inputs: [s7, s4]
+    technique: mijoter
+    duration: 20
+  - id: s9
+    label: "napper de yaourt, servir"
+    inputs:
+      - s8
+      - { line: "240 ml de yaourt", qty: "75 ml" }
+    technique: servir
+    duration: 2

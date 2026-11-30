@@ -1,0 +1,30 @@
+# Steps for _components/sauce_teriyaki_maison.md — schema: scripts/validate_steps.py
+source_hash: "e0e644957329"
+steps:
+  - id: s1
+    label: "fondre le sucre dans le soja"
+    detail: "feu doux, en remuant"
+    inputs:
+      - line: "100g de sucre"
+      - line: "4 càS de sauce soja claire"
+    technique: fondre
+    duration: 3
+  - id: s2
+    label: "laisser frémir"
+    detail: "5 min, pour épaissir"
+    inputs: [s1]
+    technique: mijoter
+    duration: 5
+  - id: s3
+    label: "ajouter saké, soja foncée"
+    inputs:
+      - s2
+      - line: "2 càS de saké"
+      - line: "1 càC de sauce soja foncée"
+    technique: ajouter
+    duration: 1
+  - id: s4
+    label: "laisser refroidir"
+    inputs: [s3]
+    technique: refroidir
+    duration: 8

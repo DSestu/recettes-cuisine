@@ -1,0 +1,101 @@
+# Steps for _recipes/frittata_petits_pois_poulet_menthe.md — schema: scripts/validate_steps.py
+source_hash: d12ecea13698
+steps:
+  - id: s0
+    label: "Préchauffer le four"
+    detail: "position grill"
+    before: true
+    technique: prechauffer
+    duration: 5
+  - id: s1
+    label: "couper en petits morceaux"
+    inputs:
+      - line: "200 g de blanc de poulet"
+    technique: couper
+    duration: 2
+  - id: s2
+    label: "dorer le poulet"
+    detail: "5 min, beurre bien chaud"
+    inputs:
+      - s1
+      - line: "10 g de beurre"
+    technique: dorer
+    duration: 5
+  - id: s3
+    label: "zester"
+    inputs:
+      - line: "½ citron"
+    technique: raper
+    duration: 1
+  - id: s4
+    label: "effeuiller, ciseler la moitié"
+    inputs:
+      - { line: "2 brins de menthe", part: moitié }
+    technique: ciseler
+    duration: 2
+  - id: s5
+    label: "peler, hacher"
+    inputs:
+      - line: "4 oignons nouveaux"
+    technique: hacher
+    duration: 2
+  - id: s6
+    label: "peler, hacher"
+    inputs:
+      - line: "2 gousses d'ail"
+    technique: hacher
+    duration: 2
+  - id: s7
+    label: "faire rissoler"
+    detail: "5 min, poêle allant au four"
+    inputs:
+      - s5
+      - s6
+      - line: "2 c. à soupe d'huile d'olive"
+    technique: revenir
+    duration: 5
+  - id: s8
+    label: "ajouter petits pois, épinards"
+    detail: "saler, poivrer, couvrir 2 min"
+    inputs:
+      - s7
+      - line: "150 g de petits pois écossés"
+      - line: "100 g de pousses d'épinard"
+      - line: "Sel et poivre"
+    technique: cuire
+    duration: 2
+  - id: s9
+    label: "ajouter poulet, menthe, zeste"
+    detail: "poursuivre 2 min"
+    inputs: [s8, s2, s4, s3]
+    technique: incorporer
+    duration: 2
+  - id: s10
+    label: "fouetter œufs et lait"
+    inputs:
+      - line: "6 œufs"
+      - line: "10 cl de lait"
+    technique: fouetter
+    duration: 2
+  - id: s11
+    label: "verser, émietter la feta"
+    detail: "8 min à feu doux, centre tremblotant"
+    inputs:
+      - s9
+      - s10
+      - line: "80 g de feta"
+    technique: cuire
+    duration: 8
+  - id: s12
+    label: "enfourner sous le gril"
+    detail: "3 min"
+    inputs: [s11]
+    technique: gratiner
+    duration: 3
+  - id: s13
+    label: "ajouter la menthe, servir"
+    inputs:
+      - s12
+      - { line: "2 brins de menthe", part: reste }
+    technique: servir
+    duration: 1

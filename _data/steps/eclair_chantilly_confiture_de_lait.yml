@@ -1,0 +1,60 @@
+# Steps for _recipes/eclair_chantilly_confiture_de_lait.md — schema: scripts/validate_steps.py
+source_hash: c84ac195ffc9
+steps:
+  - id: s0
+    label: "Préchauffer le four"
+    detail: "180 °C"
+    before: true
+    technique: prechauffer
+    duration: 15
+  - id: s1
+    label: "porter à ébullition"
+    detail: "avec 2 c. à s. d'eau"
+    inputs:
+      - line: "2 c. à soupe de lait"
+      - line: "25 g de beurre"
+      - line: "1 pincée de sucre en poudre"
+      - line: "Sel"
+    technique: bouillir
+    duration: 5
+  - id: s2
+    label: "ajouter la farine, dessécher"
+    detail: "1 à 2 min sur feu doux"
+    inputs:
+      - s1
+      - line: "40 g de farine"
+    technique: cuire
+    active: true
+    duration: 4
+  - id: s3
+    label: "laisser tiédir"
+    detail: "5 min"
+    inputs: [s2]
+    technique: refroidir
+    duration: 5
+  - id: s4
+    label: "incorporer l'œuf"
+    detail: "pâte lisse et brillante"
+    inputs:
+      - s3
+      - line: "1 œuf"
+    technique: incorporer
+    duration: 3
+  - id: s5
+    label: "dresser 4 éclairs à la poche"
+    detail: "12 cm, douille lisse"
+    inputs: [s4]
+    technique: dresser
+    duration: 8
+  - id: s6
+    label: "cuire au four"
+    detail: "20 à 25 min, dorés"
+    inputs: [s5]
+    technique: cuire-four
+    duration: 25
+  - id: s7
+    label: "couper, garnir, servir"
+    detail: "chantilly puis crème mascarpone"
+    inputs: [s6]
+    technique: assembler
+    duration: 8

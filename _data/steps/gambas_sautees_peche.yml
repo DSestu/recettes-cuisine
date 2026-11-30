@@ -1,0 +1,53 @@
+# Steps for _recipes/gambas_sautees_peche.md — schema: scripts/validate_steps.py
+source_hash: 1459a47de0e6
+steps:
+  - id: s0
+    label: "Chauffer la poêle-gril"
+    detail: "ou la plancha"
+    before: true
+    technique: chauffer
+    duration: 5
+  - id: s1
+    label: "laver, couper en quartiers"
+    inputs:
+      - line: "3 pêches"
+    technique: couper
+    duration: 3
+  - id: s2
+    label: "ciseler échalote, ail, persil"
+    inputs:
+      - line: "1 échalote"
+      - line: "2 gousses d'ail"
+      - line: "10 feuilles de persil plat"
+    technique: ciseler
+    duration: 4
+  - id: s3
+    label: "mélanger au saladier"
+    detail: "filet d'huile, sel, poivre"
+    inputs:
+      - s1
+      - s2
+      - line: "16 gambas"
+      - line: "Huile d'olive"
+      - line: "Sel, poivre"
+    technique: melanger
+    duration: 3
+  - id: s4
+    label: "griller gambas et pêches"
+    detail: "2 à 3 min"
+    inputs: [s3]
+    technique: griller
+    duration: 3
+  - id: s5
+    label: "retourner, poursuivre"
+    detail: "3 min de plus"
+    inputs: [s4]
+    technique: griller
+    duration: 3
+  - id: s6
+    label: "servir avec jus de citron"
+    inputs:
+      - s5
+      - line: "1 citron"
+    technique: servir
+    duration: 1

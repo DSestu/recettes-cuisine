@@ -1,0 +1,59 @@
+# Steps for _recipes/crevettes_patia.md — schema: scripts/validate_steps.py
+source_hash: bbfa8c9741f3
+steps:
+  - id: s1
+    label: "décortiquer, garder les queues"
+    inputs:
+      - line: "1,5 kg de gambas crues"
+    technique: eplucher
+    duration: 20
+  - id: s2
+    label: "mixer"
+    inputs:
+      - line: "400 g de tomates pelées en conserve"
+      - line: "2 gros piments verts émincés"
+      - line: "60 g de sucre brun"
+      - line: "1 c. à s. de concentré de tamarin"
+      - line: "60 ml de concentré de tomates"
+      - line: "1 grosse poignée de coriandre"
+    technique: mixer
+    duration: 5
+  - id: s3
+    label: "faire revenir"
+    inputs:
+      - line: "2 c. à s. de ghee"
+      - line: "2 gros oignons (400 g) émincés"
+      - line: "4 gousses d'ail écrasées"
+    technique: revenir
+    duration: 8
+  - id: s4
+    label: "ajouter les épices, cuire"
+    detail: "jusqu'aux arômes"
+    inputs:
+      - s3
+      - line: "2 c. à c. de coriandre moulue"
+      - line: "2 c. à c. de garam masala"
+      - line: "2 c. à c. de cumin moulu"
+      - line: "1 c. à c. de curcuma moulu"
+      - line: "1 c. à c. de piment en poudre"
+    technique: revenir
+    duration: 2
+  - id: s5
+    label: "verser, faire frémir"
+    detail: "10 min"
+    inputs: [s4, s2]
+    technique: mijoter
+    duration: 12
+  - id: s6
+    label: "plonger les gambas, cuire"
+    detail: "5 min"
+    inputs: [s5, s1]
+    technique: cuire
+    duration: 5
+  - id: s7
+    label: "décorer de feuilles de curry"
+    inputs:
+      - s6
+      - line: "6 feuilles de curry"
+    technique: servir
+    duration: 1

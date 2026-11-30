@@ -1,0 +1,51 @@
+# Steps for _recipes/crevettes_sauce_satay.md — schema: scripts/validate_steps.py
+source_hash: a4e06c1b4d5c
+steps:
+  - id: s1
+    label: "décortiquer, ouvrir le dos"
+    detail: "garder la queue"
+    inputs:
+      - line: "1,5 kg de grosses crevettes crues"
+    technique: couper
+    duration: 20
+  - id: s2
+    label: "mariner dans la marinade satay"
+    detail: "3 h min. au réfrigérateur"
+    inputs: [s1]
+    technique: mariner
+    duration: 180
+  - id: s3
+    label: "couper en fines lamelles"
+    inputs:
+      - line: "2 oignons (300 g)"
+    technique: emincer
+    duration: 5
+  - id: s4
+    label: "faire sauter jusqu'à blondir"
+    inputs:
+      - s3
+      - { line: "2 c. à c. d'huile d'arachide", part: moitié }
+    technique: sauter
+    duration: 5
+  - id: s5
+    label: "sauter par petites quantités"
+    inputs:
+      - s2
+      - { line: "2 c. à c. d'huile d'arachide", part: reste }
+    technique: sauter
+    duration: 10
+  - id: s6
+    label: "remettre, ajouter le bouillon"
+    inputs:
+      - s4
+      - s5
+      - line: "60 ml de bouillon de poulet"
+    technique: revenir
+    duration: 5
+  - id: s7
+    label: "ajouter la coriandre"
+    inputs:
+      - s6
+      - line: "2 c. à s. de feuilles de coriandre"
+    technique: ajouter
+    duration: 1

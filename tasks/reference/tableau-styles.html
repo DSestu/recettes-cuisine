@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Styles du tableau</title>
+<link rel="stylesheet" href="https://use.typekit.net/htf0jhw.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap">
+<style>
+:root {
+  --primary: #F53200;
+  --primary-ink: #B32600;
+  --primary-solid: #C22A00;
+  --paper: #FFF7ED;
+  --card: #FFFFFF;
+  --ink: #1F1410;
+  --ink-soft: #6B4A3A;
+  --line: rgba(58, 42, 34, 0.12);
+  --tint: rgba(245, 50, 0, 0.08);
+  --tint-strong: rgba(245, 50, 0, 0.16);
+  --wait: rgba(245, 50, 0, 0.32);
+  --done: #16A34A;
+  --done-ink: #14532D;
+  --done-tint: rgba(22, 163, 74, 0.16);
+  --lift: 0 1px 2px rgba(60,20,0,.06), 0 6px 16px rgba(60,20,0,.06);
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: inter, "Inter", system-ui, sans-serif; font-size: 16px; }
+::selection { background: var(--tint-strong); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+/* Mockup chrome (not part of the design) */
+.mock-bar { position: sticky; top: 0; z-index: 50; display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 8px 16px; background: #2A1F1A; color: #F5E9E1; font-size: 13px; }
+.mock-bar div { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.mock-bar span { opacity: .7; }
+.mock-bar button { font: inherit; color: inherit; background: transparent; border: 1px solid rgba(245,233,225,.3); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.mock-bar button[aria-pressed="true"] { background: #F5E9E1; color: #2A1F1A; border-color: #F5E9E1; }
+
+/* Page split, like _layouts/recipe.html */
+.page { display: grid; grid-template-columns: 1fr; }
+.hero { aspect-ratio: 16/9; background-color: #ddd; background-position: center; background-size: cover; background-repeat: no-repeat; }
+@media (min-width: 768px) {
+  .page { grid-template-columns: 1fr 1fr; height: calc(100vh - 45px); }
+  .hero { aspect-ratio: auto; height: 100%; }
+  .article { overflow-y: auto; }
+}
+.article { padding: 32px 16px 96px; display: flex; flex-direction: column; gap: 32px; min-width: 0; }
+@media (min-width: 768px) { .article { padding: 56px 48px 96px; } }
+h1.title { font-family: gelica, Georgia, serif; color: var(--primary); font-weight: 700; font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: 1.02; margin: 0; text-wrap: balance; }
+.meta { color: var(--ink-soft); font-size: 15px; margin-top: 20px; font-variant-numeric: tabular-nums; }
+.section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+h2 { text-transform: uppercase; color: var(--primary); font-weight: 600; font-size: 16px; margin: 0; letter-spacing: .02em; }
+.servings { font-size: 14px; color: var(--ink-soft); margin-bottom: 16px; }
+.seg { display: inline-flex; padding: 3px; background: var(--card); border-radius: 999px; box-shadow: var(--lift); }
+.seg button { font: inherit; font-size: 14px; font-weight: 600; border: 0; background: transparent; color: var(--ink-soft); padding: 6px 14px; border-radius: 999px; }
+.seg button[aria-pressed="true"] { background: var(--primary-solid); color: #fff; }
+
+/* ---------- The grid: identical layout in every style ---------- */
+.board-scroll { overflow-x: auto; margin-inline: -16px; padding: 6px 16px 10px; scrollbar-color: var(--wait) transparent; scrollbar-width: thin; }
+@media (min-width: 768px) { .board-scroll { margin-inline: 0; padding-inline: 0; } }
+.board-scroll.more { mask-image: linear-gradient(90deg, #000 calc(100% - 32px), transparent); }
+.board { --gap: 3px; display: grid; gap: var(--gap); width: max-content; min-width: 100%; font-size: 14px; line-height: 1.3; }
+.cell { display: flex; align-items: center; min-height: 40px; padding: 8px 10px; }
+.ing { position: sticky; left: 0; z-index: 2; cursor: pointer; min-width: 11.5rem; transition: background-color 300ms var(--ease), color 300ms; }
+.ing b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.head-row { justify-content: center; font-weight: 600; }
+.act { cursor: pointer; position: relative; flex-direction: column; justify-content: center; gap: 8px; text-align: center; max-width: 8rem;
+  transition: background-color 300ms var(--ease), color 300ms var(--ease), box-shadow 300ms var(--ease), border-color 300ms var(--ease); }
+.act.v { max-width: none; min-width: 38px; padding: 12px 6px; }
+.act.v .lbl { writing-mode: vertical-rl; transform: rotate(180deg); }
+.act small { display: block; font-weight: 500; opacity: .85; font-variant-numeric: tabular-nums; }
+.act .n { display: none; }
+.wait { position: relative; padding: 0; min-height: 0; }
+.wait::before { content: ""; position: absolute; left: calc(-1 * var(--gap)); right: 0; top: 50%; }
+@media (max-width: 767px) {
+  .ing { min-width: 9rem; font-size: 13px; padding: 6px 8px; }
+  .act:not(.v) { max-width: 6.5rem; font-size: 13px; padding: 6px 8px; }
+}
+
+/* 1 · Teinté — the first mockup, for reference */
+.s1 .ing { background: var(--card); border-radius: 6px; box-shadow: 0 1px 2px rgba(60,20,0,.06); }
+.s1 .ing.done { background: #E8F6EC; color: #3F5F48; }
+.s1 .head-row { background: var(--tint); color: var(--primary-ink); border-radius: 6px; }
+.s1 .act { background: var(--tint); color: var(--primary-ink); font-weight: 600; border-radius: 6px; }
+.s1 .act:hover { background: var(--tint-strong); }
+.s1 .act.final { background: var(--primary-solid); color: #fff; }
+.s1 .act.done { background: var(--done-tint); color: var(--done-ink); }
+.s1 .wait::before { height: 1.5px; background: var(--wait); }
+
+/* 2 · Cartes — the « Arbre » language: white cards, chips, numbered circles */
+.s2 .board { --gap: 6px; }
+.s2 .ing { background: var(--paper); padding: 2px 0; }
+.s2 .ing, .s5 .ing { max-width: 13rem; }
+@media (max-width: 767px) { .s2 .ing, .s5 .ing { max-width: 9.5rem; } }
+.s2 .ing > span { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 5px 12px; font-size: 13px; }
+.s2 .ing.done > span { background: #E8F6EC; border-color: rgba(22,163,74,.35); color: #3F5F48; }
+.s2 .head-row { background: var(--card); border: 1.5px dashed var(--wait); border-radius: 10px; color: var(--primary-ink); }
+.s2 .act { background: var(--card); border-radius: 10px; box-shadow: var(--lift); color: var(--ink); font-weight: 700; }
+.s2 .act:hover { box-shadow: 0 1px 2px rgba(60,20,0,.08), 0 10px 24px rgba(60,20,0,.10); }
+.s2 .act small { color: var(--ink-soft); }
+.s2 .act .n { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--primary); color: var(--primary-ink); font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; background: var(--card); }
+.s2 .act.prep .n { border-style: dashed; }
+.s2 .act.final .n { background: var(--primary-solid); border-color: var(--primary-solid); color: #fff; }
+.s2 .act.final .lbl { font-family: gelica, Georgia, serif; color: var(--primary); font-size: 16px; }
+.s2 .act.done { background: #F0F9F2; }
+.s2 .act.done .n { background: var(--done); border-color: var(--done); color: #fff; border-style: solid; }
+.s2 .wait::before { height: 2px; background: var(--tint-strong); }
+
+/* 3 · Contour — outlines only, airy */
+.s3 .board { --gap: 5px; }
+.s3 .ing { background: var(--paper); border-bottom: 1px solid var(--line); }
+.s3 .ing.done { color: #6B8B74; text-decoration: line-through; text-decoration-color: var(--done); }
+.s3 .head-row { border: 1.5px dashed var(--wait); border-radius: 12px; color: var(--primary-ink); }
+.s3 .act { border: 1.5px solid var(--wait); border-radius: 12px; color: var(--primary-ink); font-weight: 600; }
+.s3 .act:hover { border-color: var(--primary); }
+.s3 .act.final { border: 2px solid var(--primary); background: var(--tint); }
+.s3 .act.final .lbl { font-family: gelica, Georgia, serif; font-size: 16px; }
+.s3 .act.done { border-color: var(--done); color: var(--done-ink); background: #F0F9F2; }
+.s3 .wait::before { border-top: 1.5px dashed var(--wait); }
+
+/* 4 · Dégradé — each step darker than the last: progress reads left to right */
+.s4 .ing { background: var(--card); border-radius: 6px; box-shadow: 0 1px 2px rgba(60,20,0,.06); }
+.s4 .ing.done { background: #E8F6EC; color: #3F5F48; }
+.s4 .head-row { background: color-mix(in oklab, var(--primary-solid) 10%, var(--paper)); color: var(--primary-ink); border-radius: 6px; }
+.s4 .act { background: color-mix(in oklab, var(--primary-solid) var(--k), var(--paper)); color: var(--primary-ink); font-weight: 600; border-radius: 6px; }
+.s4 .act.dark { color: #fff; }
+.s4 .act:hover { filter: brightness(.96); }
+.s4 .act.done { background: var(--done-tint); color: var(--done-ink); }
+.s4 .wait::before { height: 1.5px; background: var(--wait); }
+
+/* 5 · Pastilles — capsules and chips */
+.s5 .board { --gap: 6px; }
+.s5 .ing { background: var(--paper); padding: 2px 0; }
+.s5 .ing > span { background: var(--card); border-radius: 14px; padding: 6px 12px; font-size: 13px; box-shadow: 0 1px 2px rgba(60,20,0,.08); }
+.s5 .ing.done > span { background: #E8F6EC; color: #3F5F48; }
+.s5 .head-row { background: var(--tint); color: var(--primary-ink); border-radius: 999px; }
+.s5 .act { background: var(--tint); color: var(--primary-ink); font-weight: 600; border-radius: 22px; padding-inline: 14px; }
+.s5 .act.v { padding: 16px 6px; }
+.s5 .act:hover { background: var(--tint-strong); }
+.s5 .act.final { background: var(--primary-solid); color: #fff; box-shadow: 0 4px 12px rgba(194,42,0,.25); }
+.s5 .act.done { background: var(--done-tint); color: var(--done-ink); }
+.s5 .wait::before { height: 6px; margin-top: -3px; background: radial-gradient(circle, var(--wait) 1.6px, transparent 2px) 0 50% / 10px 6px repeat-x; }
+
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="mock-bar">
+  <div id="pick-s"><span>Style :</span>
+    <button data-s="1">1 · Teinté</button><button data-s="2">2 · Cartes</button><button data-s="3">3 · Contour</button>
+    <button data-s="4">4 · Dégradé</button><button data-s="5">5 · Pastilles</button></div>
+  <div id="pick-r"><span>Recette :</span>
+    <button data-r="tiramisu">Tiramisu</button><button data-r="marbre">Marbré</button>
+    <button data-r="padthai">Pad thaï</button><button data-r="blanquette">Blanquette</button></div>
+</div>
+
+<div class="page">
+  <div class="hero" id="hero"></div>
+  <article class="article">
+    <header><h1 class="title" id="title"></h1><div class="meta" id="meta"></div></header>
+    <section>
+      <div class="section-head">
+        <h2>Ingrédients &amp; étapes</h2>
+        <div class="seg" role="group" aria-label="Affichage"><button aria-pressed="false" disabled>Liste</button><button aria-pressed="true">Tableau</button></div>
+      </div>
+      <div class="servings" id="servings"></div>
+      <div id="stage"><div class="board-scroll"><div class="board" id="board" role="table" aria-label="Recette en tableau"></div></div></div>
+    </section>
+  </article>
+</div>
+
+<script src="mock-data.js"></script>
+<script>
+const IMG = "images/full/";
+const $ = id => document.getElementById(id);
+const state = { s: "2", r: "tiramisu" };
+const [hs, hr] = location.hash.slice(1).split("-");
+if ("12345".includes(hs) && hs) state.s = hs;
+if (R[hr]) state.r = hr;
+
+function render() {
+  const r = R[state.r];
+  document.querySelectorAll("#pick-s button").forEach(b => b.setAttribute("aria-pressed", b.dataset.s === state.s));
+  document.querySelectorAll("#pick-r button").forEach(b => b.setAttribute("aria-pressed", b.dataset.r === state.r));
+  $("hero").style.backgroundImage = `url(${IMG}${r.img}.webp)`;
+  $("title").textContent = r.title;
+  $("meta").textContent = r.meta.join("  ·  ");
+  $("servings").textContent = "Pour " + r.servings;
+  $("stage").className = "s" + state.s;
+
+  const head = r.head || [], off = head.length + 1;
+  const cols = Math.max(...r.acts.map(a => a[0]));
+  // step numbers follow reading order: column by column, top to bottom
+  const order = r.acts.map(a => a).sort((x, y) => x[0] - y[0] || x[1] - y[1]);
+  const covered = new Set();
+  let h = head.map((x, i) => `<div class="cell head-row" style="grid-row:${i+1};grid-column:1/-1">${x}</div>`).join("");
+  r.rows.forEach(([q, t], i) => h += `<div class="cell ing" role="rowheader" style="grid-row:${i+off};grid-column:1"><span>${q ? `<b>${q}</b> ` : ""}${t}</span></div>`);
+  order.forEach((act, idx) => {
+    const [c, a, b, label, detail] = act;
+    for (let i = a; i <= b; i++) covered.add(c + ":" + i);
+    const prep = !order.some(p => p[0] < c && p[1] >= a && p[2] <= b);
+    const k = cols === 1 ? 100 : Math.round(12 + (c - 1) / (cols - 1) * 88);
+    const cls = (b - a >= 2 ? " v" : "") + (c === cols ? " final" : "") + (prep && c !== cols ? " prep" : "") + (k > 55 ? " dark" : "");
+    h += `<div class="cell act${cls}" tabindex="0" role="button" aria-pressed="false" style="grid-row:${a+off}/${b+off+1};grid-column:${c+1};--k:${k}%">
+      <span class="n">${idx + 1}</span><span class="lbl">${label}${detail ? `<small>${detail}</small>` : ""}</span></div>`;
+  });
+  r.rows.forEach((_, i) => { for (let c = 1; c <= cols; c++) if (!covered.has(c + ":" + i))
+    h += `<div class="cell wait" aria-hidden="true" style="grid-row:${i+off};grid-column:${c+1}"></div>`; });
+  const board = $("board");
+  board.style.gridTemplateColumns = `auto repeat(${cols}, auto)`;
+  board.innerHTML = h;
+  history.replaceState(null, "", "#" + state.s + "-" + state.r);
+  fade();
+}
+const sc = document.querySelector(".board-scroll");
+function fade() { sc.classList.toggle("more", sc.scrollLeft + sc.clientWidth < sc.scrollWidth - 4); }
+sc.addEventListener("scroll", fade, { passive: true }); addEventListener("resize", fade);
+$("board").addEventListener("click", e => {
+  const c = e.target.closest(".act, .ing"); if (!c) return;
+  const on = c.classList.toggle("done"); if (c.hasAttribute("aria-pressed")) c.setAttribute("aria-pressed", on);
+});
+$("board").addEventListener("keydown", e => {
+  if ((e.key === "Enter" || e.key === " ") && e.target.matches("[role=button]")) { e.preventDefault(); e.target.click(); }
+});
+document.querySelectorAll("#pick-s button").forEach(b => b.onclick = () => { state.s = b.dataset.s; render(); });
+document.querySelectorAll("#pick-r button").forEach(b => b.onclick = () => { state.r = b.dataset.r; render(); });
+render();
+</script>
+</body>
+</html>

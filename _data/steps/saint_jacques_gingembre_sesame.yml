@@ -1,0 +1,65 @@
+# Steps for _recipes/saint_jacques_gingembre_sesame.md — schema: scripts/validate_steps.py
+source_hash: "7497ae44e258"
+steps:
+  - id: s1
+    label: "détacher des coquilles"
+    detail: "coquilles lavées, essuyées, réservées"
+    inputs:
+      - line: "12 saint-jacques dans leur coquille, sans le corail"
+    technique: separer
+    duration: 8
+  - id: s2
+    label: "râper, extraire le jus"
+    detail: "passoire fine, en appuyant"
+    inputs:
+      - line: "1 morceau de gingembre frais, pelé"
+    technique: raper
+    duration: 4
+  - id: s3
+    label: "mélanger délicatement"
+    detail: "gingembre, huile de sésame"
+    inputs:
+      - s1
+      - s2
+      - line: "2 c. à c. d'huile de sésame"
+    technique: melanger
+    duration: 3
+  - id: s4
+    label: "faire revenir les saucisses"
+    detail: "2 min, puis laisser refroidir"
+    inputs:
+      - line: "3 saucisses sèches chinoises (lap cheong) émincées"
+    technique: revenir
+    duration: 4
+  - id: s5
+    label: "saisir les saint-jacques"
+    detail: "30 s de chaque côté, sur coquilles"
+    inputs: [s3]
+    technique: saisir
+    duration: 3
+  - id: s6
+    label: "dissoudre le sucre"
+    detail: "dans le jus de citron vert"
+    inputs:
+      - line: "2 c. à c. de jus de citron vert"
+      - line: "1 c. à c. de sucre"
+    technique: melanger
+    duration: 3
+  - id: s7
+    label: "ajouter légumes et saucisse"
+    detail: "mélanger délicatement"
+    inputs:
+      - s6
+      - line: "1 petit concombre émincé"
+      - line: "1 échalote émincée"
+      - line: "1 petit piment rouge frais, haché"
+      - line: "1 petite poignée de coriandre"
+      - line: "1 petite poignée de menthe"
+      - s4
+    technique: melanger
+    duration: 4
+  - id: s8
+    label: "garnir de la salade"
+    inputs: [s5, s7]
+    technique: dresser
+    duration: 3

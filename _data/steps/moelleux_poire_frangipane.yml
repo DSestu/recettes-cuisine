@@ -1,0 +1,89 @@
+# Steps for _recipes/moelleux_poire_frangipane.md — schema: scripts/validate_steps.py
+source_hash: 56237daea60c
+steps:
+  - id: s0
+    label: "Beurrer un moule à manqué"
+    inputs:
+      - { line: "100 g de beurre fondu (+ pour le moule)", part: moule }
+    before: true
+    technique: beurrer
+    duration: 2
+  - id: s00
+    label: "Préchauffer le four"
+    detail: "180 °C"
+    before: true
+    technique: prechauffer
+    duration: 10
+  - id: s1
+    label: "mélanger farine, levure, sucre"
+    detail: "+ 1 pincée de sel"
+    inputs:
+      - line: "150 g de farine"
+      - line: "1 sachet de levure chimique"
+      - line: "100 g de sucre"
+      - line: "Sel"
+    technique: melanger
+    duration: 3
+  - id: s2
+    label: "ajouter œufs, yaourt, beurre"
+    detail: "pâte homogène"
+    inputs:
+      - s1
+      - line: "2 œufs"
+      - line: "1 yaourt nature"
+      - { line: "100 g de beurre fondu (+ pour le moule)", part: pâte }
+    technique: ajouter
+    duration: 4
+  - id: s3
+    label: "verser dans le moule"
+    inputs: [s2]
+    technique: verser
+    duration: 2
+  - id: s4
+    label: "battre beurre et sucre"
+    detail: "jusqu'à mélange mousseux"
+    inputs:
+      - line: "50 g de beurre pommade"
+      - line: "50 g de sucre"
+    technique: fouetter
+    duration: 4
+  - id: s5
+    label: "incorporer l'œuf"
+    inputs:
+      - s4
+      - line: "1 œuf"
+    technique: incorporer
+    duration: 1
+  - id: s6
+    label: "ajouter amande et extrait"
+    inputs:
+      - s5
+      - line: "60 g de poudre d'amande"
+      - line: "2 gouttes d'extrait d'amande amère"
+    technique: ajouter
+    duration: 2
+  - id: s7
+    label: "verser sur la pâte, lisser"
+    inputs: [s3, s6]
+    technique: verser
+    duration: 3
+  - id: s8
+    label: "peler, couper en lamelles"
+    detail: "poires en 2, épépinées"
+    inputs:
+      - line: "3 poires"
+    technique: couper
+    duration: 8
+  - id: s9
+    label: "déposer en rosace"
+    inputs: [s7, s8]
+    technique: assembler
+    duration: 3
+  - id: s10
+    label: "parsemer d'amandes, cuire"
+    detail: "30 min, jusqu'à bien doré"
+    inputs:
+      - s9
+      - line: "Amandes effilées"
+    technique: cuire-four
+    duration: 30

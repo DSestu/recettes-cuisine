@@ -13,6 +13,8 @@ tags:
 
 ingredients:
 - 1 ingrédient exemple
+ingredient_ids:
+  "1 ingrédient exemple": []
 ---
 
 Pour X personnes. Temps de préparation : ... Temps de cuisson : ...

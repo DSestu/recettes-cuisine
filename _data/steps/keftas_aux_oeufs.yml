@@ -1,0 +1,76 @@
+# Steps for _recipes/keftas_aux_oeufs.md — schema: scripts/validate_steps.py
+source_hash: d34c45517b60
+steps:
+  - id: s1
+    label: "mélanger, assaisonner"
+    detail: "avec la moitié du cumin et du piment"
+    inputs:
+      - line: "500 g de bœuf haché"
+      - line: "1 gousse d'ail écrasée"
+      - line: "1/2 botte de menthe ciselée"
+      - line: "2 c. à s. de coriandre ciselée"
+      - line: "1 c. à c. de cannelle"
+      - line: "1 c. à c. de coriandre moulue"
+      - { line: "2 c. à c. de cumin moulu", part: moitié }
+      - { line: "1/2 c. à c. de piment en poudre", part: moitié }
+    technique: melanger
+    duration: 5
+  - id: s2
+    label: "façonner des boulettes"
+    detail: "1 c. à s. rase chacune"
+    inputs: [s1]
+    technique: faconner
+    duration: 15
+  - id: s3
+    label: "faire dorer les boulettes"
+    detail: "en plusieurs fois, puis retirer"
+    inputs:
+      - s2
+      - line: "1 c. à s. d'huile d'olive"
+    technique: dorer
+    duration: 12
+  - id: s4
+    label: "faire revenir l'oignon"
+    detail: "jusqu'à tendre"
+    inputs:
+      - line: "1 oignon jaune (150 g) haché"
+    technique: revenir
+    duration: 5
+  - id: s5
+    label: "ajouter tomates et épices"
+    detail: "puis porter à ébullition"
+    inputs:
+      - s4
+      - line: "4 grosses tomates (880 g) coupées en petits dés"
+      - line: "1 pincée de filaments de safran"
+      - { line: "2 c. à c. de cumin moulu", part: reste }
+      - { line: "1/2 c. à c. de piment en poudre", part: reste }
+    technique: bouillir
+    duration: 5
+  - id: s6
+    label: "mijoter à découvert"
+    detail: "15 min, tomates ramollies"
+    inputs: [s5]
+    technique: mijoter
+    duration: 15
+  - id: s7
+    label: "remettre les boulettes"
+    detail: "mijoter 10 min à découvert"
+    inputs: [s6, s3]
+    technique: mijoter
+    duration: 10
+  - id: s8
+    label: "casser les œufs, cuire"
+    detail: "5 min, juste pris"
+    inputs:
+      - s7
+      - line: "4 œufs"
+    technique: cuire
+    duration: 5
+  - id: s9
+    label: "parsemer de coriandre, servir"
+    inputs:
+      - s8
+      - line: "1 petite botte de coriandre effeuillée"
+    technique: servir
+    duration: 1

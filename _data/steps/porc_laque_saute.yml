@@ -1,0 +1,54 @@
+# Steps for _recipes/porc_laque_saute.md — schema: scripts/validate_steps.py
+source_hash: 012aedcfb1de
+steps:
+  - id: s1
+    label: "couvrir d'eau bouillante"
+    detail: "puis égoutter une fois tendres"
+    inputs:
+      - line: "375 g de vermicelles de riz"
+    technique: tremper
+    duration: 8
+  - id: s2
+    label: "faire revenir"
+    detail: "3 min au wok"
+    inputs:
+      - line: "1 c. à s. d'huile de sésame"
+      - line: "1 gousse d'ail écrasée"
+      - line: "1 petit piment rouge thaï frais, épépiné et émincé"
+      - line: "250 g d'un mélange de champignons coupés en lamelles"
+      - line: "175 g de broccolinis hachés"
+    technique: sauter
+    duration: 3
+  - id: s3
+    label: "mélanger fécule et soja"
+    inputs:
+      - line: "2 c. à c. de fécule de maïs"
+      - line: "4 c. à s. de sauce soja"
+    technique: melanger
+    duration: 1
+  - id: s4
+    label: "ajouter porc et bouillon"
+    detail: "avec le nuoc-mâm, jusqu'à épaississement"
+    inputs:
+      - s2
+      - s3
+      - line: "600 g de porc laqué chinois coupé en lamelles épaisses"
+      - line: "1 c. à s. de nuoc-mâm"
+      - line: "180 ml de bouillon de poulet"
+    technique: cuire
+    active: true
+    duration: 5
+  - id: s5
+    label: "ajouter vermicelles, ciboules"
+    detail: "jusqu'à ce que tout soit chaud"
+    inputs:
+      - s4
+      - s1
+      - line: "4 ciboules émincées"
+    technique: melanger
+    duration: 3
+  - id: s6
+    label: "parsemer de sésame, servir"
+    inputs: [s5]
+    technique: servir
+    duration: 2

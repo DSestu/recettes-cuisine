@@ -13,7 +13,7 @@ tags:
 - curry
 - agneau
 - epaule d'agneau
-- oignons
+- oignon
 - ghee
 - ail
 - gingembre

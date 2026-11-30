@@ -1,0 +1,53 @@
+# Steps for _recipes/sandwitch_italien_dip_thon_crudites.md — schema: scripts/validate_steps.py
+source_hash: 3e5e201c382a
+steps:
+  - id: s1
+    label: "éplucher, tailler les carottes"
+    detail: "en bâtonnets"
+    inputs:
+      - line: "4 carottes"
+    technique: couper
+    duration: 6
+  - id: s2
+    label: "couper concombre et céleri"
+    detail: "en bâtonnets, au frais"
+    inputs:
+      - line: "½ concombre"
+      - line: "1 branche de céleri"
+    technique: couper
+    duration: 4
+  - id: s3
+    label: "couper les pains, pesto"
+    detail: "tartiner de pesto"
+    inputs:
+      - line: "4 pains individuels type ciabatta ou focaccia"
+    technique: assembler
+    duration: 4
+  - id: s4
+    label: "égoutter, trancher mozzarella"
+    inputs:
+      - line: "2 boules de mozzarella"
+    technique: couper
+    duration: 3
+  - id: s5
+    label: "garnir les pains"
+    detail: "roquette, mozzarella, jambon"
+    inputs:
+      - s3
+      - line: "80 g de roquette"
+      - s4
+      - line: "120 g de jambon cru"
+    technique: assembler
+    duration: 4
+  - id: s6
+    label: "dip dans un bol, crudités"
+    detail: "bâtonnets tout autour"
+    inputs: [s1, s2]
+    technique: dresser
+    duration: 3
+  - id: s7
+    label: "couper en 2, servir"
+    detail: "avec le dip de thon"
+    inputs: [s5, s6]
+    technique: servir
+    duration: 2

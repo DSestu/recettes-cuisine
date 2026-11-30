@@ -1,0 +1,69 @@
+# Steps for _recipes/pomme_de_terre_farcie_aux_rillettes_de_thon.md — schema: scripts/validate_steps.py
+source_hash: 437ade343b91
+steps:
+  - id: s0
+    label: "Préchauffer le four"
+    detail: "180 °C"
+    before: true
+    technique: prechauffer
+    duration: 15
+  - id: s1
+    label: "laver, couper en deux"
+    detail: "dans la longueur"
+    inputs:
+      - line: "4 grosses pommes de terre bintje (ou roseval)"
+    technique: laver
+    duration: 4
+  - id: s2
+    label: "cuire à l'eau salée"
+    detail: "25 min, tendres"
+    inputs: [s1]
+    technique: bouillir
+    duration: 25
+  - id: s3
+    label: "égoutter, laisser refroidir"
+    inputs: [s2]
+    technique: refroidir
+    duration: 10
+  - id: s4
+    label: "creuser, réserver un tiers"
+    detail: "de la chair"
+    inputs: [s3]
+    technique: faconner
+    duration: 5
+  - id: s5
+    label: "laver, ciseler les herbes"
+    detail: "garder un quart pour finir"
+    inputs:
+      - line: "½ bouquet de ciboulette"
+      - line: "3 brins de persil"
+    technique: ciseler
+    duration: 4
+  - id: s6
+    label: "préparer les rillettes"
+    detail: "thon, chair, herbes, citron"
+    inputs:
+      - s5
+      - line: "Sel et poivre"
+    technique: melanger
+    duration: 5
+  - id: s7
+    label: "garnir, filet d'huile d'olive"
+    inputs:
+      - s4
+      - s6
+      - line: "Huile d'olive"
+    technique: assembler
+    duration: 3
+  - id: s8
+    label: "gratiner sous le grill"
+    detail: "5 min"
+    inputs: [s7]
+    technique: gratiner
+    duration: 5
+  - id: s9
+    label: "parsemer d'herbes, servir"
+    detail: "tiède, avec salade verte"
+    inputs: [s8]
+    technique: servir
+    duration: 1

@@ -14,7 +14,7 @@ tags:
 - poulet
 - blancs de poulet
 - ghee
-- oignons
+- oignon
 - ail
 - gingembre
 - poivron rouge

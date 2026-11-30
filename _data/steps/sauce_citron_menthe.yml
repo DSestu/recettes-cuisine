@@ -1,0 +1,19 @@
+# Steps for _components/sauce_citron_menthe.md — schema: scripts/validate_steps.py
+source_hash: e970995fe6be
+steps:
+  - id: s1
+    label: "hacher finement au mixeur"
+    inputs:
+      - line: "2 citrons (280 g), pelés et séparés en quartiers"
+      - line: "40 g de feuilles de persil plat"
+      - line: "20 g de feuilles de menthe"
+      - line: "60 ml d'huile d'olive"
+    technique: mixer
+    duration: 6
+  - id: s2
+    label: "assaisonner"
+    inputs:
+      - s1
+      - line: "Sel, poivre"
+    technique: assaisonner
+    duration: 2

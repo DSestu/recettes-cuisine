@@ -36,9 +36,11 @@
 - id: beignets
   ingredient: false
 - id: beurre
-  ingredient: false
+  ingredient: true
+  aliases: ["noix de beurre"]
 - id: biscuits cuillere
   ingredient: true
+  aliases: ["boudoir"]
 - id: blanc d'oeuf
   ingredient: false
 - id: bocuse
@@ -50,7 +52,7 @@
 - id: bonite
   ingredient: true
 - id: bouillon
-  ingredient: false
+  ingredient: true
 - id: bouillon blanc
   ingredient: true
 - id: boulettes
@@ -59,6 +61,7 @@
   ingredient: true
 - id: cacao
   ingredient: true
+  aliases: ["cacao amer non sucré"]
 - id: cidre
   ingredient: true
 - id: cafe
@@ -137,10 +140,11 @@
   ingredient: true
 - id: dashi
   ingredient: true
+  aliases: ["bouillon dashi"]
 - id: dessert
   ingredient: false
 - id: eau
-  ingredient: false
+  ingredient: true
 - id: edamame
   ingredient: true
 - id: emilia
@@ -157,6 +161,7 @@
   ingredient: false
 - id: farine
   ingredient: true
+  aliases: ["farine avec levure incorporée"]
 - id: farine a gateau
   ingredient: true
 - id: farine a pain
@@ -239,10 +244,12 @@
   ingredient: true
 - id: konbu
   ingredient: true
+  aliases: ["konbu, algue séchée"]
 - id: lait
   ingredient: true
 - id: lard
   ingredient: true
+  aliases: ["poitrine fumée", "lard demi-sel"]
 - id: lardons
   ingredient: true
 - id: laurier
@@ -303,9 +310,8 @@
   ingredient: true
 - id: nouilles
   ingredient: true
+  aliases: ["nouilles fraîches aux œufs", "nouilles aux œufs"]
 - id: oignon
-  ingredient: true
-- id: oignons
   ingredient: true
 - id: orge
   ingredient: true
@@ -313,6 +319,7 @@
   ingredient: true
 - id: pain
   ingredient: true
+  aliases: ["baguette"]
 - id: parmesan
   ingredient: true
 - id: persil
@@ -338,9 +345,10 @@
 - id: poitrine de porc
   ingredient: true
 - id: poivre
-  ingredient: false
+  ingredient: true
 - id: pommes de terre
   ingredient: true
+  aliases: ["patate", "pommes de terre à purée"]
 - id: porc
   ingredient: true
 - id: porto
@@ -405,10 +413,12 @@
   ingredient: true
 - id: sauce soja
   ingredient: true
+  aliases: ["sauce soja à teneur réduite en sel"]
 - id: sauce soja claire
   ingredient: true
 - id: sauce soja foncee
   ingredient: true
+  aliases: ["dark soy sauce"]
 - id: sauce teriyaki
   ingredient: true
 - id: saucisse de morteau
@@ -418,7 +428,7 @@
 - id: saute
   ingredient: false
 - id: sel
-  ingredient: false
+  ingredient: true
 - id: sestu
   ingredient: false
 - id: shimeji
@@ -431,6 +441,7 @@
   ingredient: false
 - id: speculoos
   ingredient: true
+  aliases: ["pâte de spéculoos"]
 - id: sucre
   ingredient: true
 - id: sucre de canne
@@ -479,8 +490,10 @@
   ingredient: true
 - id: vin blanc
   ingredient: true
+  aliases: ["Pouilly-Fuissé"]
 - id: vinaigre
-  ingredient: false
+  ingredient: true
+  aliases: ["vinaigre d'agrumes"]
 - id: vinaigre de vin
   ingredient: true
 - id: vinaigrette
@@ -503,6 +516,7 @@
   ingredient: true
 - id: saint-jacques
   ingredient: true
+  aliases: ["noix de Saint-Jacques"]
 - id: canard
   ingredient: true
 - id: clementine
@@ -553,6 +567,7 @@
   ingredient: true
 - id: bleu
   ingredient: true
+  aliases: ["fromage bleu"]
 - id: comte
   ingredient: true
 - id: potimarron
@@ -607,8 +622,6 @@
   ingredient: true
 - id: gnocchi
   ingredient: false
-- id: pomme de terre
-  ingredient: true
 - id: coulis de tomate
   ingredient: true
 - id: foie gras
@@ -641,6 +654,7 @@
   ingredient: true
 - id: bavette
   ingredient: true
+  aliases: ["bavette de bœuf"]
 - id: vin rouge
   ingredient: true
 - id: piment de cayenne
@@ -717,6 +731,7 @@
   ingredient: true
 - id: zaatar
   ingredient: true
+  aliases: ["za'atar"]
 - id: gambas
   ingredient: true
 - id: fraises
@@ -769,16 +784,19 @@
   ingredient: true
 - id: shiitake
   ingredient: true
+  aliases: ["champignons shiitake"]
 - id: sauce hoisin
   ingredient: true
 - id: xérès
   ingredient: true
 - id: bok choy
   ingredient: true
+  aliases: ["minibok choy"]
 - id: pate a raviolis
   ingredient: true
 - id: ciboule
   ingredient: true
+  aliases: ["cébette", "oignon cébette"]
 - id: marabout
   ingredient: false
 - id: recettes du monde
@@ -791,6 +809,7 @@
   ingredient: true
 - id: saucisse chinoise
   ingredient: true
+  aliases: ["saucisses sèches chinoises", "lap cheong"]
 - id: sambal oelek
   ingredient: true
 - id: sauce satay
@@ -833,6 +852,7 @@
   ingredient: true
 - id: vin de shaoxing
   ingredient: true
+  aliases: ["vin jaune chinois"]
 - id: mijoteur
   ingredient: false
 - id: piment rouge
@@ -865,6 +885,7 @@
   ingredient: true
 - id: pain de mie
   ingredient: true
+  aliases: ["mie de pain"]
 - id: manchego
   ingredient: true
 - id: piment doux
@@ -877,8 +898,10 @@
   ingredient: true
 - id: chipotle
   ingredient: true
+  aliases: ["piment chipotle"]
 - id: tortillas
   ingredient: true
+  aliases: ["wraps de blé", "tortillas de maïs"]
 - id: morue
   ingredient: true
 - id: olives vertes
@@ -909,6 +932,7 @@
   ingredient: false
 - id: vinaigre blanc
   ingredient: true
+  aliases: ["vinaigre d'alcool"]
 - id: fenouil moulu
   ingredient: true
 - id: masala
@@ -1001,6 +1025,7 @@
   ingredient: false
 - id: wasabi
   ingredient: true
+  aliases: ["pâte de wasabi"]
 - id: gingembre rose marine
   ingredient: true
 - id: sashimi
@@ -1055,6 +1080,7 @@
   ingredient: true
 - id: sauce chili
   ingredient: true
+  aliases: ["sauce au piment douce"]
 - id: quatre-epices
   ingredient: true
 - id: citronnelle
@@ -1103,3 +1129,69 @@
   ingredient: true
 - id: jeunes pousses
   ingredient: true
+- id: garam masala
+  ingredient: true
+- id: epices a chili
+  ingredient: true
+- id: alcool neutre
+  ingredient: true
+  aliases: ["alcool à 95"]
+- id: corn flakes
+  ingredient: true
+  aliases: ["corn-flakes"]
+- id: rumsteck
+  ingredient: true
+- id: faux-filet
+  ingredient: true
+- id: os a moelle
+  ingredient: true
+- id: colorant alimentaire
+  ingredient: true
+  aliases: ["colorant"]
+- id: feuilles de lasagne
+  ingredient: true
+- id: spaghetti
+  ingredient: true
+  aliases: ["spaghettoni"]
+- id: tagliatelles
+  ingredient: true
+- id: whisky
+  ingredient: true
+- id: nigelle
+  ingredient: true
+- id: glutamate
+  ingredient: true
+  aliases: ["ajinomoto", "MSG"]
+- id: laitue
+  ingredient: true
+- id: lentilles
+  ingredient: true
+- id: bouillon de poulet
+  ingredient: true
+- id: bouillon de legumes
+  ingredient: true
+- id: bouillon de poisson
+  ingredient: true
+- id: beurre demi-sel
+  ingredient: true
+- id: tomates confites
+  ingredient: true
+  aliases: ["tomates confites à l'huile"]
+- id: puree de noisettes
+  ingredient: true
+- id: lait concentre
+  ingredient: true
+  aliases: ["pâte de lait concentré"]
+- id: extrait d'amande
+  ingredient: true
+  aliases: ["extrait d'amande amère"]
+- id: graisse de canard
+  ingredient: true
+- id: ail en poudre
+  ingredient: true
+- id: kansui
+  ingredient: true
+  aliases: ["poudre d'eau alcaline"]
+- id: lait en poudre
+  ingredient: true
+  aliases: ["lait entier en poudre"]

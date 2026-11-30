@@ -1,0 +1,68 @@
+# Steps for _recipes/gratin_patate_douce_boeuf_feta.md — schema: scripts/validate_steps.py
+source_hash: af283acde756
+steps:
+  - id: s1
+    label: "cuire à l'eau"
+    detail: "environ 20 min"
+    inputs:
+      - line: "450 g de patate douce"
+    technique: bouillir
+    duration: 20
+  - id: s2
+    label: "couper en rondelles"
+    inputs: [s1]
+    technique: couper
+    duration: 5
+  - id: s3
+    label: "hacher"
+    inputs:
+      - line: "2 gousses d'ail"
+      - line: "1 oignon (80 g)"
+    technique: hacher
+    duration: 5
+  - id: s4
+    label: "faire revenir, ajouter le bœuf"
+    inputs:
+      - s3
+      - line: "500 g de bœuf haché"
+    technique: revenir
+    duration: 10
+  - id: s5
+    label: "assaisonner, bien mélanger"
+    inputs:
+      - s4
+      - line: "sel et poivre"
+      - line: "origan"
+      - line: "2 c. à s. de concentré de tomates"
+    technique: assaisonner
+    duration: 3
+  - id: s6
+    label: "monter le gratin"
+    detail: "patate douce, bœuf, feta"
+    inputs:
+      - s2
+      - s5
+      - line: "150 g de feta"
+    technique: assembler
+    duration: 5
+  - id: s7
+    label: "battre l'œuf avec le lait"
+    inputs:
+      - line: "100 ml de lait"
+      - line: "1 œuf"
+    technique: fouetter
+    duration: 2
+  - id: s8
+    label: "verser, parsemer de mozzarella"
+    inputs:
+      - s6
+      - s7
+      - line: "mozzarella râpée"
+    technique: verser
+    duration: 2
+  - id: s9
+    label: "enfourner"
+    detail: "30 min, 200 °C, doré"
+    inputs: [s8]
+    technique: gratiner
+    duration: 30

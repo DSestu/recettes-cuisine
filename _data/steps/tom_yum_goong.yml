@@ -1,0 +1,80 @@
+# Steps for _recipes/tom_yum_goong.md — schema: scripts/validate_steps.py
+source_hash: 8ac07c8043da
+steps:
+  - id: s1
+    label: "décortiquer, ôter le filament"
+    detail: "garder la queue"
+    inputs:
+      - { line: "750 g de gambas crues", part: chair }
+    technique: eplucher
+    duration: 15
+  - id: s2
+    label: "cuire têtes et carapaces"
+    detail: "5 min, jusqu'à couleur orange"
+    inputs:
+      - line: "1 c. à s. d'huile d'arachide"
+      - { line: "750 g de gambas crues", part: têtes }
+    technique: sauter
+    duration: 5
+  - id: s3
+    label: "ajouter curry et eau, frémir"
+    detail: "20 min à découvert"
+    inputs:
+      - s2
+      - line: "2 c. à s. de pâte de curry rouge"
+    technique: mijoter
+    duration: 28
+  - id: s4
+    label: "filtrer le bouillon"
+    detail: "passoire et étamine"
+    inputs: [s3]
+    technique: egoutter
+    duration: 3
+  - id: s5
+    label: "ajouter aromates, bouillir"
+    detail: "2 min"
+    inputs:
+      - s4
+      - line: "1 c. à s. de concentré de tamarin"
+      - line: "20 g de citronnelle fraîche hachée"
+      - line: "1 c. à c. de curcuma moulu"
+      - line: "10 g de gingembre frais, émincé"
+      - line: "2 petits piments rouges thaï frais, hachés"
+      - line: "6 feuilles fraîches de citron kaffir ciselées"
+      - line: "1 c. à c. de cassonade"
+    technique: bouillir
+    duration: 4
+  - id: s6
+    label: "ajouter les champignons"
+    detail: "frémir 3 min"
+    inputs:
+      - s5
+      - line: "150 g de shiitake coupés en deux"
+    technique: mijoter
+    active: true
+    duration: 3
+  - id: s7
+    label: "ajouter les crevettes"
+    detail: "3 min à découvert"
+    inputs: [s6, s1]
+    technique: cuire
+    active: true
+    duration: 3
+  - id: s8
+    label: "verser poisson et citron vert"
+    detail: "hors du feu"
+    inputs:
+      - s7
+      - line: "2 c. à s. de sauce de poisson"
+      - line: "2 c. à s. de jus de citron vert"
+    technique: verser
+    duration: 1
+  - id: s9
+    label: "parsemer de coriandres, servir"
+    detail: "dans des bols"
+    inputs:
+      - s8
+      - line: "1 petite poignée de coriandre vietnamienne"
+      - line: "1 petite poignée de coriandre ordinaire"
+    technique: servir
+    duration: 3

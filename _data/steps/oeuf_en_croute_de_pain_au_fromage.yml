@@ -1,0 +1,104 @@
+# Steps for _recipes/oeuf_en_croute_de_pain_au_fromage.md — schema: scripts/validate_steps.py
+source_hash: 8eb72fa7b577
+steps:
+  - id: s0
+    label: "Préchauffer le four"
+    detail: "250 °C"
+    before: true
+    technique: prechauffer
+    duration: 10
+  - id: s1
+    label: "chauffer lait, fondre beurre"
+    inputs:
+      - line: "25 cl de lait"
+      - line: "30 g de beurre"
+    technique: chauffer
+    duration: 4
+  - id: s2
+    label: "verser sur la levure, fouetter"
+    detail: "reposer 5 min"
+    inputs:
+      - s1
+      - line: "7 g de levure de boulanger déshydratée (1,5 c. à café)"
+    technique: fouetter
+    duration: 7
+  - id: s3
+    label: "ajouter l'œuf, fouetter"
+    inputs:
+      - s2
+      - line: "1 œuf"
+    technique: fouetter
+    duration: 2
+  - id: s4
+    label: "ajouter farine et sel"
+    inputs:
+      - s3
+      - line: "450 g de farine"
+      - line: "1,5 c. à café de sel"
+    technique: ajouter
+    duration: 2
+  - id: s5
+    label: "pétrir la pâte"
+    detail: "5 min"
+    inputs: [s4]
+    technique: petrir
+    duration: 5
+  - id: s6
+    label: "laisser doubler de volume"
+    detail: "2 h, saladier huilé"
+    inputs: [s5]
+    technique: lever
+    duration: 120
+  - id: s7
+    label: "ôter la croûte, hacher, râper"
+    detail: "tomme hachée, cantal râpé"
+    inputs:
+      - line: "300 g de tomme de Savoie"
+      - line: "200 g de cantal entre-deux"
+    technique: hacher
+    duration: 10
+  - id: s8
+    label: "mélanger la farce"
+    inputs:
+      - s7
+      - line: "150 g de fromage blanc"
+      - { line: "1 œuf + 1 jaune", part: œuf entier }
+      - line: "2 c. à soupe de persil haché"
+      - line: "Poivre"
+    technique: melanger
+    duration: 3
+  - id: s9
+    label: "diviser en 6, étaler en ovales"
+    detail: "10 x 20 cm, papier cuisson"
+    inputs: [s6]
+    technique: etaler
+    duration: 10
+  - id: s10
+    label: "laisser reposer"
+    detail: "15 min"
+    inputs: [s9]
+    technique: reposer
+    duration: 15
+  - id: s11
+    label: "garnir, rabattre, badigeonner"
+    detail: "jaune battu, en barquettes"
+    inputs:
+      - s10
+      - s8
+      - { line: "1 œuf + 1 jaune", part: jaune }
+    technique: faconner
+    duration: 10
+  - id: s12
+    label: "cuire"
+    detail: "10 min, four à 180 °C"
+    inputs: [s11]
+    technique: cuire-four
+    duration: 10
+  - id: s13
+    label: "casser un œuf, recuire"
+    detail: "5 à 6 min"
+    inputs:
+      - s12
+      - line: "6 petits œufs"
+    technique: cuire-four
+    duration: 6

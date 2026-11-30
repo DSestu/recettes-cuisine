@@ -1,0 +1,100 @@
+# Steps for _recipes/soupe_a_loignon.md — schema: scripts/validate_steps.py
+source_hash: 5029c7c9132a
+steps:
+  - id: s0
+    label: "Préchauffer le four"
+    detail: "180 °C (th. 6)"
+    before: true
+    technique: prechauffer
+    duration: 10
+  - id: s1
+    label: "éplucher, émincer"
+    inputs:
+      - line: "400 g d'oignons"
+    technique: emincer
+    duration: 8
+  - id: s2
+    label: "faire revenir les oignons"
+    detail: "jusqu'à belle couleur blonde"
+    inputs:
+      - s1
+      - { line: "100 g de beurre", part: cuisson }
+    technique: revenir
+    duration: 10
+  - id: s3
+    label: "ajouter la farine, dorer"
+    detail: "en remuant à la cuillère en bois"
+    inputs:
+      - s2
+      - line: "2 cuillères à soupe de farine"
+    technique: revenir
+    duration: 3
+  - id: s4
+    label: "ajouter le bouillon, cuire"
+    detail: "6 louches chaudes, 15 min feu moyen"
+    inputs:
+      - s3
+      - { line: "1,5 litre de bouillon ou d'eau", part: "6 louches" }
+    technique: mijoter
+    duration: 15
+  - id: s5
+    label: "griller la baguette tranchée"
+    detail: "coupée en long puis en tranches"
+    inputs:
+      - line: "1 baguette de pain"
+      - line: "200 g de pain"
+    technique: griller
+    duration: 8
+  - id: s6
+    label: "battre jaunes, crème, porto"
+    detail: "option : avec la muscade râpée"
+    inputs:
+      - line: "3 jaunes d'œufs (facultatif)"
+      - line: "Crème fraîche (facultatif)"
+      - line: "1 verre de porto (facultatif)"
+      - line: "Noix de muscade (facultatif)"
+    technique: fouetter
+    duration: 3
+  - id: s7
+    label: "ajouter du bouillon, cuire"
+    detail: "sans bouillir, en remuant"
+    inputs:
+      - s6
+      - { line: "1,5 litre de bouillon ou d'eau", part: "un verre" }
+    technique: cuire
+    active: true
+    duration: 5
+  - id: s8
+    label: "alterner pain, gruyère, beurre"
+    detail: "en couches, tour de moulin à poivre"
+    inputs:
+      - s5
+      - { line: "100 g de gruyère", part: couches }
+      - { line: "100 g de beurre", part: lamelles }
+      - line: "Sel, poivre"
+    technique: assembler
+    duration: 8
+  - id: s9
+    label: "verser le bouillon chaud"
+    detail: "couvrir quelques minutes"
+    inputs:
+      - s8
+      - s4
+      - s7
+      - { line: "1,5 litre de bouillon ou d'eau", part: reste }
+    technique: verser
+    duration: 5
+  - id: s10
+    label: "couvrir de chapelure, gruyère"
+    inputs:
+      - s9
+      - line: "1 paquet de chapelure"
+      - { line: "100 g de gruyère", part: dessus }
+    technique: saupoudrer
+    duration: 2
+  - id: s11
+    label: "gratiner au four"
+    detail: "20 min env., 180 °C, à découvert"
+    inputs: [s10]
+    technique: gratiner
+    duration: 20

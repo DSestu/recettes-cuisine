@@ -1,0 +1,70 @@
+# Steps for _recipes/tiramisu_classique.md — schema: scripts/validate_steps.py
+source_hash: 2a2b17a9b5b2
+steps:
+  - id: s1
+    label: "mélanger, laisser refroidir"
+    inputs:
+      - line: "300 ml de café fort, refroidi"
+      - line: "2 sachets de sucre vanillé (ou 2 c. à c. d'extrait de vanille)"
+    technique: melanger
+    duration: 15
+  - id: s2
+    label: "ajouter"
+    inputs:
+      - s1
+      - line: "3 à 4 c. à s. d'amaretto ou de marsala (optionnel)"
+      - line: "(Option) 5 bouchons de Marsala (marque Perlino) à la place des c. à s."
+    technique: ajouter
+    duration: 1
+  - id: s3
+    label: "fouetter jusqu'à blanchiment"
+    inputs:
+      - { line: "4 œufs (blancs et jaunes séparés)", part: jaunes }
+      - line: "150 g de sucre en poudre"
+    technique: fouetter
+    duration: 5
+  - id: s4
+    label: "fouetter, crème lisse"
+    inputs:
+      - s3
+      - line: "500 g de mascarpone"
+    technique: fouetter
+    duration: 3
+  - id: s5
+    label: "monter en neige bien ferme"
+    inputs:
+      - { line: "4 œufs (blancs et jaunes séparés)", part: blancs }
+    technique: monter
+    duration: 5
+  - id: s6
+    label: "incorporer délicatement"
+    inputs: [s4, s5]
+    technique: incorporer
+    duration: 3
+  - id: s7
+    label: "tremper"
+    detail: "aller-retour"
+    inputs:
+      - s2
+      - line: "30 à 40 biscuits cuillère"
+    technique: tremper
+    duration: 5
+  - id: s8
+    label: "monter en couches"
+    detail: "finir par la crème"
+    inputs: [s7, s6]
+    technique: assembler
+    duration: 5
+  - id: s9
+    label: "filmer, réfrigérer"
+    detail: "4 h min."
+    inputs: [s8]
+    technique: refrigerer
+    duration: 240
+  - id: s10
+    label: "saupoudrer, servir"
+    inputs:
+      - s9
+      - line: "Cacao amer non sucré (pour saupoudrer)"
+    technique: saupoudrer
+    duration: 2

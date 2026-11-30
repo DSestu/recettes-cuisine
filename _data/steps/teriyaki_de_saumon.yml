@@ -1,0 +1,39 @@
+# Steps for _recipes/teriyaki_de_saumon.md — schema: scripts/validate_steps.py
+source_hash: acced6367420
+steps:
+  - id: s1
+    label: "mariner le saumon"
+    detail: "10 min, égoutter, garder la marinade"
+    inputs:
+      - line: "4 filets de saumon (700 g), sans peau"
+    technique: mariner
+    duration: 10
+  - id: s2
+    label: "tremper dans l'eau glacée"
+    detail: "15 min"
+    inputs:
+      - line: "120 g de daikon, en fines lanières"
+    technique: tremper
+    duration: 15
+  - id: s3
+    label: "égoutter le daikon"
+    inputs: [s2]
+    technique: egoutter
+    duration: 1
+  - id: s4
+    label: "cuire à la poêle-gril"
+    detail: "en badigeonnant de marinade"
+    inputs: [s1]
+    technique: griller
+    duration: 10
+  - id: s5
+    label: "bouillir la marinade, mijoter"
+    detail: "5 min, jusqu'à épaississement"
+    technique: mijoter
+    duration: 8
+  - id: s6
+    label: "servir, napper de sauce"
+    detail: "saumon avec le daikon"
+    inputs: [s4, s3, s5]
+    technique: servir
+    duration: 3

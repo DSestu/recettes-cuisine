@@ -1,0 +1,76 @@
+# Steps for _recipes/poulet_saute_au_caramel.md — schema: scripts/validate_steps.py
+source_hash: 3404a8363076
+steps:
+  - id: s1
+    label: "mélanger la marinade"
+    inputs:
+      - line: "1 oignon haché"
+      - line: "3 tomates ébouillantées, pelées et concassées"
+      - line: "1 branche de céleri parée et émincée"
+      - line: "1 c. à s. de ciboule hachée"
+      - line: "3 c. à s. de persil plat haché"
+      - line: "2 gousses d'ail écrasées"
+      - line: "1 c. à c. de thym frais, effeuillé"
+      - line: "1 c. à s. de jus de citron vert"
+      - line: "2 c. à s. de sauce chili douce"
+      - line: "½ c. à c. de sel"
+      - line: "½ c. à c. de poivre noir du moulin"
+    technique: melanger
+    duration: 5
+  - id: s2
+    label: "enrober le poulet, mariner"
+    detail: "12 h au réfrigérateur"
+    inputs:
+      - s1
+      - line: "8 pilons de poulet (1,2 kg)"
+    technique: mariner
+    duration: 720
+  - id: s3
+    label: "chauffer huile et sucre"
+    detail: "jusqu'aux bulles"
+    inputs:
+      - line: "2 c. à s. d'huile d'olive"
+      - line: "2 c. à s. de sucre brut (muscovado)"
+    technique: carameliser
+    duration: 5
+  - id: s4
+    label: "égoutter, dorer le poulet"
+    detail: "en plusieurs fois, réserver"
+    inputs: [s2, s3]
+    technique: dorer
+    duration: 15
+  - id: s5
+    label: "déglacer au bouillon"
+    detail: "avec le concentré de tomates"
+    inputs:
+      - line: "500 ml de bouillon de poulet"
+      - line: "1 c. à s. de concentré de tomates"
+    technique: deglacer
+    duration: 3
+  - id: s6
+    label: "ajouter poulet et carottes"
+    inputs:
+      - s5
+      - s4
+      - line: "2 carottes pelées et coupées en tranches de 1 cm"
+    technique: ajouter
+    duration: 3
+  - id: s7
+    label: "couvrir, cuire à feu doux"
+    detail: "45 min, retourner une fois"
+    inputs: [s6]
+    technique: mijoter
+    duration: 45
+  - id: s8
+    label: "réduire de moitié"
+    detail: "à découvert, remuer délicatement"
+    inputs: [s7]
+    technique: reduire
+    duration: 15
+  - id: s9
+    label: "servir avec le citron vert"
+    inputs:
+      - s8
+      - line: "1 citron vert coupé en quartiers"
+    technique: servir
+    duration: 2

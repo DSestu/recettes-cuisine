@@ -1,0 +1,38 @@
+# Steps for _recipes/curry_rouge_au_poulet.md — schema: scripts/validate_steps.py
+source_hash: 3238c130ffd9
+steps:
+  - id: s1
+    label: "faire revenir, remuer"
+    detail: "jusqu'à oignons tendres"
+    inputs:
+      - line: "2 c. à s. de ghee"
+      - line: "2 oignons (300 g) émincés"
+      - line: "4 gousses d'ail écrasées"
+      - line: "2 c. à c. de gingembre frais finement râpé"
+      - line: "1 poivron rouge (200 g) en morceaux"
+      - line: "2 c. à c. de cumin moulu"
+      - line: "2 c. à c. de coriandre moulue"
+      - line: "2 c. à c. de paprika doux"
+      - line: "1 c. à c. de piment en poudre"
+    technique: revenir
+    duration: 12
+  - id: s2
+    label: "ajouter, couvrir, frémir"
+    detail: "20 min"
+    inputs:
+      - s1
+      - line: "1 c. à s. de concentré de tomates"
+      - line: "425 g de tomates pelées en conserve"
+      - line: "6 blancs de poulet (1 kg)"
+      - line: "500 ml de bouillon de volaille"
+    technique: mijoter
+    duration: 20
+  - id: s3
+    label: "incorporer, laisser mijoter"
+    detail: "15 min"
+    inputs:
+      - s2
+      - line: "60 ml de crème liquide"
+      - line: "1 c. à s. de concentré de tamarin"
+    technique: mijoter
+    duration: 15

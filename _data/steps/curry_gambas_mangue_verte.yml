@@ -1,0 +1,56 @@
+# Steps for _recipes/curry_gambas_mangue_verte.md — schema: scripts/validate_steps.py
+source_hash: 396d404730d0
+steps:
+  - id: s1
+    label: "décortiquer les gambas"
+    detail: "queue intacte"
+    inputs:
+      - line: "1,5 kg de grosses gambas crues"
+    technique: eplucher
+    duration: 15
+  - id: s2
+    label: "peler, détailler en dés"
+    inputs:
+      - line: "2 mangues vertes (860 g) pelées et détaillées en dés"
+    technique: couper
+    duration: 8
+  - id: s3
+    label: "faire revenir l'oignon"
+    inputs:
+      - line: "2 c. à s. d'huile végétale"
+      - line: "1 gros oignon (200 g) haché"
+    technique: revenir
+    duration: 5
+  - id: s4
+    label: "ajouter les épices broyées"
+    detail: "jusqu'à ce qu'elles embaument"
+    inputs: [s3]
+    technique: ajouter
+    duration: 2
+  - id: s5
+    label: "ajouter le reste, frémir"
+    detail: "5 min sans couvrir"
+    inputs:
+      - s4
+      - s1
+      - s2
+      - line: "8 feuilles de curry ciselées"
+      - line: "100 ml de lait de coco en poudre"
+      - line: "400 ml d'eau bouillante"
+    technique: mijoter
+    duration: 5
+  - id: s6
+    label: "incorporer la crème"
+    detail: "hors du feu"
+    inputs:
+      - s5
+      - line: "80 ml de crème liquide"
+    technique: incorporer
+    duration: 2
+  - id: s7
+    label: "décorer d'oignon vert"
+    inputs:
+      - s6
+      - line: "Oignons verts émincés pour décorer"
+    technique: servir
+    duration: 1

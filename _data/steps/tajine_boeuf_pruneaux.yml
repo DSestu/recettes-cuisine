@@ -1,0 +1,103 @@
+# Steps for _recipes/tajine_boeuf_pruneaux.md — schema: scripts/validate_steps.py
+source_hash: "1e0626854427"
+steps:
+  - id: s1
+    label: "mélanger oignons et épices"
+    inputs:
+      - line: "2 gros oignons rouges (600 g) hachés"
+      - line: "2 c. à s. d'huile d'olive"
+      - line: "1 c. à c. de poivre noir concassé"
+      - line: "1 pincée de filaments de safran"
+      - { line: "1 c. à s. de cannelle + 1 pincée pour les pruneaux", part: tajine }
+      - line: "1/4 de c. à c. de gingembre moulu"
+    technique: melanger
+    duration: 5
+  - id: s2
+    label: "enrober le bœuf"
+    detail: "retourner plusieurs fois"
+    inputs:
+      - s1
+      - line: "1 kg de palette de bœuf en cubes de 4 cm"
+    technique: melanger
+    duration: 3
+  - id: s3
+    label: "porter l'eau à ébullition"
+    detail: "en cocotte"
+    inputs:
+      - line: "250 ml d'eau"
+    technique: bouillir
+    duration: 5
+  - id: s4
+    label: "ajouter beurre, tomates, bœuf"
+    detail: "½ sucre, 75 g d'amandes"
+    inputs:
+      - s3
+      - line: "50 g de beurre coupé en petits dés"
+      - line: "425 g de tomates concassées en conserve"
+      - { line: "2 c. à s. de sucre", part: moitié }
+      - { line: "100 g d'amandes effilées grillées", qty: "75 g" }
+      - s2
+    technique: ajouter
+    duration: 3
+  - id: s5
+    label: "mijoter à couvert"
+    detail: "1 h 30, petit feu"
+    inputs: [s4]
+    technique: mijoter
+    duration: 90
+  - id: s6
+    label: "mijoter encore"
+    detail: "30 min, après prélèvement de 250 ml de jus"
+    inputs: [s5]
+    technique: mijoter
+    duration: 30
+  - id: s7
+    label: "faire gonfler les pruneaux"
+    detail: "20 min, eau bouillante, égoutter"
+    inputs:
+      - line: "250 g de pruneaux dénoyautés"
+    technique: tremper
+    duration: 20
+  - id: s8
+    label: "cuire avec cannelle et sucre"
+    detail: "liquide réservé, 15 min, fondants"
+    inputs:
+      - s7
+      - { line: "1 c. à s. de cannelle + 1 pincée pour les pruneaux", part: pruneaux }
+      - { line: "2 c. à s. de sucre", part: reste }
+    technique: reduire
+    duration: 15
+  - id: s9
+    label: "incorporer au tajine"
+    inputs: [s6, s8]
+    technique: incorporer
+    duration: 2
+  - id: s10
+    label: "faire gonfler la graine"
+    detail: "5 min, eau bouillante, couvert"
+    inputs:
+      - line: "300 g de couscous (pour le couscous aux épinards)"
+      - line: "375 ml d'eau bouillante"
+    technique: tremper
+    duration: 5
+  - id: s11
+    label: "aérer, incorporer épinards"
+    detail: "à la fourchette"
+    inputs:
+      - s10
+      - line: "80 g de pousses d'épinard ciselées"
+    technique: incorporer
+    duration: 3
+  - id: s12
+    label: "répartir amandes, zeste"
+    inputs:
+      - s9
+      - { line: "100 g d'amandes effilées grillées", qty: "25 g" }
+      - line: "1 c. à c. de zeste de citron râpé"
+    technique: saupoudrer
+    duration: 2
+  - id: s13
+    label: "servir avec le couscous"
+    inputs: [s12, s11]
+    technique: servir
+    duration: 1

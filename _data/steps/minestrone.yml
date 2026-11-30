@@ -1,0 +1,54 @@
+# Steps for _recipes/minestrone.md — schema: scripts/validate_steps.py
+source_hash: 7d6c23b636e6
+steps:
+  - id: s1
+    label: "couper en dés"
+    inputs:
+      - line: "1/2 saucisse de morteau"
+    technique: couper
+    duration: 3
+  - id: s2
+    label: "couper en petits morceaux"
+    inputs:
+      - line: "1 oignon"
+      - line: "1 ail"
+    technique: couper
+    duration: 3
+  - id: s3
+    label: "couper en petits morceaux"
+    inputs:
+      - line: "3 carottes"
+      - line: "1 poireau"
+      - line: "1 grosse patate"
+    technique: couper
+    duration: 8
+  - id: s4
+    label: "revenir lardons, saucisse"
+    inputs:
+      - line: "1 petite portion de lardons"
+      - s1
+    technique: revenir
+    duration: 5
+  - id: s5
+    label: "ajouter oignon et ail"
+    detail: "puis 1 L d'eau"
+    inputs: [s4, s2]
+    technique: revenir
+    duration: 3
+  - id: s6
+    label: "ajouter les légumes, le reste"
+    detail: "saler, poivrer"
+    inputs:
+      - s5
+      - s3
+      - line: "1 tasse orge perlé ou épeautre 1 tasse"
+      - line: "2 tasses moyennes de lentilles corail"
+      - line: "1 petite boîte de tomates en dés"
+    technique: ajouter
+    duration: 3
+  - id: s7
+    label: "couvrir d'eau, cuire 1 h"
+    detail: "eau au double de la hauteur"
+    inputs: [s6]
+    technique: mijoter
+    duration: 60

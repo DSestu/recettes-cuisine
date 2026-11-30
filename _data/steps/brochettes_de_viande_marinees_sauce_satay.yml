@@ -1,0 +1,44 @@
+# Steps for _recipes/brochettes_de_viande_marinees_sauce_satay.md — schema: scripts/validate_steps.py
+source_hash: 7635cc539ee8
+steps:
+  - id: s1
+    label: "détailler, piquer"
+    detail: "bandes de 1,5 cm, en accordéon"
+    inputs:
+      - line: "250 g de blanc de poulet"
+      - line: "250 g de filet de bœuf"
+      - line: "250 g de filet de porc"
+    technique: couper
+    duration: 15
+  - id: s2
+    label: "fouetter la marinade"
+    inputs:
+      - line: "2 gousses d'ail pilées"
+      - line: "2 c. à c. de sucre de palme râpé ou sucre roux"
+      - line: "¼ de c. à c. de sambal oelek"
+      - line: "1 c. à c. de curcuma moulu"
+      - line: "¼ de c. à c. de curry en poudre"
+      - line: "½ c. à c. de cumin moulu"
+      - line: "½ c. à c. de coriandre séchée en poudre"
+      - line: "2 c. à s. d'huile végétale"
+    technique: fouetter
+    duration: 3
+  - id: s3
+    label: "badigeonner, mariner"
+    detail: "3 h min. au réfrigérateur"
+    inputs: [s1, s2]
+    technique: mariner
+    duration: 180
+  - id: s4
+    label: "griller en badigeonnant"
+    detail: "gril en fonte ou barbecue"
+    inputs: [s3]
+    technique: griller
+    duration: 15
+  - id: s5
+    label: "servir avec la sauce satay"
+    inputs:
+      - s4
+      - line: "sauce satay"
+    technique: servir
+    duration: 2

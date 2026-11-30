@@ -1,0 +1,47 @@
+# Steps for _components/sauce_au_vin_rouge.md — schema: scripts/validate_steps.py
+source_hash: acd43ffaee6b
+steps:
+  - id: s1
+    label: "peler, hacher grossièrement"
+    inputs:
+      - line: "2 carottes fines"
+      - line: "1 petit oignon rouge"
+      - line: "2 échalotes"
+    technique: hacher
+    duration: 8
+  - id: s2
+    label: "faire rissoler"
+    detail: "5 min, feu vif"
+    inputs:
+      - s1
+      - { line: "50 g de beurre", qty: "20 g" }
+    technique: revenir
+    duration: 5
+  - id: s3
+    label: "incorporer le vin, réduire"
+    detail: "de moitié"
+    inputs:
+      - s2
+      - line: "25 cl de vin rouge"
+    technique: reduire
+    duration: 8
+  - id: s4
+    label: "ajouter le reste, mijoter"
+    detail: "une dizaine de minutes"
+    inputs:
+      - s3
+      - line: "1 c. à soupe de concentré de tomate"
+      - line: "15 cl de fond de veau"
+      - line: "2 pincées de piment de Cayenne"
+      - line: "1 feuille de laurier"
+      - line: "Sel et poivre"
+    technique: mijoter
+    duration: 10
+  - id: s5
+    label: "ajouter le beurre en fouettant"
+    detail: "rectifier l'assaisonnement"
+    inputs:
+      - s4
+      - { line: "50 g de beurre", qty: "30 g" }
+    technique: emulsionner
+    duration: 2

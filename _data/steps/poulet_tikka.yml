@@ -1,0 +1,36 @@
+# Steps for _recipes/poulet_tikka.md — schema: scripts/validate_steps.py
+source_hash: bee611294b6f
+steps:
+  - id: s1
+    label: "couper en deux, entailler"
+    detail: "3 entailles peu profondes par morceau"
+    inputs:
+      - line: "6 blancs de poulet sans la peau (1,2 kg)"
+    technique: couper
+    duration: 8
+  - id: s2
+    label: "mélanger la marinade"
+    inputs:
+      - line: "4 cm (20 g) de gingembre frais, râpé"
+      - line: "2 gousses d'ail écrasées"
+      - line: "2 c. à s. de jus de citron"
+      - line: "2 c. à c. de coriandre moulue"
+      - line: "2 c. à c. de cumin moulu"
+      - line: "½ c. à c. de piment moulu"
+      - line: "80 g de yaourt"
+      - line: "2 c. à s. de concentré de tomates"
+      - line: "1 pincée d'épices tandoori"
+    technique: melanger
+    duration: 3
+  - id: s3
+    label: "enrober, laisser mariner"
+    detail: "toute la nuit au réfrigérateur"
+    inputs: [s1, s2]
+    technique: mariner
+    duration: 720
+  - id: s4
+    label: "cuire à la plancha"
+    detail: "plancha huilée, poêle-gril ou gril du four"
+    inputs: [s3]
+    technique: griller
+    duration: 15

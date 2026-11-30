@@ -12,7 +12,7 @@ difficulty: 2
 tags:
 - plat principal
 - crevettes
-- oignons
+- oignon
 - huile d'arachide
 - bouillon de volaille
 - coriandre

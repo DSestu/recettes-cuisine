@@ -1,0 +1,45 @@
+# Steps for _recipes/poulet_miel_piments.md — schema: scripts/validate_steps.py
+source_hash: "792ea2208fca"
+steps:
+  - id: s1
+    label: "frire les vermicelles de soja"
+    detail: "petites quantités, jusqu'à gonflement"
+    inputs:
+      - line: "Huile végétale pour friture"
+      - line: "100 g de vermicelles de soja"
+    technique: frire
+    duration: 10
+  - id: s2
+    label: "faire sauter les aromates"
+    inputs:
+      - line: "1 c. à c. d'huile aux piments"
+      - line: "3 c. à c. d'huile d'arachide"
+      - line: "2 oignons (300 g), émincés"
+      - line: "4 gousses d'ail écrasées"
+      - line: "1 c. à s. de gingembre frais râpé"
+    technique: sauter
+    duration: 6
+  - id: s3
+    label: "ajouter poulet, miel, piments"
+    detail: "jusqu'à poulet cuit et doré"
+    inputs:
+      - s2
+      - line: "1 kg de blancs de poulet, coupés en deux"
+      - line: "125 ml de miel"
+      - line: "2 c. à s. de sauce aux piments douce"
+    technique: revenir
+    duration: 12
+  - id: s4
+    label: "incorporer brocolis, herbes"
+    detail: "sauter 1 min"
+    inputs:
+      - s3
+      - line: "500 g de brocolis chinois, coupés grossièrement"
+      - line: "40 g de ciboulette ciselée"
+    technique: sauter
+    duration: 2
+  - id: s5
+    label: "servir sur les nouilles frites"
+    inputs: [s1, s4]
+    technique: servir
+    duration: 2

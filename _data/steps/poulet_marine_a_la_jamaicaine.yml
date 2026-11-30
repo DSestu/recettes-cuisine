@@ -1,0 +1,48 @@
+# Steps for _recipes/poulet_marine_a_la_jamaicaine.md — schema: scripts/validate_steps.py
+source_hash: 2e9c3b6f5d56
+steps:
+  - id: s0
+    label: "Préchauffer le four"
+    detail: "180 °C"
+    before: true
+    technique: prechauffer
+    duration: 10
+  - id: s1
+    label: "mixer la marinade en purée"
+    inputs:
+      - line: "2 c. à s. de yaourt nature"
+      - line: "1 c. à s. de sauce chili"
+      - line: "2 c. à s. de jus de citron vert"
+      - line: "1 c. à c. de zeste de citron vert râpé"
+      - line: "1 c. à c. de quatre-épices"
+      - line: "½ c. à c. de sel fin"
+      - line: "½ c. à c. de poivre noir du moulin"
+      - line: "1 oignon haché"
+      - line: "2 gousses d'ail hachées"
+      - line: "1 c. à s. de gingembre frais râpé"
+      - line: "1 c. à s. de feuilles de coriandre ciselées"
+      - line: "1 c. à s. de graines de moutarde"
+      - line: "2 c. à s. de cassonade ou vergeoise blonde"
+      - line: "1 c. à s. d'huile d'olive"
+    technique: mixer
+    duration: 5
+  - id: s2
+    label: "enrober, mariner le poulet"
+    detail: "1 h, couvert, au réfrigérateur"
+    inputs:
+      - s1
+      - line: "4 blancs de poulet (700 g)"
+    technique: mariner
+    duration: 60
+  - id: s3
+    label: "cuire au four"
+    detail: "50 min, retourner à mi-cuisson"
+    inputs: [s2]
+    technique: cuire-four
+    duration: 50
+  - id: s4
+    label: "dorer au gril"
+    detail: "2 min de chaque côté"
+    inputs: [s3]
+    technique: griller
+    duration: 4

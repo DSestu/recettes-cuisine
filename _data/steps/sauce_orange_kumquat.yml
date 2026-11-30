@@ -1,0 +1,38 @@
+# Steps for _components/sauce_orange_kumquat.md — schema: scripts/validate_steps.py
+source_hash: 0dc00365f935
+steps:
+  - id: s1
+    label: "faire revenir kumquats et ail"
+    detail: "3 min dans la graisse de canard"
+    inputs:
+      - line: "3 c. à soupe de graisse de canard (réservées de la cuisson des magrets)"
+      - line: "300 g de kumquats, en rondelles"
+      - line: "3 gousses d'ail, épluchées et hachées"
+    technique: revenir
+    duration: 3
+  - id: s2
+    label: "verser vinaigre, vin, jus"
+    detail: "saler, poivrer"
+    inputs:
+      - s1
+      - line: "3 c. à soupe de vinaigre balsamique"
+      - line: "5 cl de vin blanc sec"
+      - line: "Jus de 2 oranges"
+      - line: "2 c. à soupe de miel"
+      - line: "Sel et poivre"
+    technique: verser
+    duration: 3
+  - id: s3
+    label: "laisser réduire"
+    detail: "5 min"
+    inputs: [s2]
+    technique: reduire
+    duration: 5
+  - id: s4
+    label: "ajouter les suprêmes"
+    detail: "5 min de cuisson"
+    inputs:
+      - s3
+      - line: "Suprêmes de 2 oranges"
+    technique: cuire
+    duration: 5

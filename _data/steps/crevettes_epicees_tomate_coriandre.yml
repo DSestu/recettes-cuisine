@@ -1,0 +1,54 @@
+# Steps for _recipes/crevettes_epicees_tomate_coriandre.md — schema: scripts/validate_steps.py
+source_hash: bccf471ad395
+steps:
+  - id: s1
+    label: "décortiquer"
+    detail: "queue intacte, filament retiré"
+    inputs:
+      - line: "1 kg de crevettes moyennes crues"
+    technique: eplucher
+    duration: 15
+  - id: s2
+    label: "mélanger épices et eau"
+    inputs:
+      - line: "2 c. à c. de paprika fort"
+      - line: "1 c. à c. de graines de coriandre concassées"
+      - line: "1 c. à c. de curcuma moulu"
+      - line: "1 c. à c. de cumin moulu"
+      - line: "1 c. à c. de poivre noir concassé"
+      - line: "¼ de c. à c. de clous de girofle moulus"
+      - line: "¼ de c. à c. de cardamome moulue"
+      - line: "60 ml d'eau"
+    technique: melanger
+    duration: 3
+  - id: s3
+    label: "faire revenir les oignons"
+    detail: "2 min en remuant"
+    inputs:
+      - line: "1 c. à s. d'huile d'olive"
+      - line: "2 oignons jaunes (300 g) émincés"
+    technique: revenir
+    duration: 2
+  - id: s4
+    label: "incorporer les épices"
+    detail: "jusqu'à ce que ça embaume"
+    inputs: [s3, s2]
+    technique: incorporer
+    duration: 3
+  - id: s5
+    label: "ajouter crevettes et tomates"
+    detail: "jusqu'à cuisson des crevettes"
+    inputs:
+      - s4
+      - s1
+      - line: "2 grosses tomates (500 g) coupées en petits dés"
+    technique: cuire
+    active: true
+    duration: 8
+  - id: s6
+    label: "incorporer la coriandre"
+    inputs:
+      - s5
+      - line: "2 c. à s. de feuilles de coriandre"
+    technique: servir
+    duration: 2

@@ -1,0 +1,45 @@
+# Steps for _recipes/saute_de_porc_aux_abricots_sauce_soja_citron_vert.md — schema: scripts/validate_steps.py
+source_hash: c97a8a97e7d9
+steps:
+  - id: s1
+    label: "faire revenir les oignons"
+    detail: "huile et sel"
+    inputs:
+      - line: "4 oignons en lamelles moyennes"
+      - line: "Huile d'olive"
+      - line: "Sel"
+    technique: revenir
+    duration: 5
+  - id: s2
+    label: "ajouter la viande, rissoler"
+    detail: "10 min en tout, en remuant"
+    inputs:
+      - s1
+      - line: "1,2 kg d'échine de porc en cubes"
+    technique: dorer
+    duration: 5
+  - id: s3
+    label: "verser le reste, couvrir"
+    detail: "avec un verre d'eau, 40 à 50 min"
+    inputs:
+      - s2
+      - line: "1 ou 2 citrons verts (zeste et jus)"
+      - line: "1 bouquet de coriandre fraîche ciselée"
+      - line: "6 c. à soupe de sauce soja"
+      - line: "3 c. à soupe de miel d'acacia"
+      - line: "Poivre du moulin"
+    technique: mijoter
+    duration: 45
+  - id: s4
+    label: "couper, rincer, sécher"
+    detail: "abricots en deux"
+    inputs:
+      - line: "15 petits abricots frais"
+    technique: couper
+    duration: 5
+  - id: s5
+    label: "ajouter les abricots"
+    detail: "10 min, puis servir"
+    inputs: [s3, s4]
+    technique: cuire
+    duration: 10

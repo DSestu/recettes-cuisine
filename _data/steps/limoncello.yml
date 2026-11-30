@@ -1,0 +1,36 @@
+# Steps for _recipes/limoncello.md — schema: scripts/validate_steps.py
+source_hash: a91d4e75e0cd
+steps:
+  - id: s1
+    label: "prélever les pelures"
+    detail: "sans le blanc"
+    inputs:
+      - line: "2,5 kg de citrons non traités (pelures uniquement, sans le blanc)"
+    technique: eplucher
+    duration: 25
+  - id: s2
+    label: "macérer dans l'alcool"
+    detail: "1 mois, secouer tous les 2-3 j"
+    inputs:
+      - s1
+      - line: "1 L d'alcool à 95°"
+    technique: mariner
+    duration: 43200
+  - id: s3
+    label: "faire frémir, dissoudre"
+    detail: "sucre dans l'eau"
+    inputs:
+      - line: "1,5 L d'eau"
+      - line: "800 g de sucre"
+    technique: chauffer
+    duration: 10
+  - id: s4
+    label: "laisser refroidir le sirop"
+    inputs: [s3]
+    technique: refroidir
+    duration: 30
+  - id: s5
+    label: "ajouter, filtrer, embouteiller"
+    inputs: [s2, s4]
+    technique: melanger
+    duration: 10

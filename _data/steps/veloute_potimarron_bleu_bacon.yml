@@ -1,0 +1,63 @@
+# Steps for _recipes/veloute_potimarron_bleu_bacon.md — schema: scripts/validate_steps.py
+source_hash: 6b95cb56f114
+steps:
+  - id: s1
+    label: "vider, éplucher, couper"
+    inputs:
+      - line: "1 petit potimarron Prince de Bretagne"
+    technique: couper
+    duration: 10
+  - id: s2
+    label: "éplucher, émincer"
+    inputs:
+      - line: "3 échalotes traditionnelles Prince de Bretagne"
+    technique: emincer
+    duration: 5
+  - id: s3
+    label: "faire revenir à feu doux"
+    inputs:
+      - s2
+      - line: "75 g de beurre"
+    technique: revenir
+    duration: 5
+  - id: s4
+    label: "ajouter potimarron et bouillon"
+    detail: "couvrir d'eau, 30 min"
+    inputs:
+      - s3
+      - s1
+      - line: "1 cube de bouillon de légumes"
+    technique: cuire
+    duration: 30
+  - id: s5
+    label: "griller sans matière grasse"
+    detail: "feu vif, égoutter sur papier"
+    inputs:
+      - line: "6 tranches de poitrine fumée"
+    technique: griller
+    duration: 8
+  - id: s6
+    label: "mixer avec la crème"
+    detail: "saler, poivrer, ajuster"
+    inputs:
+      - s4
+      - line: "40 cl de crème liquide"
+      - line: "Sel et poivre"
+    technique: mixer
+    duration: 5
+  - id: s7
+    label: "ciseler"
+    inputs:
+      - line: "6 brins de persil"
+    technique: ciseler
+    duration: 2
+  - id: s8
+    label: "parsemer de bleu, servir"
+    detail: "persil et bacon croustillant"
+    inputs:
+      - s6
+      - line: "180 g de bleu d'Auvergne"
+      - s7
+      - s5
+    technique: servir
+    duration: 3

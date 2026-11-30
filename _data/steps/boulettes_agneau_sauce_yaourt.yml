@@ -1,0 +1,51 @@
+# Steps for _recipes/boulettes_agneau_sauce_yaourt.md — schema: scripts/validate_steps.py
+source_hash: 99e9336bd82d
+steps:
+  - id: s1
+    label: "couvrir d'eau froide"
+    detail: "10 min"
+    inputs:
+      - line: "40 g de boulgour"
+    technique: tremper
+    duration: 10
+  - id: s2
+    label: "égoutter, tamponner"
+    inputs: [s1]
+    technique: egoutter
+    duration: 2
+  - id: s3
+    label: "mélanger avec la viande"
+    inputs:
+      - s2
+      - line: "500 g d'agneau haché"
+      - line: "1 œuf légèrement battu"
+      - line: "1 oignon (150 g) finement haché"
+      - line: "40 g de pignons de pin finement hachés"
+      - line: "2 c. à s. de menthe finement hachée"
+      - line: "2 c. à s. de persil plat finement haché"
+    technique: melanger
+    duration: 5
+  - id: s4
+    label: "façonner les boulettes"
+    inputs: [s3]
+    technique: faconner
+    duration: 10
+  - id: s5
+    label: "couvrir, réfrigérer"
+    detail: "30 min"
+    inputs: [s4]
+    technique: refrigerer
+    duration: 30
+  - id: s6
+    label: "frire en plusieurs tournées"
+    detail: "jusqu'à belle coloration"
+    inputs:
+      - s5
+      - line: "Huile végétale pour friture"
+    technique: frire
+    duration: 15
+  - id: s7
+    label: "servir avec la sauce"
+    inputs: [s6]
+    technique: servir
+    duration: 2

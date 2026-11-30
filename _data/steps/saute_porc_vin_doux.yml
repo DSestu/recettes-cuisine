@@ -1,0 +1,86 @@
+# Steps for _recipes/saute_porc_vin_doux.md — schema: scripts/validate_steps.py
+source_hash: f288d8ba243d
+steps:
+  - id: s1
+    label: "peler, émincer"
+    detail: "carottes, oignon, échalotes"
+    inputs:
+      - line: "400 g de carottes"
+      - line: "1 oignon"
+      - line: "2 échalotes"
+    technique: emincer
+    duration: 8
+  - id: s2
+    label: "éplucher, hacher"
+    inputs:
+      - line: "2 gousses d'ail"
+    technique: hacher
+    duration: 2
+  - id: s3
+    label: "couper en morceaux"
+    inputs:
+      - line: "250 g de fruits secs moelleux au choix (figues, abricots, pruneaux)"
+    technique: couper
+    duration: 3
+  - id: s4
+    label: "dorer le porc en cocotte"
+    detail: "10 min, de tous côtés, puis réserver"
+    inputs:
+      - line: "2 c. à soupe d'huile d'olive"
+      - line: "1,2 kg de cubes d'épaule de porc"
+    technique: dorer
+    duration: 10
+  - id: s5
+    label: "rissoler les légumes"
+    detail: "5 min dans la cocotte"
+    inputs: [s1, s2]
+    technique: revenir
+    duration: 5
+  - id: s6
+    label: "verser le muscat, réduire"
+    detail: "quelques minutes"
+    inputs:
+      - s5
+      - line: "20 cl de muscat"
+    technique: reduire
+    duration: 4
+  - id: s7
+    label: "remettre porc, fruits secs"
+    detail: "bouillon, thym, concentré, épices"
+    inputs:
+      - s4
+      - s6
+      - s3
+      - line: "2 brins de thym"
+      - line: "25 cl de bouillon de volaille"
+      - line: "1 c. à soupe de concentré de tomate"
+      - line: "3 pincées de 4 épices"
+      - line: "Sel et poivre"
+    technique: assembler
+    duration: 3
+  - id: s8
+    label: "laisser cuire à couvert"
+    detail: "30 min"
+    inputs: [s7]
+    technique: mijoter
+    duration: 30
+  - id: s9
+    label: "incorporer le miel"
+    detail: "rectifier, 10 min sans couvrir"
+    inputs:
+      - s8
+      - line: "1 c. à soupe de miel"
+    technique: mijoter
+    duration: 10
+  - id: s10
+    label: "ciseler le cerfeuil"
+    inputs:
+      - line: "5 brins de cerfeuil"
+    technique: ciseler
+    duration: 2
+  - id: s11
+    label: "ajouter le cerfeuil, servir"
+    detail: "avec du riz"
+    inputs: [s9, s10]
+    technique: servir
+    duration: 1

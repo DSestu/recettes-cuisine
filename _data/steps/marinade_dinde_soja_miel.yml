@@ -1,0 +1,32 @@
+# Steps for _components/marinade_dinde_soja_miel.md — schema: scripts/validate_steps.py
+source_hash: 78cfcb09e8e6
+steps:
+  - id: s1
+    label: "peler, hacher"
+    inputs:
+      - line: "1 gousse d'ail"
+    technique: hacher
+    duration: 2
+  - id: s2
+    label: "fouetter avec le reste"
+    inputs:
+      - s1
+      - line: "1 c. à café de gingembre râpé"
+      - line: "10 cl de sauce soja"
+      - line: "2 c. à soupe de vinaigre de cidre"
+      - line: "2 c. à soupe de miel"
+      - line: "2 c. à soupe d'huile d'olive"
+      - line: "2 c. à soupe de sucre roux"
+    technique: fouetter
+    duration: 3
+  - id: s3
+    label: "porter à ébullition, réduire"
+    detail: "5 min"
+    inputs: [s2]
+    technique: reduire
+    duration: 5
+  - id: s4
+    label: "laisser refroidir"
+    inputs: [s3]
+    technique: refroidir
+    duration: 5

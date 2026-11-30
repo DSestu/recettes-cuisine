@@ -1,0 +1,25 @@
+# Steps for _components/rillettes_de_thon.md — schema: scripts/validate_steps.py
+source_hash: 71f6233b0b03
+steps:
+  - id: s1
+    label: "égoutter, émietter"
+    detail: "à la fourchette"
+    inputs:
+      - line: "1 boîte de thon au naturel"
+    technique: emietter
+    duration: 3
+  - id: s2
+    label: "incorporer au fromage frais"
+    inputs:
+      - s1
+      - line: "100 g de fromage frais"
+    technique: melanger
+    duration: 2
+  - id: s3
+    label: "verser le jus de citron"
+    detail: "saler, poivrer"
+    inputs:
+      - s2
+      - line: "½ citron (jus)"
+    technique: verser
+    duration: 1

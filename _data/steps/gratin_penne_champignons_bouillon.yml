@@ -1,0 +1,93 @@
+# Steps for _recipes/gratin_penne_champignons_bouillon.md — schema: scripts/validate_steps.py
+source_hash: 5c761682f357
+steps:
+  - id: s0
+    label: "Préchauffer le four"
+    detail: "180 °C"
+    before: true
+    technique: prechauffer
+    duration: 15
+  - id: s00
+    label: "Beurrer un plat"
+    before: true
+    inputs:
+      - { line: "10 g de beurre (+ pour le moule)", part: moule }
+    technique: beurrer
+    duration: 2
+  - id: s1
+    label: "nettoyer, émincer"
+    detail: "pied coupé"
+    inputs:
+      - line: "400 g de champignons de Paris"
+    technique: emincer
+    duration: 5
+  - id: s2
+    label: "peler, hacher"
+    inputs:
+      - line: "2 échalotes"
+    technique: hacher
+    duration: 3
+  - id: s3
+    label: "peler, hacher"
+    inputs:
+      - line: "1 gousse d'ail"
+    technique: hacher
+    duration: 2
+  - id: s4
+    label: "cuire al dente, égoutter"
+    inputs:
+      - line: "500 g de pennes"
+    technique: bouillir
+    duration: 12
+  - id: s5
+    label: "faire sauter les champignons"
+    detail: "5 min, saler, poivrer"
+    inputs:
+      - s1
+      - line: "2 c. à soupe d'huile"
+      - { line: "10 g de beurre (+ pour le moule)", part: sauté }
+      - line: "Sel et poivre"
+    technique: sauter
+    duration: 5
+  - id: s6
+    label: "ajouter échalotes et ail"
+    detail: "poursuivre 3 min"
+    inputs: [s5, s2, s3]
+    technique: revenir
+    duration: 3
+  - id: s7
+    label: "lier au bouillon et à la crème"
+    detail: "farine, puis bouillon, crème, muscade, 2 min"
+    inputs:
+      - s6
+      - line: "1 c. à soupe rase de farine"
+      - line: "70 cl de bouillon de volaille"
+      - line: "10 cl de crème liquide entière"
+      - line: "2 pincées de muscade"
+    technique: cuire
+    active: true
+    duration: 3
+  - id: s8
+    label: "incorporer pâtes et épinards"
+    detail: "hors du feu, avec ½ du parmesan"
+    inputs:
+      - s7
+      - s4
+      - line: "100 g de pousses d'épinards"
+      - { line: "100 g de parmesan râpé", part: moitié }
+    technique: incorporer
+    duration: 3
+  - id: s9
+    label: "transvaser, couvrir, refroidir"
+    detail: "en remuant de temps en temps"
+    inputs: [s8]
+    technique: refroidir
+    duration: 10
+  - id: s10
+    label: "saupoudrer, enfourner"
+    detail: "30 min, 180 °C"
+    inputs:
+      - s9
+      - { line: "100 g de parmesan râpé", part: reste }
+    technique: gratiner
+    duration: 30

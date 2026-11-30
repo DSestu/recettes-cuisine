@@ -1,0 +1,46 @@
+# Steps for _components/marinade_gingembre_soja.md — schema: scripts/validate_steps.py
+source_hash: 76b7e10d57bb
+steps:
+  - id: s1
+    label: "éplucher, dégermer, hacher"
+    inputs:
+      - line: "2 gousses d'ail"
+    technique: hacher
+    duration: 3
+  - id: s2
+    label: "peler, hacher"
+    inputs:
+      - line: "10 g de gingembre frais"
+    technique: hacher
+    duration: 2
+  - id: s3
+    label: "ciseler tiges et vert"
+    inputs:
+      - line: "6 tiges de cébette"
+    technique: ciseler
+    duration: 3
+  - id: s4
+    label: "mélanger dans un bol"
+    inputs:
+      - line: "1/2 citron vert (jus)"
+      - line: "8 cl de sauce soja"
+      - line: "2 c. à soupe d'huile de sésame grillé"
+      - line: "1 c. à soupe bombée de miel liquide"
+      - s3
+      - s2
+      - s1
+    technique: melanger
+    duration: 3
+  - id: s5
+    label: "poivrer"
+    inputs:
+      - s4
+      - line: "Poivre"
+    technique: assaisonner
+    duration: 1
+  - id: s6
+    label: "laisser reposer au frais"
+    detail: "sur viande ou poisson, 1 h min."
+    inputs: [s5]
+    technique: mariner
+    duration: 60

@@ -1,0 +1,75 @@
+# Steps for _recipes/soupe_lentille_lard_carottes_celerie_oeuf_poche.md — schema: scripts/validate_steps.py
+source_hash: fad0af89c7ba
+steps:
+  - id: s1
+    label: "rincer, égoutter"
+    inputs:
+      - line: "800 g de lentilles cuites au naturel"
+    technique: egoutter
+    duration: 3
+  - id: s2
+    label: "effiler, émincer"
+    inputs:
+      - line: "1 branche de céleri"
+    technique: emincer
+    duration: 3
+  - id: s3
+    label: "peler, ciseler"
+    inputs:
+      - line: "1 oignon"
+    technique: ciseler
+    duration: 3
+  - id: s4
+    label: "éplucher, couper en rondelles"
+    inputs:
+      - line: "2 carottes"
+    technique: couper
+    duration: 3
+  - id: s5
+    label: "tailler en lardons"
+    inputs:
+      - line: "150 g de lard"
+    technique: couper
+    duration: 3
+  - id: s6
+    label: "faire rissoler lardons, oignon"
+    detail: "5 min, filet d'huile"
+    inputs:
+      - s5
+      - s3
+      - line: "Huile d'olive"
+    technique: revenir
+    duration: 5
+  - id: s7
+    label: "ajouter le reste, mouiller"
+    detail: "feu doux, 25 min"
+    inputs:
+      - s6
+      - s4
+      - s2
+      - s1
+      - line: "1 c. à soupe de concentré de tomate"
+      - line: "Sel et poivre"
+    technique: mijoter
+    duration: 25
+  - id: s8
+    label: "chauffer l'eau vinaigrée"
+    detail: "créer un tourbillon"
+    inputs:
+      - line: "1 c. à soupe de vinaigre blanc"
+    technique: chauffer
+    duration: 5
+  - id: s9
+    label: "pocher les œufs"
+    detail: "3 min chacun, égoutter"
+    inputs:
+      - s8
+      - line: "6 œufs"
+    technique: pocher
+    duration: 12
+  - id: s10
+    label: "répartir, poser un œuf, servir"
+    detail: "saler, poivrer"
+    inputs: [s7, s9]
+    technique: servir
+    duration: 3

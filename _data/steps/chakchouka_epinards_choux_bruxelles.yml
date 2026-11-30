@@ -1,0 +1,99 @@
+# Steps for _recipes/chakchouka_epinards_choux_bruxelles.md — schema: scripts/validate_steps.py
+source_hash: 33c9058ae943
+steps:
+  - id: s1
+    label: "peler, hacher"
+    inputs:
+      - line: "1 oignon"
+    technique: hacher
+    duration: 3
+  - id: s2
+    label: "peler, hacher"
+    inputs:
+      - line: "2 gousses d'ail"
+    technique: hacher
+    duration: 2
+  - id: s3
+    label: "épépiner, hacher"
+    inputs:
+      - line: "1 petit piment vert"
+    technique: hacher
+    duration: 2
+  - id: s4
+    label: "couper en quartiers"
+    detail: "les plus petits entiers"
+    inputs:
+      - line: "300 g de choux de Bruxelles"
+    technique: couper
+    duration: 5
+  - id: s5
+    label: "effeuiller"
+    inputs:
+      - line: "3 brins de coriandre"
+    technique: couper
+    duration: 2
+  - id: s6
+    label: "presser"
+    inputs:
+      - line: "½ citron"
+    technique: ecraser
+    duration: 1
+  - id: s7
+    label: "griller le cumin"
+    detail: "30 secondes"
+    inputs:
+      - line: "2 c. à soupe d'huile d'olive"
+      - line: "1 c. à café de graines de cumin"
+    technique: revenir
+    duration: 2
+  - id: s8
+    label: "faire fondre l'oignon"
+    detail: "3 min"
+    inputs: [s7, s1]
+    technique: revenir
+    duration: 3
+  - id: s9
+    label: "ajouter ail et piment"
+    inputs: [s8, s2, s3]
+    technique: ajouter
+    duration: 2
+  - id: s10
+    label: "cuire les choux à couvert"
+    detail: "5 min"
+    inputs: [s9, s4]
+    technique: cuire
+    duration: 5
+  - id: s11
+    label: "ajouter les épinards"
+    detail: "laisser tomber 2 min"
+    inputs:
+      - s10
+      - line: "400 g de pousses d'épinard"
+    technique: cuire
+    duration: 2
+  - id: s12
+    label: "arroser de citron, saler"
+    inputs:
+      - s11
+      - s6
+      - line: "Sel"
+    technique: assaisonner
+    duration: 1
+  - id: s13
+    label: "casser les œufs, couvrir"
+    detail: "4 à 5 min, jusqu'au blanc pris"
+    inputs:
+      - s12
+      - line: "6 œufs"
+    technique: cuire
+    duration: 5
+  - id: s14
+    label: "garnir, parsemer, servir"
+    detail: "yaourt, sriracha, coriandre"
+    inputs:
+      - s13
+      - line: "½ yaourt à la grecque"
+      - line: "2 c. à soupe de sauce sriracha"
+      - s5
+    technique: servir
+    duration: 2

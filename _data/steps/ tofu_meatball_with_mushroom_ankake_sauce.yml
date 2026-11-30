@@ -1,0 +1,48 @@
+# Steps for _recipes/ tofu_meatball_with_mushroom_ankake_sauce.md — schema: scripts/validate_steps.py
+source_hash: 42df72ce49bf
+steps:
+  - id: s1
+    label: "égoutter sous un poids"
+    inputs:
+      - line: "20g de tofu"
+    technique: egoutter
+    duration: 10
+  - id: s2
+    label: "hacher finement"
+    inputs:
+      - line: "poireau japonais"
+    technique: hacher
+    duration: 3
+  - id: s3
+    label: "mélanger"
+    inputs:
+      - line: "40g de poulet haché"
+      - s1
+      - s2
+      - line: "une pincée de sel"
+      - line: "1/2 c. à café de fécule de pomme de terre"
+    technique: melanger
+    duration: 3
+  - id: s4
+    label: "diviser, façonner en ovales"
+    detail: "en deux boulettes"
+    inputs: [s3]
+    technique: faconner
+    duration: 3
+  - id: s5
+    label: "faire revenir"
+    detail: "retourner quand doré"
+    inputs: [s4]
+    technique: revenir
+    duration: 6
+  - id: s6
+    label: "cuire à la vapeur au saké"
+    detail: "jusqu'à évaporation"
+    inputs: [s5]
+    technique: cuire-vapeur
+    duration: 5
+  - id: s7
+    label: "ajouter la sauce Ankake"
+    inputs: [s6]
+    technique: ajouter
+    duration: 2

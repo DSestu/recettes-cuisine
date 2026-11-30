@@ -1,0 +1,61 @@
+# Steps for _recipes/poulet_poche_soja_sesame.md — schema: scripts/validate_steps.py
+source_hash: ac63f0c08e2e
+steps:
+  - id: s1
+    label: "parer, retirer le gras"
+    inputs:
+      - line: "1 poulet de 1,6 kg"
+    technique: couper
+    duration: 10
+  - id: s2
+    label: "cuire au mijoteur"
+    detail: "6 h à basse température"
+    inputs:
+      - s1
+      - line: "5 cm de gingembre frais (25 g), émincé"
+      - line: "4 gousses d'ail coupées en deux"
+      - line: "2 étoiles de badiane"
+      - line: "2 bâtons de cannelle"
+      - line: "330 ml de sauce soja"
+      - line: "250 ml de vin jaune chinois (Shaoxing)"
+      - line: "75 g de sucre"
+      - line: "1 litre d'eau"
+    technique: mijoter
+    duration: 360
+  - id: s3
+    label: "couper en 12 morceaux"
+    inputs: [s2]
+    technique: couper
+    duration: 5
+  - id: s4
+    label: "arroser, parsemer"
+    detail: "soja, sésame, gingembre, ail, piment"
+    inputs:
+      - s3
+      - line: "2 c. à c. d'huile de sésame"
+      - line: "2,5 cm de gingembre frais (15 g), en bâtonnets"
+      - line: "2 gousses d'ail, en bâtonnets"
+      - line: "2 longs piments rouges frais, émincés"
+    technique: assembler
+    duration: 5
+  - id: s5
+    label: "chauffer l'huile d'arachide"
+    detail: "feu moyen"
+    inputs:
+      - line: "80 ml d'huile d'arachide"
+    technique: chauffer
+    duration: 5
+  - id: s6
+    label: "verser l'huile chaude"
+    inputs: [s4, s5]
+    technique: verser
+    duration: 1
+  - id: s7
+    label: "garnir, servir"
+    detail: "oignons verts et coriandre"
+    inputs:
+      - s6
+      - line: "4 oignons verts émincés"
+      - line: "1 botte de coriandre"
+    technique: servir
+    duration: 3

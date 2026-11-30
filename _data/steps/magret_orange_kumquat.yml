@@ -1,0 +1,78 @@
+# Steps for _recipes/magret_orange_kumquat.md — schema: scripts/validate_steps.py
+source_hash: a053ff1c28de
+steps:
+  - id: s0
+    label: "Préchauffer le four"
+    detail: "180 °C"
+    before: true
+    technique: prechauffer
+    duration: 10
+  - id: s1
+    label: "inciser la peau en croix"
+    inputs:
+      - line: "3 magrets de canard"
+    technique: couper
+    duration: 2
+  - id: s2
+    label: "peler à vif, lever suprêmes"
+    detail: "2 oranges, pour la sauce"
+    inputs:
+      - { line: "4 oranges (2 pour les suprêmes, 2 pour le zeste et le jus — voir sauce)", part: suprêmes }
+    technique: couper
+    duration: 6
+  - id: s3
+    label: "zester et presser 2 oranges"
+    detail: "réserver zeste et jus"
+    inputs:
+      - { line: "4 oranges (2 pour les suprêmes, 2 pour le zeste et le jus — voir sauce)", part: zeste et jus }
+    technique: raper
+    duration: 3
+  - id: s4
+    label: "peler, couper en dés"
+    inputs:
+      - line: "6 pommes de terre"
+    technique: couper
+    duration: 5
+  - id: s5
+    label: "faire dorer"
+    detail: "5 min, en mélangeant"
+    inputs:
+      - s4
+      - line: "Huile d'olive"
+    technique: dorer
+    duration: 5
+  - id: s6
+    label: "ajouter le persil, cuire"
+    detail: "20 min à couvert"
+    inputs:
+      - s5
+      - line: "Persil"
+    technique: cuire
+    duration: 20
+  - id: s7
+    label: "cuire les magrets côté peau"
+    detail: "5 min, feu doux, sans couvrir"
+    inputs:
+      - s1
+      - line: "Sel et poivre"
+    technique: cuire
+    duration: 5
+  - id: s8
+    label: "préparer la sauce"
+    detail: "dans la même poêle"
+    inputs:
+      - s2
+      - s3
+      - line: "Ingrédients supplémentaires pour la *Sauce orange et kumquat* — voir composant"
+    technique: reduire
+    duration: 10
+  - id: s9
+    label: "trancher, servir"
+    detail: "avec la sauce et les pommes de terre"
+    inputs:
+      - s6
+      - s7
+      - s8
+      - line: "Fleur de sel"
+    technique: servir
+    duration: 3

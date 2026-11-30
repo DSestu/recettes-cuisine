@@ -1,0 +1,60 @@
+# Steps for _recipes/coquilles_saint_jacques_gratinees.md — schema: scripts/validate_steps.py
+source_hash: b6040c099574
+steps:
+  - id: s1
+    label: "préparer le court-bouillon"
+    inputs:
+      - line: "vin blanc sec (court-bouillon)"
+      - { line: "fumet de poisson et crustacés", part: court-bouillon }
+    technique: chauffer
+    duration: 5
+  - id: s2
+    label: "pocher les noix"
+    detail: "10 min à feu juste, couvert"
+    inputs:
+      - line: "2 noix de Saint-Jacques avec corail par personne"
+      - s1
+    technique: pocher
+    duration: 10
+  - id: s3
+    label: "faire fondre le beurre"
+    inputs:
+      - line: "50 g de beurre"
+    technique: fondre
+    duration: 3
+  - id: s4
+    label: "ajouter farine, mouiller"
+    detail: "avec un peu de fumet, poivrer"
+    inputs:
+      - s3
+      - line: "farine"
+      - { line: "fumet de poisson et crustacés", part: béchamel }
+      - line: "poivre"
+    technique: ajouter
+    duration: 5
+  - id: s5
+    label: "mélanger béchamel, garniture"
+    detail: "champignons, une poignée de gruyère"
+    inputs:
+      - s4
+      - line: "champignons en morceaux (petite boîte)"
+      - { line: "gruyère râpé", part: béchamel }
+    technique: melanger
+    duration: 3
+  - id: s6
+    label: "garnir, napper, parsemer"
+    detail: "chapelure, gruyère, noix de beurre"
+    inputs:
+      - s2
+      - s5
+      - line: "chapelure"
+      - { line: "gruyère râpé", part: dessus }
+      - line: "noix de beurre"
+    technique: assembler
+    duration: 7
+  - id: s7
+    label: "gratiner"
+    detail: "four chaud, jusqu'à dessus doré"
+    inputs: [s6]
+    technique: gratiner
+    duration: 10

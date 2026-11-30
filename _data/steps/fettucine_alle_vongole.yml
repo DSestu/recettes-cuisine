@@ -1,0 +1,56 @@
+# Steps for _recipes/fettucine_alle_vongole.md — schema: scripts/validate_steps.py
+source_hash: cb07eac6465d
+steps:
+  - id: s1
+    label: "faire revenir ail et piment"
+    detail: "1 min en remuant"
+    inputs:
+      - line: "2 c. à s. d'huile d'olive"
+      - line: "3 gousses d'ail écrasées"
+      - line: "1 long piment rouge frais finement haché"
+    technique: revenir
+    duration: 2
+  - id: s2
+    label: "ajouter, porter à ébullition"
+    inputs:
+      - s1
+      - line: "1 c. à s. de petites câpres rincées et égouttées"
+      - line: "180 ml de vin blanc sec"
+      - line: "180 ml de bouillon de poisson"
+      - line: "2 c. à s. de jus de citron"
+    technique: bouillir
+    duration: 5
+  - id: s3
+    label: "cuire les palourdes"
+    detail: "5 min à couvert, jeter les fermées"
+    inputs:
+      - s2
+      - line: "1 kg de palourdes"
+    technique: cuire
+    duration: 5
+  - id: s4
+    label: "cuire les pâtes"
+    detail: "eau bouillante, sans couvrir"
+    inputs:
+      - line: "375 g de fettucine"
+    technique: cuire
+    duration: 10
+  - id: s5
+    label: "égoutter les pâtes"
+    inputs: [s4]
+    technique: egoutter
+    duration: 2
+  - id: s6
+    label: "mélanger pâtes et palourdes"
+    detail: "délicatement"
+    inputs: [s3, s5]
+    technique: melanger
+    duration: 2
+  - id: s7
+    label: "parsemer, décorer, servir"
+    inputs:
+      - s6
+      - line: "1 petite botte de persil plat grossièrement hachée"
+      - line: "8 brins de ciboulette"
+    technique: servir
+    duration: 2

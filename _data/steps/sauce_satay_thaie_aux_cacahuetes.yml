@@ -1,0 +1,42 @@
+# Steps for _components/sauce_satay_thaie_aux_cacahuetes.md — schema: scripts/validate_steps.py
+source_hash: 8dc2c2e2b9e7
+steps:
+  - id: s1
+    label: "concasser, mixer avec le curry"
+    detail: "mélange homogène"
+    inputs:
+      - line: "80 g de cacahuètes non salées grillées à sec"
+      - line: "2 c. à s. de pâte de curry rouge"
+    technique: mixer
+    duration: 8
+  - id: s2
+    label: "bouillir le lait de coco"
+    inputs:
+      - line: "180 ml de lait de coco"
+    technique: bouillir
+    duration: 4
+  - id: s3
+    label: "ajouter la pâte, chauffer"
+    detail: "en remuant"
+    inputs: [s2, s1]
+    technique: chauffer
+    active: true
+    duration: 2
+  - id: s4
+    label: "verser le bouillon, épaissir"
+    detail: "3 min en remuant sans cesse"
+    inputs:
+      - s3
+      - line: "60 ml de bouillon de poulet"
+    technique: mijoter
+    active: true
+    duration: 3
+  - id: s5
+    label: "ajouter jus de citron et sucre"
+    detail: "feu moyen, jusqu'à dissolution"
+    inputs:
+      - s4
+      - line: "1 c. à s. de jus de citron kaffir ou de citron vert"
+      - line: "1 c. à s. de sucre de palme râpé ou sucre roux"
+    technique: cuire
+    duration: 5

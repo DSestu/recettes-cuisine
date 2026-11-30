@@ -1,0 +1,42 @@
+# Steps for _recipes/poulet_gingembre_ciboules.md — schema: scripts/validate_steps.py
+source_hash: b03aacd75510
+steps:
+  - id: s1
+    label: "pocher dans le bouillon"
+    detail: "40 min sans couvrir, très tendre"
+    inputs:
+      - line: "1 poulet de 1,5 kg"
+      - line: "2 litres de bouillon de poulet"
+      - line: "2 étoiles de badiane"
+      - line: "5 cm de gingembre frais, en tranches fines"
+      - line: "1 gousse d'ail, en tranches fines"
+      - line: "2 c. à s. de sauce soja"
+      - line: "1 oignon (150 g), coupé en quatre"
+      - line: "2 c. à c. de poivre du Sichuan"
+    technique: pocher
+    duration: 40
+  - id: s2
+    label: "refroidir dans le bouillon"
+    inputs: [s1]
+    technique: refroidir
+    duration: 30
+  - id: s3
+    label: "égoutter, réfrigérer"
+    detail: "jusqu'à ce que le poulet soit ferme"
+    inputs: [s2]
+    technique: refrigerer
+    duration: 60
+  - id: s4
+    label: "couper en morceaux"
+    detail: "taille de bouchées"
+    inputs: [s3]
+    technique: couper
+    duration: 5
+  - id: s5
+    label: "napper de sauce, garnir"
+    detail: "servir froid, feuilles de coriandre"
+    inputs:
+      - s4
+      - line: "Quelques feuilles de coriandre"
+    technique: napper
+    duration: 3

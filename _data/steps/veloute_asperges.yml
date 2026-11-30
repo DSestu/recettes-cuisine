@@ -1,0 +1,71 @@
+# Steps for _recipes/veloute_asperges.md — schema: scripts/validate_steps.py
+source_hash: 566c441ca3e4
+steps:
+  - id: s0
+    label: "Chauffer la soupière"
+    before: true
+    technique: chauffer
+    duration: 3
+  - id: s1
+    label: "éplucher, laver, couper"
+    detail: "pointes et blanc tendre en lamelles"
+    inputs:
+      - line: "600 g d'asperges vertes"
+    technique: couper
+    duration: 8
+  - id: s2
+    label: "éplucher, attacher le persil"
+    detail: "persil lavé et attaché en bouquet"
+    inputs:
+      - line: "1 oignon moyen"
+      - line: "1 petit bouquet de persil"
+    technique: eplucher
+    duration: 3
+  - id: s3
+    label: "cuire dans 1 l d'eau salée"
+    detail: "15 à 20 min"
+    inputs:
+      - s1
+      - s2
+      - line: "Sel, poivre"
+    technique: bouillir
+    duration: 20
+  - id: s4
+    label: "retirer à l'écumoire"
+    detail: "garder l'eau de cuisson sur feu doux"
+    inputs: [s3]
+    technique: egoutter
+    duration: 2
+  - id: s5
+    label: "délayer la fécule"
+    detail: "dans un peu d'eau froide"
+    inputs:
+      - line: "1 cuillère à soupe de fécule"
+    technique: melanger
+    duration: 1
+  - id: s6
+    label: "ajouter à l'eau de cuisson"
+    detail: "jusqu'à reprise de l'ébullition"
+    inputs: [s4, s5]
+    technique: incorporer
+    duration: 3
+  - id: s7
+    label: "ajouter crème et beurre"
+    detail: "feu doux, bien lier"
+    inputs:
+      - s6
+      - line: "10 cl de crème fleurette"
+      - line: "50 g de beurre"
+    technique: incorporer
+    duration: 3
+  - id: s8
+    label: "remettre les asperges"
+    detail: "3 à 4 min, puis verser en soupière"
+    inputs: [s7]
+    technique: cuire
+    duration: 4
+  - id: s9
+    label: "servir bien chaud"
+    inputs: [s8]
+    technique: servir
+    duration: 2

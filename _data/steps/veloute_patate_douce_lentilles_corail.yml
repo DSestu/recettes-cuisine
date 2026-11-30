@@ -1,0 +1,97 @@
+# Steps for _recipes/veloute_patate_douce_lentilles_corail.md — schema: scripts/validate_steps.py
+source_hash: "99e1b1a70fc0"
+steps:
+  - id: s0
+    label: "Préchauffer le four"
+    detail: "180 °C"
+    before: true
+    technique: prechauffer
+    duration: 10
+  - id: s1
+    label: "éplucher, couper en cubes"
+    detail: "patates douces et carotte"
+    inputs:
+      - line: "400 g de patates douces"
+      - line: "1 carotte"
+    technique: couper
+    duration: 8
+  - id: s2
+    label: "peler, hacher finement"
+    inputs:
+      - line: "1 petit oignon"
+    technique: hacher
+    duration: 3
+  - id: s3
+    label: "laver, égoutter les lentilles"
+    inputs:
+      - line: "100 g de lentilles corail"
+    technique: laver
+    duration: 2
+  - id: s4
+    label: "laver, ciseler le persil"
+    inputs:
+      - line: "Persil"
+    technique: ciseler
+    duration: 2
+  - id: s5
+    label: "faire revenir l'oignon"
+    detail: "jusqu'à translucide"
+    inputs:
+      - s2
+      - { line: "2 c. à soupe d'huile d'olive", qty: "1 c. à soupe" }
+    technique: revenir
+    duration: 5
+  - id: s6
+    label: "ajouter, couvrir d'eau, cuire"
+    detail: "30 min, patate douce tendre"
+    inputs:
+      - s5
+      - s1
+      - s3
+      - line: "1 c. à café de curry"
+      - line: "1 cube de bouillon de légumes"
+    technique: mijoter
+    duration: 30
+  - id: s7
+    label: "mélanger le pain à l'huile"
+    detail: "cubes sur plaque"
+    inputs:
+      - line: "100 g de pain rassis"
+      - { line: "2 c. à soupe d'huile d'olive", qty: "1 c. à soupe" }
+    technique: melanger
+    duration: 5
+  - id: s8
+    label: "enfourner les croûtons"
+    detail: "10 min, remuer à mi-cuisson"
+    inputs: [s7]
+    technique: rotir
+    duration: 10
+  - id: s9
+    label: "mixer avec le lait de coco"
+    detail: "réserver au chaud"
+    inputs:
+      - s6
+      - line: "10 cl de lait de coco"
+    technique: mixer
+    duration: 5
+  - id: s10
+    label: "faire bouillir eau et vinaigre"
+    detail: "puis réduire le feu"
+    inputs:
+      - line: "1 c. à soupe de vinaigre"
+    technique: bouillir
+    duration: 8
+  - id: s11
+    label: "pocher les œufs"
+    detail: "3 min, un par un"
+    inputs:
+      - s10
+      - line: "4 œufs"
+    technique: pocher
+    duration: 6
+  - id: s12
+    label: "dresser, parsemer de persil"
+    detail: "œufs pochés et croûtons"
+    inputs: [s9, s11, s8, s4]
+    technique: dresser
+    duration: 3

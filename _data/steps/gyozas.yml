@@ -1,0 +1,44 @@
+# Steps for _recipes/gyozas.md — schema: scripts/validate_steps.py
+source_hash: "b9e83f8c4138"
+steps:
+  - id: s1
+    label: "mélanger la garniture"
+    inputs:
+      - line: "325 g de chou blanc finement haché"
+      - line: "300 g de porc haché"
+      - line: "4 ciboules finement hachées"
+      - line: "1 œuf légèrement battu"
+      - line: "2 c. à s. de sauce soja japonaise"
+      - line: "1 c. à s. de saké"
+      - line: "2 c. à c. d'huile de sésame"
+      - line: "1 c. à c. de sucre"
+      - line: "¼ de c. à c. de poivre blanc"
+    technique: melanger
+    duration: 5
+  - id: s2
+    label: "couvrir, réfrigérer 1 h"
+    inputs: [s1]
+    technique: refrigerer
+    duration: 60
+  - id: s3
+    label: "garnir et plier les gyozas"
+    detail: "bord humidifié, bien pincé"
+    inputs:
+      - s2
+      - line: "50 feuilles de pâte à gyozas"
+    technique: faconner
+    duration: 25
+  - id: s4
+    label: "cuire à la vapeur"
+    detail: "3 min à couvert, en plusieurs fois"
+    inputs: [s3]
+    technique: cuire-vapeur
+    duration: 6
+  - id: s5
+    label: "griller d'un seul côté"
+    detail: "à découvert, jusqu'à croustillant"
+    inputs:
+      - s4
+      - line: "1 c. à s. d'huile végétale"
+    technique: griller
+    duration: 10

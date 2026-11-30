@@ -1,0 +1,78 @@
+# Steps for _recipes/moussaka.md — schema: scripts/validate_steps.py
+source_hash: 3f9784d8ebad
+steps:
+  - id: s0
+    label: "Préchauffer le four"
+    detail: "180 °C"
+    before: true
+    technique: prechauffer
+    duration: 15
+  - id: s00
+    label: "Huiler un plat à gratin"
+    detail: "rectangulaire, 2 litres"
+    before: true
+    technique: beurrer
+    duration: 2
+  - id: s1
+    label: "faire dorer les aubergines"
+    detail: "en plusieurs fois, égoutter"
+    inputs:
+      - line: "60 ml d'huile d'olive"
+      - line: "2 grosses aubergines (1 kg) coupées en fines tranches"
+    technique: dorer
+    duration: 20
+  - id: s2
+    label: "faire revenir oignon et ail"
+    inputs:
+      - line: "1 gros oignon jaune (200 g) finement haché"
+      - line: "2 gousses d'ail écrasées"
+    technique: revenir
+    duration: 5
+  - id: s3
+    label: "ajouter l'agneau, colorer"
+    inputs:
+      - s2
+      - line: "1 kg d'agneau haché"
+    technique: revenir
+    duration: 10
+  - id: s4
+    label: "incorporer, faire bouillir"
+    detail: "tomates, vin, cannelle"
+    inputs:
+      - s3
+      - line: "400 g de tomates concassées en conserve"
+      - line: "125 ml de vin blanc sec"
+      - line: "1 c. à c. de cannelle"
+    technique: incorporer
+    duration: 5
+  - id: s5
+    label: "mijoter sans couvrir"
+    detail: "30 min, liquide absorbé"
+    inputs: [s4]
+    technique: mijoter
+    duration: 30
+  - id: s6
+    label: "monter en couches"
+    detail: "aubergines et sauce à la viande"
+    inputs: [s1, s5]
+    technique: assembler
+    duration: 10
+  - id: s7
+    label: "étaler béchamel, parmesan"
+    inputs:
+      - s6
+      - line: "20 g de parmesan finement râpé"
+    technique: napper
+    duration: 5
+  - id: s8
+    label: "enfourner"
+    detail: "40 min environ"
+    inputs: [s7]
+    technique: cuire-four
+    duration: 40
+  - id: s9
+    label: "couvrir, laisser reposer"
+    detail: "10 min, avant de servir"
+    inputs: [s8]
+    technique: reposer
+    duration: 10

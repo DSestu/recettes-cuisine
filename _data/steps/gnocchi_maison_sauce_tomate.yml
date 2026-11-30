@@ -1,0 +1,56 @@
+# Steps for _recipes/gnocchi_maison_sauce_tomate.md — schema: scripts/validate_steps.py
+source_hash: f70e3cb5b79f
+steps:
+  - id: s1
+    label: "cuire à l'eau"
+    inputs:
+      - line: "800 g de pommes de terre"
+    technique: bouillir
+    duration: 25
+  - id: s2
+    label: "éplucher, écraser"
+    detail: "fourchette ou presse-purée"
+    inputs: [s1]
+    technique: ecraser
+    duration: 10
+  - id: s3
+    label: "ajouter, bien mélanger"
+    detail: "pâte homogène"
+    inputs:
+      - s2
+      - line: "60 g de beurre"
+      - line: "1 œuf entier + 2 jaunes d'œufs"
+      - { line: "50 g de fromage râpé (gruyère ou parmesan)", part: pâte }
+      - line: "sel, poivre, muscade"
+    technique: melanger
+    duration: 5
+  - id: s4
+    label: "façonner des boudins, couper"
+    detail: "morceaux de la taille d'une noix"
+    inputs:
+      - s3
+      - line: "farine (pour le plan de travail)"
+    technique: faconner
+    duration: 10
+  - id: s5
+    label: "pocher dans l'eau salée"
+    detail: "3 min, jusqu'à remontée"
+    inputs:
+      - s4
+      - line: "2 cubes de bouillon"
+    technique: pocher
+    duration: 8
+  - id: s6
+    label: "égoutter, dresser, napper"
+    inputs:
+      - s5
+      - line: "20 cl de coulis de tomate"
+    technique: napper
+    duration: 3
+  - id: s7
+    label: "parsemer de fromage, servir"
+    inputs:
+      - s6
+      - { line: "50 g de fromage râpé (gruyère ou parmesan)", part: finition }
+    technique: servir
+    duration: 2

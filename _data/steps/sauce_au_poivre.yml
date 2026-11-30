@@ -1,0 +1,48 @@
+# Steps for _components/sauce_au_poivre.md — schema: scripts/validate_steps.py
+source_hash: 3beb50b8326a
+steps:
+  - id: s1
+    label: "peler, ciseler"
+    inputs:
+      - line: "2 échalotes"
+    technique: ciseler
+    duration: 3
+  - id: s2
+    label: "faire revenir au beurre"
+    detail: "5 min, feu moyen"
+    inputs:
+      - s1
+      - line: "20 g de beurre"
+    technique: revenir
+    duration: 5
+  - id: s3
+    label: "ajouter le poivre vert"
+    detail: "3 min"
+    inputs:
+      - s2
+      - line: "2 c. à soupe de poivre vert"
+    technique: revenir
+    duration: 3
+  - id: s4
+    label: "incorporer le cognac"
+    detail: "jusqu'à évaporation"
+    inputs:
+      - s3
+      - line: "3 c. à soupe de cognac"
+    technique: deglacer
+    duration: 2
+  - id: s5
+    label: "verser le fond de veau, frémir"
+    inputs:
+      - s4
+      - line: "20 cl de fond de veau"
+    technique: mijoter
+    duration: 3
+  - id: s6
+    label: "incorporer la crème, épaissir"
+    detail: "jusqu'à napper la cuillère"
+    inputs:
+      - s5
+      - line: "15 cl de crème liquide"
+    technique: reduire
+    duration: 10

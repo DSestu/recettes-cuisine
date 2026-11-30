@@ -1,0 +1,44 @@
+# Steps for _recipes/kinpira_gobo.md — schema: scripts/validate_steps.py
+source_hash: 810de3e5a162
+steps:
+  - id: s1
+    label: "mettre la sauce dans un bol"
+    inputs:
+      - line: "2 c. à café de sauce teriyaki"
+    technique: verser
+    duration: 1
+  - id: s2
+    label: "râper"
+    inputs:
+      - line: "10g de carotte"
+      - line: "15g de racine de bardane"
+    technique: raper
+    duration: 6
+  - id: s3
+    label: "sauter"
+    detail: "huile de sésame, jusqu'à légèrement cuit"
+    inputs:
+      - s2
+      - line: "1 c. à café d'huile de sésame"
+    technique: sauter
+    duration: 5
+  - id: s4
+    label: "ajouter la sauce teriyaki"
+    inputs: [s3, s1]
+    technique: ajouter
+    duration: 1
+  - id: s5
+    label: "mélanger, réduire"
+    detail: "jusqu'à liquide réduit"
+    inputs: [s4]
+    technique: reduire
+    active: true
+    duration: 3
+  - id: s6
+    label: "saupoudrer de sésame"
+    detail: "mélanger"
+    inputs:
+      - s5
+      - line: "1/2 c. à café de sésame"
+    technique: saupoudrer
+    duration: 1

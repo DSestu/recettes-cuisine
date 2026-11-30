@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vue tableau</title>
+<link rel="stylesheet" href="https://use.typekit.net/htf0jhw.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap">
+<style>
+:root {
+  --primary: #F53200;
+  --primary-ink: #B32600;      /* primary darkened for text on light tints (≥4.5:1) */
+  --primary-solid: #C22A00;    /* final-step fill, white text ≥4.5:1 */
+  --paper: #FFF7ED;            /* tailwind orange-50, the article background */
+  --card: #FFFFFF;
+  --ink: #1F1410;
+  --ink-soft: #6B4A3A;
+  --tint: rgba(245, 50, 0, 0.08);
+  --tint-strong: rgba(245, 50, 0, 0.16);
+  --wait: rgba(245, 50, 0, 0.32);
+  --done: #16A34A;
+  --done-tint: rgba(22, 163, 74, 0.16);
+  --gap: 3px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: inter, "Inter", system-ui, sans-serif; font-size: 16px;
+}
+::selection { background: var(--tint-strong); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+/* Mockup chrome: recipe picker, not part of the design */
+.mock-bar {
+  position: sticky; top: 0; z-index: 50; display: flex; gap: 6px; flex-wrap: wrap; align-items: center;
+  padding: 8px 16px; background: #2A1F1A; color: #F5E9E1; font-size: 13px;
+}
+.mock-bar span { opacity: .7; margin-right: 6px; }
+.mock-bar button {
+  font: inherit; color: inherit; background: transparent; border: 1px solid rgba(245,233,225,.3);
+  border-radius: 999px; padding: 4px 12px; cursor: pointer;
+}
+.mock-bar button[aria-pressed="true"] { background: #F5E9E1; color: #2A1F1A; border-color: #F5E9E1; }
+
+/* Page split, like _layouts/recipe.html */
+.page { display: grid; grid-template-columns: 1fr; }
+.hero { aspect-ratio: 16/9; background-color: #ddd; background-position: center; background-size: cover; background-repeat: no-repeat; }
+@media (min-width: 768px) {
+  .page { grid-template-columns: 1fr 1fr; height: calc(100vh - 45px); }
+  .hero { aspect-ratio: auto; height: 100%; }
+  .article { overflow-y: auto; }
+}
+.article { padding: 32px 16px 96px; display: flex; flex-direction: column; gap: 40px; min-width: 0; }
+@media (min-width: 768px) { .article { padding: 64px 48px 96px; } }
+
+h1.title {
+  font-family: gelica, Georgia, serif; color: var(--primary); font-weight: 700;
+  font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: 1.02; margin: 0; text-wrap: balance;
+}
+.meta { display: flex; gap: 20px; flex-wrap: wrap; color: var(--ink-soft); font-size: 15px; margin-top: 20px; }
+.meta span { display: inline-flex; gap: 6px; align-items: center; font-variant-numeric: tabular-nums; }
+.meta svg { width: 18px; height: 18px; stroke: var(--primary); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+h2 { text-transform: uppercase; color: var(--primary); font-weight: 600; font-size: 16px; margin: 0; letter-spacing: .02em; }
+
+/* Liste / Tableau toggle */
+.seg { display: inline-flex; padding: 3px; background: var(--card); border-radius: 999px; box-shadow: 0 1px 2px rgba(60,20,0,.08), 0 4px 12px rgba(60,20,0,.06); }
+.seg button {
+  font: inherit; font-size: 14px; font-weight: 600; border: 0; background: transparent; color: var(--ink-soft);
+  padding: 6px 14px; border-radius: 999px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center;
+  transition: background-color 200ms cubic-bezier(.22,1,.36,1), color 200ms;
+}
+.seg button svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; }
+.seg button[aria-pressed="true"] { background: var(--primary-solid); color: #fff; }
+.seg button:not([aria-pressed="true"]):hover { color: var(--primary-ink); }
+.servings { font-size: 14px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+
+/* ---------- Tableau ---------- */
+.board-scroll {
+  overflow-x: auto; margin-inline: -16px; padding: 0 16px 8px;
+  scrollbar-color: var(--wait) transparent; scrollbar-width: thin;
+}
+@media (min-width: 768px) { .board-scroll { margin-inline: 0; padding-inline: 0; } }
+.board-scroll.more { mask-image: linear-gradient(90deg, #000 calc(100% - 32px), transparent); }
+.board {
+  display: grid; gap: var(--gap); width: max-content; min-width: 100%;
+  font-size: 14px; line-height: 1.3;
+}
+.cell { border-radius: 6px; padding: 8px 10px; display: flex; align-items: center; min-height: 40px; }
+.ing {
+  position: sticky; left: 0; z-index: 2; background: var(--card); width: 11.5rem;
+  box-shadow: 0 1px 2px rgba(60,20,0,.06); cursor: pointer; transition: background-color 300ms cubic-bezier(.22,1,.36,1);
+}
+.ing b { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ing.done { background: #E8F6EC; color: #3F5F48; }
+.ing.done b { text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: var(--done); }
+@media (max-width: 767px) {
+  .ing { width: 9rem; font-size: 13px; padding: 6px 8px; }
+  .act:not(.v) { max-width: 6.5rem; font-size: 13px; padding: 6px 8px; }
+}
+
+.head-row {
+  background: var(--tint); color: var(--primary-ink); font-weight: 600; justify-content: center; text-align: center;
+}
+.act {
+  background: var(--tint); color: var(--primary-ink); font-weight: 600; justify-content: center; text-align: center;
+  cursor: pointer; position: relative; transition: background-color 300ms cubic-bezier(.22,1,.36,1), color 300ms;
+  max-width: 8rem;
+}
+.act:hover { background: var(--tint-strong); }
+.act.v { writing-mode: vertical-rl; transform: rotate(180deg); padding: 12px 6px; min-width: 38px; max-width: none; }
+.act.v span { max-height: 22rem; }
+.act small { display: block; font-weight: 500; opacity: .85; font-variant-numeric: tabular-nums; }
+.act.final { background: var(--primary-solid); color: #fff; }
+.act.final:hover { background: #A82400; }
+.act.done { background: var(--done-tint); color: #14532D; }
+.act.done::after {
+  content: ""; position: absolute; top: 6px; right: 6px; width: 14px; height: 14px; border-radius: 50%;
+  background: var(--done) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat;
+}
+.act.v.done::after { top: auto; bottom: 6px; right: auto; left: 50%; margin-left: -7px; }
+/* An ingredient waiting for the next step: a thin line carried to the right */
+.wait { position: relative; padding: 0; min-height: 0; }
+.wait::before {
+  content: ""; position: absolute; left: calc(-1 * var(--gap)); right: 0; top: 50%; height: 1.5px; background: var(--wait);
+}
+
+.legend { margin-top: 12px; font-size: 13px; color: var(--ink-soft); display: flex; gap: 16px; flex-wrap: wrap; }
+.legend i { display: inline-block; width: 18px; height: 10px; border-radius: 3px; vertical-align: -1px; margin-right: 6px; }
+
+/* ---------- Liste (today's view, simplified) ---------- */
+.list { display: flex; flex-direction: column; gap: 8px; padding: 0; margin: 0 0 40px; list-style: none; font-size: 18px; line-height: 1.75; }
+.list.steps { gap: 12px; }
+.list li { display: flex; gap: 12px; align-items: flex-start; }
+.list li::before { content: ""; flex: none; width: 15px; height: 15px; margin-top: 9px; border-radius: 50%; background: #9CA3AF; border: 2px solid #fff; box-shadow: 0 6px 14px rgba(0,0,0,.12); }
+.desc { font-size: 18px; line-height: 1.75; margin: 0; max-width: 65ch; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="mock-bar" role="toolbar" aria-label="Recette de démonstration">
+  <span>Maquette :</span>
+  <button data-r="tiramisu">Tiramisu</button>
+  <button data-r="marbre">Gâteau marbré</button>
+  <button data-r="padthai">Pad thaï</button>
+  <button data-r="blanquette">Blanquette de veau</button>
+</div>
+
+<div class="page">
+  <div class="hero" id="hero"></div>
+  <article class="article">
+    <header>
+      <h1 class="title" id="title"></h1>
+      <div class="meta" id="meta"></div>
+    </header>
+    <p class="desc" id="desc"></p>
+    <section>
+      <div class="section-head">
+        <h2 id="sec-title">Ingrédients &amp; étapes</h2>
+        <div class="seg" role="group" aria-label="Affichage">
+          <button data-view="liste" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Liste</button>
+          <button data-view="tableau" aria-pressed="true">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 12v8M9 12h12"/></svg>Tableau</button>
+        </div>
+      </div>
+      <div class="servings" id="servings"></div>
+
+      <div id="view-tableau">
+        <div class="board-scroll"><div class="board" id="board" role="table" aria-label="Recette en tableau"></div></div>
+        <div class="legend">
+          <span><i style="background:var(--tint-strong)"></i>Étape : réunit les lignes qu'elle couvre</span>
+          <span><i style="background:linear-gradient(transparent 4px,var(--wait) 4px,var(--wait) 6px,transparent 6px)"></i>En attente</span>
+          <span><i style="background:var(--primary-solid)"></i>Dernière étape</span>
+        </div>
+      </div>
+
+      <div id="view-liste" hidden>
+        <h2 style="margin:24px 0 12px">Ingrédients</h2>
+        <ul class="list" id="list-ing"></ul>
+        <h2 style="margin-bottom:12px">Préparation</h2>
+        <ul class="list steps" id="list-steps"></ul>
+      </div>
+    </section>
+  </article>
+</div>
+
+<script>
+const IMG = "images/full/";
+// rows: [quantity, rest]. acts: [col, firstRow, lastRow, label, detail?]. head: rows above the grid.
+const R = {
+  tiramisu: {
+    title: "Tiramisu (classique au café)", img: "tiramisu", servings: "4 personnes",
+    meta: ["30 min", "repos 4 h", "moyen"],
+    desc: "Tiramisu au café traditionnel, onctueux et bien équilibré en amertume (cacao/café) et douceur (mascarpone/sucre).",
+    rows: [["300 ml", "de café fort"], ["2 sachets", "de sucre vanillé"], ["3 à 4 c. à s.", "d'amaretto ou de marsala"],
+           ["30 à 40", "biscuits cuillère"], ["4", "jaunes d'œufs"], ["150 g", "de sucre en poudre"],
+           ["500 g", "de mascarpone"], ["4", "blancs d'œufs"], ["", "Cacao amer non sucré"]],
+    acts: [[1,0,1,"mélanger, laisser refroidir"], [1,4,5,"fouetter jusqu'à blanchiment"], [1,7,7,"monter en neige bien ferme"],
+           [2,0,2,"ajouter"], [2,4,6,"fouetter, crème lisse"],
+           [3,0,3,"tremper","aller-retour"], [3,4,7,"incorporer délicatement"],
+           [4,0,7,"monter en couches","finir par la crème"], [5,0,7,"filmer, réfrigérer","4 h min."], [6,0,8,"saupoudrer, servir"]],
+    steps: ["Préparez un café serré (environ 300 ml). Ajoutez les 2 sachets de sucre vanillé, mélangez, laissez refroidir puis ajoutez l'amaretto ou le marsala.",
+            "Séparez les œufs. Fouettez les jaunes avec le sucre jusqu'à blanchiment. Ajoutez le mascarpone et fouettez de nouveau jusqu'à obtenir une crème lisse.",
+            "Montez les blancs en neige bien ferme. Incorporez-les délicatement à la crème au mascarpone.",
+            "Disposez une couche de biscuits rapidement trempés dans le café. Étalez une couche de crème. Recommencez, terminez par la crème.",
+            "Filmez et réfrigérez au moins 4 heures.", "Juste avant de servir, saupoudrez de cacao."]
+  },
+  marbre: {
+    title: "Gâteau marbré", img: "gateau_marbre", servings: "6 personnes",
+    meta: ["20 min", "cuisson 1 h", "facile"],
+    desc: "Gâteau marbré moelleux pour 6 à 8 personnes.",
+    head: ["Beurrer un moule"],
+    rows: [["100 g", "de beurre"], ["200 g", "de sucre"], ["3", "jaunes d'œufs"], ["200 g", "de farine"], ["1 dl", "de lait"],
+           ["1 sachet", "de levure chimique"], ["3", "blancs d'œufs"], ["60 g", "de chocolat"]],
+    acts: [[1,0,1,"mélanger"], [1,6,6,"battre en neige"], [1,7,7,"faire fondre"],
+           [2,0,5,"ajouter"], [3,0,6,"incorporer les blancs"], [4,0,6,"diviser en deux parts égales"],
+           [5,0,7,"chocolat dans une des moitiés"], [6,0,7,"verser en alternant"], [7,0,7,"cuire 1 h","th. 5–6 (160–180 °C)"]],
+    steps: ["Mélanger le beurre et le sucre.", "Ajouter les jaunes d'œufs, la farine, le lait, la levure chimique, puis incorporer les blancs battus en neige.",
+            "Diviser la pâte en deux parts égales.", "Ajouter le chocolat fondu dans l'une des deux moitiés de pâte.",
+            "Beurrer un moule, puis verser successivement les deux pâtes en alternant.", "Cuire 1 heure thermostat 5-6 (env. 160-180°C)."]
+  },
+  padthai: {
+    title: "Pad thaï", img: "pad_thai", servings: "4 personnes",
+    meta: ["20 min", "cuisson 10 min", "repos 30 min", "moyen"],
+    desc: "Pour 4 personnes.",
+    rows: [["2 gousses", "d'ail pilées"], ["2 c. à s.", "de radis blanc salé"], ["2 c. à s.", "de crevettes séchées"],
+           ["1 c. à s.", "de gingembre râpé"], ["2", "piments rouges émincés"], ["1 c. à c.", "d'huile végétale"],
+           ["250 g", "de porc haché"], ["12", "crevettes moyennes crues"], ["3", "œufs légèrement battus"],
+           ["375 g", "de nouilles de riz fraîches"], ["40 g", "de pulpe de tamarin"], ["125 ml", "d'eau bouillante"],
+           ["2 c. à s.", "de sucre de palme"], ["80 ml", "de sauce au piment douce"], ["80 ml", "de sauce de poisson"],
+           ["160 g", "de germes de soja"], ["4 tiges", "d'oignon vert"], ["1 poignée", "de coriandre"],
+           ["35 g", "de cacahuètes rôties"], ["1", "citron vert en quartiers"]],
+    acts: [[1,0,4,"piler en pâte épaisse"], [1,7,7,"décortiquer","garder les queues"], [1,9,9,"ramollir, égoutter"],
+           [1,10,11,"tremper 30 min, tamiser"], [1,18,18,"concasser"],
+           [2,0,5,"revenir au wok","jusqu'à ce que ça embaume"], [2,10,14,"mélanger"],
+           [3,0,6,"brunir"], [4,0,7,"cuire","jusqu'à changement de couleur"], [5,0,8,"verser en remuant, laisser prendre"],
+           [6,0,16,"ajouter, bien chauffer","½ de l'oignon vert"], [7,0,18,"hors du feu","reste d'oignon, coriandre, cacahuètes"],
+           [8,0,19,"servir"]],
+    steps: ["Laissez tremper le tamarin 30 minutes dans l'eau bouillante. Passez-le dans un tamis fin. Réservez l'eau de tamarin.",
+            "Mélangez le sucre, la sauce au piment et la sauce de poisson. Ajoutez l'eau de tamarin.",
+            "Faites ramollir les nouilles dans de l'eau bouillante, à couvert. Égouttez-les.", "Décortiquez les crevettes en gardant les queues.",
+            "Pilez l'ail, le radis, les crevettes séchées, le gingembre et les piments en pâte épaisse.",
+            "Faites revenir la pâte dans l'huile au wok. Ajoutez le porc, puis les crevettes, puis les œufs. Incorporez les nouilles, la sauce, le soja et la moitié de l'oignon vert. Hors du feu, ajoutez le reste d'oignon, la coriandre et les cacahuètes. Servez avec le citron vert."]
+  },
+  blanquette: {
+    title: "Blanquette de veau", img: "blanquette_de_veau", servings: "6 personnes",
+    meta: ["20 min", "cuisson 1 h 20", "moyen"],
+    desc: "Pour 6 personnes.",
+    rows: [["1,2 kg", "de morceaux de veau"], ["1", "oignon"], ["1 branche", "de céleri"], ["2", "carottes"],
+           ["3", "clous de girofle"], ["1", "feuille de laurier"], ["1 pincée", "de sel"],
+           ["70 g", "de beurre mou"], ["70 g", "de farine"], ["20 cl", "de crème entière épaisse"],
+           ["250 g", "de champignons de Paris"], ["15 g", "de beurre (le reste)"], ["½", "citron (jus) + 1 c. à s. d'eau"],
+           ["1 c. à s.", "de ciboulette, poivre"]],
+    acts: [[1,1,1,"ciseler"], [1,2,2,"effiler, émincer"], [1,3,3,"éplucher, couper"], [1,10,10,"couper en 2"],
+           [2,0,6,"couvrir d'eau, ébullition, écumer"], [2,7,8,"mélanger","roux blanc"], [2,11,12,"porter à ébullition"],
+           [3,0,6,"frémir","1 h"], [3,10,12,"cuire","5 à 10 min, feu moyen"],
+           [4,0,8,"filtrer, bouillon chaud sur le roux","ébullition en remuant"], [5,0,9,"crème, puis viande et légumes"],
+           [6,0,12,"ajouter les champignons"], [7,0,13,"poivrer, parsemer"]],
+    steps: ["Pelez et ciselez l'oignon. Effilez et émincez le céleri. Épluchez et coupez les carottes.",
+            "Mettez viande, légumes, girofle, laurier et sel dans une cocotte. Couvrez d'eau, portez à ébullition, écumez. Frémissez 1 heure. Filtrez le bouillon.",
+            "Roux blanc : 70 g de beurre et la farine, versez le bouillon chaud, portez à ébullition en mélangeant. Ajoutez la crème. Remettez viande et légumes.",
+            "Coupez les champignons en 2. Beurre restant, jus de citron et 1 c. à s. d'eau à ébullition, champignons 5 à 10 minutes à feu moyen.",
+            "Ajoutez les champignons, mélangez, poivrez, parsemez de ciboulette."]
+  }
+};
+
+const $ = id => document.getElementById(id);
+const ICON = {
+  "min": '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  "cuisson": '<svg viewBox="0 0 24 24"><path d="M12 3c2 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-8z"/></svg>',
+  "repos": '<svg viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9"/></svg>',
+  "level": '<svg viewBox="0 0 24 24"><path d="M5 20v-4M12 20v-9M19 20V5"/></svg>'
+};
+const metaIcon = m => m.startsWith("cuisson") ? ICON.cuisson : m.startsWith("repos") ? ICON.repos : /\d/.test(m) ? ICON.min : ICON.level;
+
+function render(key) {
+  const r = R[key];
+  document.querySelectorAll(".mock-bar button").forEach(b => b.setAttribute("aria-pressed", b.dataset.r === key));
+  $("hero").style.backgroundImage = `url(${IMG}${r.img}.webp)`;
+  $("title").textContent = r.title;
+  $("desc").textContent = r.desc;
+  $("meta").innerHTML = r.meta.map(m => `<span>${metaIcon(m)}${m}</span>`).join("");
+  $("servings").textContent = "Pour " + r.servings;
+
+  const board = $("board"), head = r.head || [], off = head.length + 1; // grid rows are 1-based
+  const cols = Math.max(...r.acts.map(a => a[0]));
+  board.style.gridTemplateColumns = `auto repeat(${cols}, auto)`;
+  let html = head.map((h, i) => `<div class="cell head-row" style="grid-row:${i+1};grid-column:1/-1">${h}</div>`).join("");
+  r.rows.forEach(([q, t], i) =>
+    html += `<div class="cell ing" role="rowheader" style="grid-row:${i+off};grid-column:1"><span>${q ? `<b>${q}</b> ` : ""}${t}</span></div>`);
+  const covered = new Set();
+  r.acts.forEach(([c, a, b, label, detail]) => {
+    for (let i = a; i <= b; i++) covered.add(c + ":" + i);
+    const vertical = b - a >= 2;
+    const final = c === cols;
+    html += `<div class="cell act${vertical ? " v" : ""}${final ? " final" : ""}" tabindex="0" role="button" aria-pressed="false"
+      style="grid-row:${a+off}/${b+off+1};grid-column:${c+1}"><span>${label}${detail ? `<small>${detail}</small>` : ""}</span></div>`;
+  });
+  // fill gaps so a waiting ingredient reads as a line carried to its next step
+  r.rows.forEach((_, i) => { for (let c = 1; c <= cols; c++) if (!covered.has(c + ":" + i))
+    html += `<div class="cell wait" aria-hidden="true" style="grid-row:${i+off};grid-column:${c+1}"></div>`; });
+  board.innerHTML = html;
+  fade();
+
+  $("list-ing").innerHTML = r.rows.map(([q, t]) => `<li><span>${q ? q + " " : ""}${t}</span></li>`).join("");
+  $("list-steps").innerHTML = r.steps.map(s => `<li><span>${s}</span></li>`).join("");
+}
+
+const sc = document.querySelector(".board-scroll");
+function fade() { sc.classList.toggle("more", sc.scrollLeft + sc.clientWidth < sc.scrollWidth - 4); }
+sc.addEventListener("scroll", fade, { passive: true }); addEventListener("resize", fade);
+$("board").addEventListener("click", e => {
+  const c = e.target.closest(".act, .ing"); if (!c) return;
+  c.classList.toggle("done"); if (c.classList.contains("act")) c.setAttribute("aria-pressed", c.classList.contains("done"));
+});
+$("board").addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches(".act")) { e.preventDefault(); e.target.click(); } });
+document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  $("view-tableau").hidden = b.dataset.view !== "tableau";
+  $("view-liste").hidden = b.dataset.view !== "liste";
+}));
+document.querySelectorAll(".mock-bar button").forEach(b => b.addEventListener("click", () => { render(b.dataset.r); location.hash = b.dataset.r; }));
+render(R[location.hash.slice(1)] ? location.hash.slice(1) : "tiramisu");
+</script>
+</body>
+</html>

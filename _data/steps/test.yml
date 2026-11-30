@@ -1,0 +1,14 @@
+# Steps for _recipes/test.md — schema: scripts/validate_steps.py
+source_hash: d93e4da1480b
+steps:
+  - id: s1
+    label: "première étape (exemple)"
+    inputs:
+      - line: "1 ingrédient exemple"
+    technique: melanger
+    duration: 5
+  - id: s2
+    label: "deuxième étape (exemple)"
+    inputs: [s1]
+    technique: cuire
+    duration: 5

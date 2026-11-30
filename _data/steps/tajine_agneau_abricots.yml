@@ -1,0 +1,91 @@
+# Steps for _recipes/tajine_agneau_abricots.md — schema: scripts/validate_steps.py
+source_hash: d42e0403234a
+steps:
+  - id: s1
+    label: "laisser gonfler les abricots"
+    detail: "45 min, à couvert"
+    inputs:
+      - line: "250 g d'abricots secs"
+      - line: "125 ml d'eau bouillante"
+      - line: "180 ml de jus d'orange"
+    technique: tremper
+    duration: 45
+  - id: s2
+    label: "faire colorer la viande"
+    detail: "en cocotte, puis réserver au chaud"
+    inputs:
+      - line: "900 g de viande d'agneau détaillée en cubes"
+      - { line: "2 c. à s. d'huile d'olive", part: moitié }
+    technique: dorer
+    duration: 10
+  - id: s3
+    label: "revenir légumes et épices"
+    inputs:
+      - { line: "2 c. à s. d'huile d'olive", part: reste }
+      - line: "2 poivrons rouges (400 g) détaillés en dés"
+      - line: "1 gros oignon jaune (200 g) haché"
+      - line: "800 g de potiron pelé et coupé en gros cubes"
+      - line: "3 gousses d'ail écrasées"
+      - line: "1 c. à c. de cannelle"
+      - line: "2 c. à c. de cumin moulu"
+      - line: "2 c. à c. de coriandre moulue"
+    technique: revenir
+    duration: 10
+  - id: s4
+    label: "verser 1 louche de bouillon"
+    detail: "frémir 5 min, réduire de moitié"
+    inputs:
+      - s3
+      - { line: "1 litre de bouillon de volaille", part: louche }
+    technique: reduire
+    duration: 5
+  - id: s5
+    label: "remettre viande et abricots"
+    detail: "miel, reste de bouillon"
+    inputs:
+      - s1
+      - s2
+      - s4
+      - { line: "1 litre de bouillon de volaille", part: reste }
+      - line: "2 c. à s. de miel"
+    technique: assembler
+    duration: 5
+  - id: s6
+    label: "mijoter à couvert"
+    detail: "50 min, viande fondante"
+    inputs: [s5]
+    technique: mijoter
+    duration: 50
+  - id: s7
+    label: "ajouter la coriandre fraîche"
+    detail: "hors du feu"
+    inputs:
+      - s6
+      - line: "4 poignées de coriandre"
+    technique: ajouter
+    duration: 1
+  - id: s8
+    label: "gonfler le couscous"
+    detail: "eau bouillante, 5 min, à couvert"
+    inputs:
+      - line: "1 litre d'eau (pour le couscous aux agrumes)"
+      - line: "800 g de couscous"
+      - line: "1 c. à s. de zeste d'orange râpé"
+      - line: "2 c. à c. de zeste de citron râpé"
+      - line: "2 c. à c. de zeste de citron vert râpé"
+    technique: tremper
+    duration: 5
+  - id: s9
+    label: "aérer à la fourchette"
+    inputs: [s8]
+    technique: melanger
+    duration: 2
+  - id: s10
+    label: "servir tajine et couscous"
+    detail: "avec le yaourt"
+    inputs:
+      - s7
+      - s9
+      - line: "200 g de yaourt allégé"
+    technique: servir
+    duration: 3

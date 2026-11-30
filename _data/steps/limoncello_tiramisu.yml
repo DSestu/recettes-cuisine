@@ -1,0 +1,81 @@
+# Steps for _recipes/limoncello_tiramisu.md — schema: scripts/validate_steps.py
+source_hash: 528f86ab21d2
+steps:
+  - id: s1
+    label: "chauffer pour fondre le sucre"
+    detail: "feu doux"
+    inputs:
+      - line: "1 tasse d'eau"
+      - line: "3/4 tasse de limoncello"
+      - line: "1/4 tasse de sucre"
+      - line: "2 c. à s. de jus de citron"
+    technique: chauffer
+    duration: 5
+  - id: s2
+    label: "laisser refroidir le sirop"
+    inputs: [s1]
+    technique: refroidir
+    duration: 20
+  - id: s3
+    label: "chauffer en fouettant"
+    detail: "jusqu'à épaississement"
+    inputs:
+      - line: "2 jaunes d'œuf + 1 œuf entier"
+      - line: "2/3 tasse de sucre cristallisé"
+      - line: "zeste d'1 citron"
+      - line: "1/3 tasse de jus de citron"
+    technique: fouetter
+    duration: 10
+  - id: s4
+    label: "incorporer beurre et sel"
+    detail: "hors du feu"
+    inputs:
+      - s3
+      - line: "6 c. à c. de beurre non salé"
+      - line: "1 pincée de sel"
+    technique: incorporer
+    duration: 2
+  - id: s5
+    label: "laisser refroidir la crème"
+    inputs: [s4]
+    technique: refroidir
+    duration: 20
+  - id: s6
+    label: "fouetter en chantilly"
+    inputs:
+      - line: "1 ½ tasse de crème épaisse"
+    technique: monter
+    duration: 5
+  - id: s7
+    label: "mélanger"
+    inputs:
+      - line: "250 g de mascarpone (température ambiante)"
+      - line: "1/4 tasse de sucre cristallisé"
+      - line: "2 c. à s. de limoncello"
+    technique: melanger
+    duration: 3
+  - id: s8
+    label: "incorporer la chantilly"
+    detail: "délicatement"
+    inputs: [s7, s6]
+    technique: incorporer
+    duration: 3
+  - id: s9
+    label: "tremper les boudoirs"
+    inputs:
+      - line: "boudoirs (biscuits à la cuillère)"
+      - s2
+    technique: tremper
+    duration: 5
+  - id: s10
+    label: "monter en couches"
+    detail: "boudoirs, mascarpone, citron"
+    inputs: [s9, s8, s5]
+    technique: assembler
+    duration: 10
+  - id: s11
+    label: "réfrigérer"
+    detail: "4 à 6 h"
+    inputs: [s10]
+    technique: refrigerer
+    duration: 300

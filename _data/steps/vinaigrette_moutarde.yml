@@ -1,0 +1,26 @@
+# Steps for _components/vinaigrette_moutarde.md — schema: scripts/validate_steps.py
+source_hash: bb509c5b6ca1
+steps:
+  - id: s1
+    label: "mélanger moutarde, sel, poivre"
+    inputs:
+      - line: "1 c. à café de moutarde"
+      - line: "Sel"
+      - line: "Poivre du moulin"
+    technique: melanger
+    duration: 1
+  - id: s2
+    label: "ajouter le vinaigre"
+    inputs:
+      - s1
+      - line: "1 c. à soupe de vinaigre de vin"
+    technique: ajouter
+    duration: 1
+  - id: s3
+    label: "fouetter en versant l'huile"
+    detail: "en filet, pour émulsionner"
+    inputs:
+      - s2
+      - line: "2 c. à soupe d'huile d'arachide"
+    technique: emulsionner
+    duration: 2

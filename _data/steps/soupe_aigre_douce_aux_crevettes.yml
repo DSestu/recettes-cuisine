@@ -1,0 +1,53 @@
+# Steps for _recipes/soupe_aigre_douce_aux_crevettes.md — schema: scripts/validate_steps.py
+source_hash: "b8a47d51345e"
+steps:
+  - id: s1
+    label: "porter à ébullition"
+    detail: "bouillon, aromates, piments, sauce de poisson"
+    inputs:
+      - line: "1,5 litre de bouillon de poisson"
+      - line: "1 c. à s. de coriandre hachée (tiges et racines)"
+      - line: "1 blanc de citronnelle (20 g) haché très fin"
+      - line: "8 cm de gingembre frais, en fines rondelles"
+      - line: "8 feuilles de citron kaffir ciselées"
+      - line: "2 piments oiseau rouges hachés"
+      - line: "1 c. à s. de sauce de poisson"
+    technique: bouillir
+    duration: 8
+  - id: s2
+    label: "laisser frémir"
+    detail: "10 min"
+    inputs: [s1]
+    technique: mijoter
+    duration: 10
+  - id: s3
+    label: "décortiquer les gambas"
+    detail: "garder la queue, ôter le filament"
+    inputs:
+      - line: "12 gambas crues"
+    technique: eplucher
+    duration: 12
+  - id: s4
+    label: "ajouter gambas, oignons verts"
+    inputs:
+      - s2
+      - s3
+      - line: "8 oignons verts en tronçons de 2 cm"
+      - line: "80 ml de jus de citron vert"
+    technique: ajouter
+    duration: 1
+  - id: s5
+    label: "laisser frémir"
+    detail: "4 min, jusqu'au changement de couleur"
+    inputs: [s4]
+    technique: mijoter
+    duration: 4
+  - id: s6
+    label: "incorporer coriandre, basilic"
+    detail: "hors du feu"
+    inputs:
+      - s5
+      - line: "1 grosse poignée de feuilles de coriandre ciselées"
+      - line: "1 petite poignée de feuilles de basilic thaï ciselées"
+    technique: incorporer
+    duration: 1

@@ -16,7 +16,7 @@ tags:
 - pate de curry verte
 - gingembre
 - ail
-- oignons
+- oignon
 - curcuma
 - citron kaffir
 - huile d'arachide

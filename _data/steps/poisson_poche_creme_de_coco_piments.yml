@@ -1,0 +1,48 @@
+# Steps for _recipes/poisson_poche_creme_de_coco_piments.md — schema: scripts/validate_steps.py
+source_hash: "12f0af3cdf13"
+steps:
+  - id: s1
+    label: "faire revenir les aromates"
+    detail: "jusqu'à ce que ça embaume"
+    inputs:
+      - line: "2 c. à c. d'huile végétale"
+      - line: "2 gousses d'ail pilées"
+      - line: "1 c. à c. de gingembre frais, râpé"
+      - line: "20 g de curcuma frais, râpé"
+      - line: "2 piments rouges frais, émincés"
+    technique: revenir
+    duration: 6
+  - id: s2
+    label: "verser bouillon, crème de coco"
+    detail: "galanga et citronnelle, ébullition"
+    inputs:
+      - s1
+      - line: "375 ml de bouillon de poisson"
+      - line: "400 ml de crème de coco"
+      - line: "20 g de galanga frais, coupé en deux"
+      - line: "1 tige de citronnelle coupée en tronçons de 2 cm"
+    technique: bouillir
+    duration: 8
+  - id: s3
+    label: "pocher le poisson"
+    detail: "8 min sans couvrir, ôter galanga et citronnelle"
+    inputs:
+      - s2
+      - line: "4 filets de poisson blanc de 200 g chacun"
+    technique: pocher
+    duration: 8
+  - id: s4
+    label: "réduire la sauce"
+    detail: "5 min, poisson gardé au chaud"
+    inputs: [s3]
+    technique: reduire
+    duration: 6
+  - id: s5
+    label: "ajouter sauce, oignons verts"
+    detail: "hors du feu, verser sur le poisson"
+    inputs:
+      - s4
+      - line: "2 c. à s. de sauce de poisson"
+      - line: "2 oignons verts émincés"
+    technique: servir
+    duration: 3

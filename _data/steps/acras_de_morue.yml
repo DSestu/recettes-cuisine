@@ -1,0 +1,78 @@
+# Steps for _recipes/acras_de_morue.md — schema: scripts/validate_steps.py
+source_hash: d490f7cfe181
+steps:
+  - id: s1
+    label: "dessaler"
+    detail: "12 h, changer l'eau"
+    inputs:
+      - line: "400 g de morue séchée et salée"
+    technique: dessaler
+    duration: 720
+  - id: s2
+    label: "pocher, laisser tiédir"
+    detail: "20 min"
+    inputs: [s1]
+    technique: pocher
+    duration: 25
+  - id: s3
+    label: "égoutter, émietter finement"
+    inputs: [s2]
+    technique: emietter
+    duration: 10
+  - id: s4
+    label: "mélanger en puits"
+    inputs:
+      - line: "200 g de farine"
+      - line: "½ c. à c. de levure chimique"
+      - line: "150 ml d'eau"
+    technique: melanger
+    duration: 3
+  - id: s5
+    label: "incorporer"
+    inputs:
+      - s4
+      - line: "1 oignon émincé"
+      - line: "2 gousses d'ail émincées"
+      - line: "2 tiges de ciboule hachées"
+    technique: incorporer
+    duration: 3
+  - id: s6
+    label: "ajouter les jaunes"
+    inputs:
+      - s5
+      - { line: "2 œufs, blancs et jaunes séparés", part: jaunes }
+    technique: ajouter
+    duration: 1
+  - id: s7
+    label: "monter en neige très ferme"
+    inputs:
+      - { line: "2 œufs, blancs et jaunes séparés", part: blancs }
+    technique: monter
+    duration: 5
+  - id: s8
+    label: "incorporer les blancs"
+    inputs: [s6, s7]
+    technique: incorporer
+    duration: 2
+  - id: s9
+    label: "incorporer morue et piment"
+    inputs:
+      - s8
+      - s3
+      - line: "½ piment finement haché"
+      - line: "Sel"
+    technique: incorporer
+    duration: 2
+  - id: s10
+    label: "chauffer"
+    detail: "170 °C"
+    inputs:
+      - line: "1 litre d'huile de friture"
+    technique: chauffer
+    duration: 10
+  - id: s11
+    label: "frire, égoutter"
+    detail: "3 min par fournée"
+    inputs: [s9, s10]
+    technique: frire
+    duration: 15

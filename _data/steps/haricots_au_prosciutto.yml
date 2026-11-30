@@ -1,0 +1,50 @@
+# Steps for _recipes/haricots_au_prosciutto.md — schema: scripts/validate_steps.py
+source_hash: d7e6b7da08a2
+steps:
+  - id: s1
+    label: "cuire à l'eau bouillante"
+    inputs:
+      - line: "200 g d'un mélange de haricots verts et de haricots beurre, parés"
+    technique: bouillir
+    duration: 8
+  - id: s2
+    label: "rincer, égoutter, diviser"
+    inputs: [s1]
+    technique: egoutter
+    duration: 5
+  - id: s3
+    label: "enrouler dans le prosciutto"
+    inputs:
+      - s2
+      - line: "8 tranches de prosciutto (100 g)"
+    technique: assembler
+    duration: 6
+  - id: s4
+    label: "faire frire les fagots"
+    detail: "garder au chaud"
+    inputs: [s3]
+    technique: frire
+    duration: 8
+  - id: s5
+    label: "fondre le beurre, câpres"
+    detail: "câpres 1 min"
+    inputs:
+      - line: "60 g de beurre"
+      - line: "1 c. à s. de câpres rincées et égouttées"
+    technique: sauter
+    duration: 3
+  - id: s6
+    label: "ajouter le jus de citron"
+    inputs:
+      - s5
+      - line: "1 c. à s. de jus de citron"
+    technique: ajouter
+    duration: 1
+  - id: s7
+    label: "garnir de câpres, persil"
+    inputs:
+      - s4
+      - s6
+      - line: "1 poignée de persil grossièrement ciselé"
+    technique: dresser
+    duration: 3

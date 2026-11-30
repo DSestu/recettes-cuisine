@@ -1,0 +1,30 @@
+# Steps for _recipes/gremolata.md — schema: scripts/validate_steps.py
+source_hash: 87f1a68f00a6
+steps:
+  - id: s1
+    label: "zester les citrons"
+    inputs:
+      - line: "2 citrons (zeste)"
+    technique: raper
+    duration: 3
+  - id: s2
+    label: "peler, hacher l'ail"
+    inputs:
+      - line: "2 gousses d'ail"
+    technique: hacher
+    duration: 3
+  - id: s3
+    label: "ciseler le persil"
+    inputs:
+      - line: "1 botte de persil"
+    technique: ciseler
+    duration: 3
+  - id: s4
+    label: "mélanger, réserver"
+    inputs:
+      - s1
+      - s2
+      - s3
+      - line: "Sel et poivre"
+    technique: melanger
+    duration: 2

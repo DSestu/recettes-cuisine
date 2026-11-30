@@ -1,0 +1,132 @@
+# Steps for _recipes/ramen_maison.md — schema: scripts/validate_steps.py
+source_hash: bcc0f33ffa27
+steps:
+  - id: s0
+    label: "Faire bouillir de l'eau"
+    detail: "légumes et nouilles"
+    before: true
+    technique: bouillir
+    duration: 10
+  - id: s1
+    label: "mélanger farine et kansui"
+    inputs:
+      - line: "200 g de farine à pain"
+      - line: "1/2 c. à c. de poudre d'eau alcaline (kansui)"
+      - line: "sel 1 g"
+    technique: melanger
+    duration: 2
+  - id: s2
+    label: "verser l'eau, rassembler"
+    detail: "pâte un peu sèche, c'est normal"
+    inputs:
+      - s1
+      - line: "100 ml d'eau"
+    technique: melanger
+    duration: 3
+  - id: s3
+    label: "pétrir à la main"
+    detail: "surface lisse, pâte homogène"
+    inputs: [s2]
+    technique: petrir
+    duration: 8
+  - id: s4
+    label: "filmer, laisser reposer"
+    detail: "saladier fariné, 30 min"
+    inputs:
+      - s3
+      - line: "fécule de maïs (pour fariner), selon besoin"
+    technique: reposer
+    duration: 30
+  - id: s5
+    label: "étaler en rectangle"
+    detail: "environ 30×12 cm"
+    inputs: [s4]
+    technique: etaler
+    duration: 5
+  - id: s6
+    label: "plier, couper en nouilles"
+    detail: "2 mm d'épaisseur, au couteau"
+    inputs: [s5]
+    technique: couper
+    duration: 8
+  - id: s7
+    label: "fariner, malaxer en ondulé"
+    inputs: [s6]
+    technique: faconner
+    duration: 3
+  - id: s8
+    label: "cuire les nouilles"
+    detail: "5 à 6 min à l'eau bouillante"
+    inputs: [s7]
+    technique: bouillir
+    duration: 6
+  - id: s9
+    label: "couper en lanières"
+    detail: "trognon et feuilles à part"
+    inputs:
+      - line: "250 g de chou (type chou blanc ou chou chinois)"
+    technique: couper
+    duration: 5
+  - id: s10
+    label: "râper l'ail de la soupe"
+    inputs:
+      - line: "2 g d'ail frais"
+    technique: raper
+    duration: 2
+  - id: s11
+    label: "hacher l'ail de garniture"
+    inputs:
+      - line: "20 g d'ail frais"
+    technique: hacher
+    duration: 2
+  - id: s12
+    label: "porter à ébullition"
+    detail: "évaporer l'alcool"
+    inputs:
+      - line: "30 g de saké"
+      - line: "20 g de mirin"
+      - line: "100 g de sauce soja"
+      - line: "1 g de sel"
+    technique: bouillir
+    duration: 4
+  - id: s13
+    label: "ajouter ail, gingembre, fond"
+    detail: "avec l'eau, porter à ébullition"
+    inputs:
+      - s12
+      - s10
+      - line: "2 g de gingembre râpé ou en pâte"
+      - line: "6 g de fond chinois (voir composant Dashi ou équivalent)"
+      - line: "850 ml d'eau"
+    technique: bouillir
+    duration: 5
+  - id: s14
+    label: "blanchir chou et pousses"
+    detail: "trognon 30 s, puis le reste 30 s"
+    inputs:
+      - s9
+      - line: "100 g de pousses de soja"
+    technique: blanchir
+    duration: 2
+  - id: s15
+    label: "saindoux dans les bols, soupe"
+    detail: "pour pré-assaisonner"
+    inputs:
+      - s13
+      - line: "25 g de saindoux"
+    technique: verser
+    duration: 2
+  - id: s16
+    label: "répartir nouilles, garnitures"
+    detail: "chou, pousses, ail haché, char siu"
+    inputs: [s15, s8, s14, s11]
+    technique: dresser
+    duration: 4
+  - id: s17
+    label: "saupoudrer d'ajinomoto"
+    detail: "selon goût"
+    inputs:
+      - s16
+      - line: "ajinomoto (MSG) selon goût"
+    technique: saupoudrer
+    duration: 1

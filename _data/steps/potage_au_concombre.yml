@@ -1,0 +1,59 @@
+# Steps for _recipes/potage_au_concombre.md — schema: scripts/validate_steps.py
+source_hash: 0a170235841f
+steps:
+  - id: s1
+    label: "éplucher, épépiner, couper"
+    detail: "petits cubes, salés"
+    inputs:
+      - line: "1 gros concombre"
+      - line: "Sel, poivre du moulin"
+    technique: couper
+    duration: 10
+  - id: s2
+    label: "laisser dégorger"
+    detail: "45 min à 1 h"
+    inputs: [s1]
+    technique: reposer
+    duration: 60
+  - id: s3
+    label: "hacher ciboulette et ail"
+    inputs:
+      - { line: "3 cuillères à soupe de ciboulette hachée", part: mélange }
+      - line: "2 gousses d'ail"
+    technique: hacher
+    duration: 5
+  - id: s4
+    label: "hacher les noix"
+    inputs:
+      - line: "15 cerneaux de noix"
+    technique: hacher
+    duration: 3
+  - id: s5
+    label: "rincer, égoutter, éponger"
+    inputs: [s2]
+    technique: egoutter
+    duration: 5
+  - id: s6
+    label: "mélanger intimement"
+    detail: "dans la soupière"
+    inputs:
+      - s5
+      - s4
+      - line: "2 cuillères à soupe d'huile d'olive"
+      - line: "4 yaourts nature"
+      - s3
+    technique: melanger
+    duration: 5
+  - id: s7
+    label: "réfrigérer"
+    detail: "3 à 4 h"
+    inputs: [s6]
+    technique: refrigerer
+    duration: 210
+  - id: s8
+    label: "parsemer de ciboulette"
+    inputs:
+      - s7
+      - { line: "3 cuillères à soupe de ciboulette hachée", part: décor }
+    technique: saupoudrer
+    duration: 1

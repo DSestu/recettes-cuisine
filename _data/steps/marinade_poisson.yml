@@ -1,0 +1,41 @@
+# Steps for _components/marinade_poisson.md — schema: scripts/validate_steps.py
+source_hash: 293dbee955a4
+steps:
+  - id: s1
+    label: "mélanger vin blanc, vinaigre"
+    detail: "dans une casserole"
+    inputs:
+      - line: "2 parts de vin blanc sec (pour 1 part de vinaigre)"
+      - line: "1 part de vinaigre"
+    technique: melanger
+    duration: 2
+  - id: s2
+    label: "couper en rondelles minces"
+    inputs:
+      - line: "1 carotte moyenne"
+      - line: "1 gros oignon"
+    technique: couper
+    duration: 5
+  - id: s3
+    label: "ajouter légumes, thym, laurier"
+    inputs:
+      - s1
+      - s2
+      - line: "1 brindille de thym"
+      - line: "1 feuille de laurier"
+    technique: ajouter
+    duration: 2
+  - id: s4
+    label: "saler, poivrer"
+    inputs:
+      - s3
+      - line: "Sel"
+      - line: "Poivre du moulin"
+    technique: assaisonner
+    duration: 1
+  - id: s5
+    label: "cuire à frémissements"
+    detail: "20 min, à verser bouillante sur le poisson"
+    inputs: [s4]
+    technique: mijoter
+    duration: 20

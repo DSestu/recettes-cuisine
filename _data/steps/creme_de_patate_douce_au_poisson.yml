@@ -1,0 +1,58 @@
+# Steps for _recipes/creme_de_patate_douce_au_poisson.md — schema: scripts/validate_steps.py
+source_hash: f8a1a8f7acf1
+steps:
+  - id: s1
+    label: "faire fondre l'oignon"
+    detail: "10 min à feu doux"
+    inputs:
+      - line: "1 c. à s. d'huile d'olive"
+      - line: "1 oignon haché"
+    technique: revenir
+    duration: 10
+  - id: s2
+    label: "ajouter patate douce, carotte"
+    detail: "2 min en remuant"
+    inputs:
+      - s1
+      - line: "400 g de patate douce à chair orangée, pelée et taillée en dés de 2 cm"
+      - line: "1 carotte taillée en dés"
+    technique: ajouter
+    duration: 2
+  - id: s3
+    label: "verser le fumet, cuire"
+    detail: "20 min à couvert, feu doux"
+    inputs:
+      - s2
+      - line: "1,5 litre de fumet de poisson"
+    technique: mijoter
+    duration: 20
+  - id: s4
+    label: "mixer"
+    inputs: [s3]
+    technique: mixer
+    duration: 3
+  - id: s5
+    label: "ajouter poisson et aromates"
+    detail: "5 min à couvert, feu doux"
+    inputs:
+      - s4
+      - line: "200 g de filets de poisson blanc à chair ferme (daurade, sole, bar…), coupés en petits morceaux"
+      - line: "1 c. à c. d'origan frais haché ou marjolaine"
+      - line: "½ c. à c. de noix de muscade râpée"
+    technique: cuire
+    duration: 5
+  - id: s6
+    label: "incorporer la crème"
+    detail: "sans bouillir"
+    inputs:
+      - s5
+      - line: "130 ml de crème fleurette"
+    technique: incorporer
+    duration: 5
+  - id: s7
+    label: "garnir de coriandre"
+    inputs:
+      - s6
+      - line: "Coriandre hachée (facultatif)"
+    technique: servir
+    duration: 1

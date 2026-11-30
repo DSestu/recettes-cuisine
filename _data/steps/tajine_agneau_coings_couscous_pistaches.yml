@@ -1,0 +1,90 @@
+# Steps for _recipes/tajine_agneau_coings_couscous_pistaches.md — schema: scripts/validate_steps.py
+source_hash: f15c179939d3
+steps:
+  - id: s1
+    label: "colorer la viande"
+    detail: "dans le beurre, puis réserver au chaud"
+    inputs:
+      - line: "40 g de beurre"
+      - line: "600 g de viande d'agneau en cubes"
+    technique: dorer
+    duration: 10
+  - id: s2
+    label: "faire fondre oignon et ail"
+    detail: "feu moyen, même cocotte"
+    inputs:
+      - line: "1 oignon rouge (170 g) haché"
+      - line: "2 gousses d'ail écrasées"
+    technique: revenir
+    duration: 5
+  - id: s3
+    label: "ajouter les épices"
+    detail: "jusqu'à ce que le mélange embaume"
+    inputs:
+      - s2
+      - line: "1 petit bâton de cannelle"
+      - line: "2 c. à c. de coriandre moulue"
+      - line: "1 c. à c. de cumin moulu"
+      - line: "1 c. à c. de gingembre moulu"
+      - line: "1 c. à c. de piment moulu"
+    technique: ajouter
+    active: true
+    duration: 3
+  - id: s4
+    label: "remettre la viande, mouiller"
+    detail: "eau, tomates avec leur jus, coings"
+    inputs:
+      - s3
+      - s1
+      - line: "375 ml d'eau"
+      - line: "400 g de tomates concassées en conserve"
+      - line: "2 coings (700 g) pelés, évidés et coupés en quartiers"
+    technique: incorporer
+    duration: 5
+  - id: s5
+    label: "couvrir, mijoter 30 min"
+    detail: "après l'ébullition"
+    inputs: [s4]
+    technique: mijoter
+    duration: 30
+  - id: s6
+    label: "mijoter sans couvercle"
+    detail: "1 h, jusqu'à sauce épaissie"
+    inputs: [s5]
+    technique: mijoter
+    duration: 60
+  - id: s7
+    label: "ajouter la courgette, cuire"
+    detail: "10 min"
+    inputs:
+      - s6
+      - line: "1 grosse courgette (150 g) en tronçons"
+    technique: cuire
+    duration: 10
+  - id: s8
+    label: "faire gonfler le couscous"
+    detail: "5 min, eau bouillante et beurre en morceaux"
+    inputs:
+      - line: "300 g de couscous (pour le couscous aux pistaches)"
+      - line: "250 ml d'eau bouillante"
+      - line: "20 g de beurre mou"
+    technique: tremper
+    duration: 5
+  - id: s9
+    label: "ajouter coriandre et pistaches"
+    detail: "quand le liquide est absorbé"
+    inputs:
+      - s8
+      - line: "2 poignées de coriandre ciselée"
+      - line: "35 g de pistaches grillées grossièrement broyées"
+    technique: incorporer
+    duration: 2
+  - id: s10
+    label: "parsemer de coriandre, servir"
+    detail: "avec le couscous"
+    inputs:
+      - s7
+      - s9
+      - line: "2 c. à s. de coriandre ciselée"
+    technique: servir
+    duration: 2

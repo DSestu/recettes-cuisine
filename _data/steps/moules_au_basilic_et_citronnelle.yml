@@ -1,0 +1,61 @@
+# Steps for _recipes/moules_au_basilic_et_citronnelle.md — schema: scripts/validate_steps.py
+source_hash: "71dd7f1dab45"
+steps:
+  - id: s1
+    label: "gratter, retirer les barbes"
+    detail: "sous l'eau froide"
+    inputs:
+      - line: "1 kg de grosses moules"
+    technique: laver
+    duration: 8
+  - id: s2
+    label: "faire revenir au wok"
+    detail: "jusqu'à ce que ça embaume"
+    inputs:
+      - line: "1 c. à s. d'huile d'arachide"
+      - line: "1 oignon jaune émincé"
+      - line: "2 gousses d'ail pilées"
+      - line: "1 blanc de citronnelle (20 g) haché"
+      - { line: "1 piment oiseau rouge haché très fin + 1 autre en rondelles fines", part: haché }
+    technique: revenir
+    duration: 5
+  - id: s3
+    label: "verser, porter à ébullition"
+    inputs:
+      - s2
+      - line: "250 ml de vin blanc sec"
+      - line: "le jus de 1 citron vert"
+      - line: "2 c. à s. de sauce de poisson"
+    technique: bouillir
+    duration: 4
+  - id: s4
+    label: "ajouter les moules, frémir"
+    detail: "5 min à couvert, en agitant"
+    inputs: [s3, s1]
+    technique: cuire
+    duration: 5
+  - id: s5
+    label: "ciseler la moitié du basilic"
+    inputs:
+      - { line: "1 poignée de basilic thaï", part: moitié }
+    technique: ciseler
+    duration: 2
+  - id: s6
+    label: "ajouter basilic, lait de coco"
+    detail: "chauffer le liquide"
+    inputs:
+      - s4
+      - s5
+      - line: "125 ml de lait de coco"
+    technique: ajouter
+    duration: 3
+  - id: s7
+    label: "répartir, garnir"
+    detail: "piment, oignon vert, basilic"
+    inputs:
+      - s6
+      - { line: "1 piment oiseau rouge haché très fin + 1 autre en rondelles fines", part: rondelles }
+      - line: "2 oignons verts émincés"
+      - { line: "1 poignée de basilic thaï", part: reste }
+    technique: dresser
+    duration: 3

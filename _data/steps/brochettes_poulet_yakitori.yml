@@ -1,0 +1,43 @@
+# Steps for _recipes/brochettes_poulet_yakitori.md — schema: scripts/validate_steps.py
+source_hash: f619e18e06b6
+steps:
+  - id: s1
+    label: "piquer sur brochettes"
+    inputs:
+      - line: "500 g de blancs de poulet coupés en lanières"
+    technique: assembler
+    duration: 5
+  - id: s2
+    label: "mariner la moitié"
+    detail: "au moins 3 h, au réfrigérateur"
+    inputs:
+      - s1
+      - { line: "125 ml de mirin", part: moitié }
+      - { line: "60 ml de kecap manis", part: moitié }
+      - { line: "1 c. à s. de sauce soja japonaise", part: moitié }
+    technique: mariner
+    duration: 180
+  - id: s3
+    label: "réduire de moitié"
+    detail: "marinade réservée, feu doux"
+    inputs:
+      - { line: "125 ml de mirin", part: reste }
+      - { line: "60 ml de kecap manis", part: reste }
+      - { line: "1 c. à s. de sauce soja japonaise", part: reste }
+    technique: reduire
+    duration: 10
+  - id: s4
+    label: "cuire les brochettes"
+    detail: "plaque huilée, gril ou four"
+    inputs: [s2]
+    technique: griller
+    duration: 15
+  - id: s5
+    label: "napper, parsemer, servir"
+    inputs:
+      - s4
+      - s3
+      - line: "1 c. à c. de graines de sésame blanc grillées"
+      - line: "1 ciboule ciselée"
+    technique: servir
+    duration: 3

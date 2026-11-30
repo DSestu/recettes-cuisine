@@ -1,0 +1,31 @@
+# Steps for _recipes/karaage.md — schema: scripts/validate_steps.py
+source_hash: ce5b761627d1
+steps:
+  - id: s1
+    label: "mariner le poulet"
+    detail: "environ 20 min"
+    inputs:
+      - line: "80g de cuisse de poulet"
+      - line: "1 c. à café de sauce soja foncée"
+      - line: "1 c. à café de saké"
+      - line: "petite quantité de gingembre"
+    technique: mariner
+    duration: 20
+  - id: s2
+    label: "ajouter la fécule, mélanger"
+    inputs:
+      - s1
+      - line: "1-2 c. à café de fécule de pomme de terre"
+    technique: melanger
+    duration: 2
+  - id: s3
+    label: "frire à 180 °C"
+    detail: "jusqu'à cuisson complète"
+    inputs: [s2]
+    technique: frire
+    duration: 8
+  - id: s4
+    label: "dresser, verser la sauce"
+    inputs: [s3]
+    technique: servir
+    duration: 2

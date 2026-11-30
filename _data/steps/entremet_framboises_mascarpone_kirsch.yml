@@ -1,0 +1,117 @@
+# Steps for _recipes/entremet_framboises_mascarpone_kirsch.md — schema: scripts/validate_steps.py
+source_hash: b380fcab1cc5
+steps:
+  - id: s0
+    label: "Préchauffer le four"
+    detail: "150 °C"
+    before: true
+    technique: prechauffer
+    duration: 15
+  - id: s1
+    label: "tremper la gélatine"
+    detail: "10 min, eau froide"
+    inputs:
+      - line: "4 feuilles de gélatine"
+    technique: tremper
+    duration: 10
+  - id: s2
+    label: "chauffer le sirop"
+    detail: "jusqu'à dissolution du sucre"
+    inputs:
+      - line: "100 ml d'eau (sirop)"
+      - line: "50 g de sucre (sirop)"
+      - line: "75 ml de kirsch"
+    technique: chauffer
+    duration: 5
+  - id: s3
+    label: "tiédir mascarpone et miel"
+    inputs:
+      - { line: "250 g de mascarpone", part: "un peu" }
+      - line: "90 g de miel (ou sucre)"
+    technique: chauffer
+    duration: 3
+  - id: s4
+    label: "essorer, ajouter la gélatine"
+    detail: "hors du feu, jusqu'à dissolution"
+    inputs: [s3, s1]
+    technique: incorporer
+    duration: 3
+  - id: s5
+    label: "battre le reste du mascarpone"
+    inputs:
+      - { line: "250 g de mascarpone", part: reste }
+      - line: "100 g de pâte de lait concentré (ou autre liaison sucrée)"
+    technique: fouetter
+    duration: 3
+  - id: s6
+    label: "mélanger en mousse homogène"
+    detail: "gélatine tiède, réserver au frais"
+    inputs: [s5, s4]
+    technique: melanger
+    duration: 3
+  - id: s7
+    label: "fouetter jusqu'à blanchiment"
+    inputs:
+      - { line: "4 œufs", part: jaunes }
+      - line: "100 g de sucre (génoise)"
+    technique: fouetter
+    duration: 5
+  - id: s8
+    label: "ajouter farine et levure"
+    inputs:
+      - s7
+      - line: "150 g de farine (génoise)"
+      - line: "1 sachet de levure chimique"
+    technique: ajouter
+    duration: 2
+  - id: s9
+    label: "monter les blancs en neige"
+    detail: "ferme, avec une pincée de sel"
+    inputs:
+      - { line: "4 œufs", part: blancs }
+      - line: "sel"
+    technique: monter
+    duration: 5
+  - id: s10
+    label: "incorporer les blancs"
+    detail: "délicatement"
+    inputs: [s8, s9]
+    technique: incorporer
+    duration: 2
+  - id: s11
+    label: "étaler sur plaque, cuire"
+    detail: "environ 10 min"
+    inputs: [s10]
+    technique: cuire-four
+    duration: 10
+  - id: s12
+    label: "laisser refroidir"
+    inputs: [s11]
+    technique: refroidir
+    duration: 20
+  - id: s13
+    label: "démouler, couper"
+    detail: "sur torchon humide"
+    inputs: [s12]
+    technique: couper
+    duration: 5
+  - id: s14
+    label: "imbiber de sirop au kirsch"
+    inputs: [s13, s2]
+    technique: verser
+    duration: 3
+  - id: s15
+    label: "étaler crème et framboises"
+    detail: "répéter une couche si possible"
+    inputs:
+      - s14
+      - s6
+      - line: "250 g de framboises"
+    technique: assembler
+    duration: 10
+  - id: s16
+    label: "réserver au frais"
+    detail: "2 h min."
+    inputs: [s15]
+    technique: refrigerer
+    duration: 120

@@ -1,0 +1,82 @@
+# Steps for _recipes/veloute_de_champignons_de_paris_au_tahini.md — schema: scripts/validate_steps.py
+source_hash: "d9556fd07092"
+steps:
+  - id: s1
+    label: "nettoyer, couper"
+    detail: "grossièrement"
+    inputs:
+      - line: "500 g de champignons de Paris"
+    technique: couper
+    duration: 4
+  - id: s2
+    label: "peler, couper en dés"
+    inputs:
+      - line: "1 petite pomme de terre"
+    technique: couper
+    duration: 3
+  - id: s3
+    label: "émincer"
+    inputs:
+      - line: "1 oignon moyen"
+      - line: "1 gousse d'ail"
+    technique: emincer
+    duration: 3
+  - id: s4
+    label: "faire suer"
+    detail: "3 min, huile d'olive chaude"
+    inputs:
+      - s3
+      - line: "2 c. à café d'huile d'olive"
+    technique: revenir
+    duration: 3
+  - id: s5
+    label: "ajouter champignons, patate"
+    detail: "pommes de terre en dés, revenir 5 min"
+    inputs: [s4, s1, s2]
+    technique: revenir
+    duration: 5
+  - id: s6
+    label: "verser le bouillon, mijoter"
+    detail: "15 min, couvert, feu moyen"
+    inputs:
+      - s5
+      - line: "75 cl de bouillon de légumes"
+    technique: mijoter
+    duration: 15
+  - id: s7
+    label: "couper le pain en cubes"
+    inputs:
+      - line: "4 tranches de pain rassis ou de campagne (pour les croûtons)"
+    technique: couper
+    duration: 3
+  - id: s8
+    label: "dorer les croûtons"
+    detail: "5 min, poêle, jusqu'à croustillant"
+    inputs:
+      - s7
+      - line: "1 c. à soupe d'huile d'olive (pour les croûtons)"
+      - line: "Ail en poudre (pour les croûtons)"
+    technique: dorer
+    duration: 5
+  - id: s9
+    label: "tahini, mixer, assaisonner"
+    detail: "hors du feu, mixer finement"
+    inputs:
+      - s6
+      - line: "2 c. à soupe de tahini"
+      - line: "Sel et poivre"
+    technique: mixer
+    duration: 4
+  - id: s10
+    label: "verser, huile de sésame"
+    detail: "4 bols, velouté chaud"
+    inputs:
+      - s9
+      - line: "1 c. à café d'huile de sésame grillé"
+    technique: verser
+    duration: 2
+  - id: s11
+    label: "parsemer de croûtons, servir"
+    inputs: [s10, s8]
+    technique: servir
+    duration: 1

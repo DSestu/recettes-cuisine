@@ -1,0 +1,69 @@
+# Steps for _recipes/veloute_champignons_lard_comte.md — schema: scripts/validate_steps.py
+source_hash: 38ce9be291d9
+steps:
+  - id: s1
+    label: "émincer"
+    inputs:
+      - line: "500 g de champignons au choix"
+    technique: emincer
+    duration: 3
+  - id: s2
+    label: "faire revenir oignon et ail"
+    detail: "dans le beurre fondu, légèrement"
+    inputs:
+      - line: "15 g de beurre"
+      - line: "1 oignon haché"
+      - line: "2 gousses d'ail"
+    technique: revenir
+    duration: 4
+  - id: s3
+    label: "ajouter les champignons"
+    detail: "5 min, dorés, eau évaporée, saler, poivrer"
+    inputs:
+      - s2
+      - s1
+      - line: "Sel et poivre"
+    technique: cuire
+    duration: 6
+  - id: s4
+    label: "saupoudrer de farine, mélanger"
+    inputs:
+      - s3
+      - line: "1 c. à soupe de farine"
+    technique: saupoudrer
+    duration: 2
+  - id: s5
+    label: "verser le bouillon, mijoter"
+    detail: "ébullition, puis 15 min"
+    inputs:
+      - s4
+      - line: "70 cl de bouillon de légumes"
+    technique: mijoter
+    duration: 16
+  - id: s6
+    label: "mixer"
+    inputs: [s5]
+    technique: mixer
+    duration: 3
+  - id: s7
+    label: "ajouter crème et comté"
+    detail: "jusqu'à fromage fondu"
+    inputs:
+      - s6
+      - line: "10 cl de crème fraîche"
+      - line: "100 g de comté AOP râpé"
+    technique: incorporer
+    duration: 3
+  - id: s8
+    label: "griller le lard à sec"
+    detail: "jusqu'à croustillant"
+    inputs:
+      - line: "4 tranches de lard"
+    technique: griller
+    duration: 6
+  - id: s9
+    label: "servir avec les chips de lard"
+    detail: "velouté bien chaud"
+    inputs: [s7, s8]
+    technique: servir
+    duration: 1

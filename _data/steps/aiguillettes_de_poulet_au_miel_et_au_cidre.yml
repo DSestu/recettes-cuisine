@@ -1,0 +1,67 @@
+# Steps for _recipes/aiguillettes_de_poulet_au_miel_et_au_cidre.md — schema: scripts/validate_steps.py
+source_hash: 44f71175fa2b
+steps:
+  - id: s1
+    label: "saisir, dorer, réserver"
+    detail: "de chaque côté"
+    inputs:
+      - line: "400 g d'aiguillettes de poulet"
+      - line: "2 c. à soupe d'huile végétale"
+    technique: saisir
+    duration: 8
+  - id: s2
+    label: "peler, ciseler"
+    inputs:
+      - line: "1 oignon"
+      - line: "1 échalote"
+    technique: ciseler
+    duration: 5
+  - id: s3
+    label: "faire revenir dans la poêle"
+    inputs: [s2]
+    technique: revenir
+    duration: 4
+  - id: s4
+    label: "déglacer, réduire de moitié"
+    inputs:
+      - s3
+      - line: "20 cl de cidre demi-sec"
+    technique: deglacer
+    duration: 5
+  - id: s5
+    label: "ajouter, faire réduire"
+    detail: "miel, soja, bouillon émietté"
+    inputs:
+      - s4
+      - line: "25 g de miel"
+      - line: "4 cl de sauce soja salée"
+      - line: "1 cube de bouillon de légumes"
+    technique: reduire
+    duration: 5
+  - id: s6
+    label: "éplucher, couper en quartiers"
+    inputs:
+      - line: "200 g de poires"
+    technique: couper
+    duration: 5
+  - id: s7
+    label: "incorporer les poires, mijoter"
+    detail: "10 min"
+    inputs: [s5, s6]
+    technique: mijoter
+    duration: 10
+  - id: s8
+    label: "lier à la crème"
+    inputs:
+      - s7
+      - line: "1 cl de crème liquide"
+    technique: incorporer
+    duration: 2
+  - id: s9
+    label: "réchauffer, persil, servir"
+    inputs:
+      - s8
+      - s1
+      - line: "25 g de persil"
+    technique: servir
+    duration: 3

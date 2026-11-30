@@ -1,0 +1,42 @@
+# Steps for _components/marinade_vinaigre_ail_laurier.md — schema: scripts/validate_steps.py
+source_hash: "34a95d535f0e"
+steps:
+  - id: s1
+    label: "faire bouillir le vinaigre"
+    inputs:
+      - line: "2 dl de vinaigre"
+    technique: bouillir
+    duration: 5
+  - id: s2
+    label: "laisser refroidir"
+    inputs: [s1]
+    technique: refroidir
+    duration: 20
+  - id: s3
+    label: "disposer en couches"
+    detail: "sel, ail, poivre, laurier entre les couches"
+    inputs:
+      - line: "1 gousse d'ail (par couche de légume)"
+      - line: "1 feuille de laurier (en fragments, par couche)"
+      - line: "Sel fin"
+      - line: "Poivre du moulin"
+    technique: assaisonner
+    duration: 10
+  - id: s4
+    label: "verser le vinaigre refroidi"
+    detail: "jusqu'à couvrir les légumes"
+    inputs: [s3, s2]
+    technique: verser
+    duration: 2
+  - id: s5
+    label: "laisser mariner"
+    detail: "2 jours au frais"
+    inputs: [s4]
+    technique: mariner
+    duration: 2880
+  - id: s6
+    label: "égoutter, assaisonner d'huile"
+    detail: "au moment de servir"
+    inputs: [s5]
+    technique: egoutter
+    duration: 2

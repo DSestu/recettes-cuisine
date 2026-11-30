@@ -1,0 +1,53 @@
+# Steps for _recipes/soupe_nimoise.md — schema: scripts/validate_steps.py
+source_hash: 41c383ce8fbc
+steps:
+  - id: s1
+    label: "éplucher, tailler en julienne"
+    inputs:
+      - line: "3 blancs de poireaux"
+      - line: "300g de chou"
+      - line: "1 coeur de céleri"
+    technique: couper
+    duration: 15
+  - id: s2
+    label: "faire chauffer le beurre"
+    inputs:
+      - line: "50g de beurre"
+    technique: fondre
+    duration: 2
+  - id: s3
+    label: "faire fondre les légumes"
+    detail: "étuver doucement, remuer de temps en temps"
+    inputs: [s1, s2]
+    technique: cuire
+    active: true
+    duration: 12
+  - id: s4
+    label: "ajouter orge, basilic, sel"
+    inputs:
+      - s3
+      - line: "100g d'orge perlé (ou de riz)"
+      - line: "1 pincée de basilic écrasé"
+      - line: "15g de sel"
+    technique: ajouter
+    duration: 2
+  - id: s5
+    label: "mouiller avec l'eau"
+    inputs:
+      - s4
+      - line: "2 litres d'eau"
+    technique: verser
+    duration: 1
+  - id: s6
+    label: "cuire 45 minutes"
+    detail: "avec du riz : 15 min, ajouter le riz, 30 min"
+    inputs: [s5]
+    technique: mijoter
+    duration: 45
+  - id: s7
+    label: "servir avec gruyère râpé"
+    inputs:
+      - s6
+      - line: "Gruyère râpé"
+    technique: servir
+    duration: 2

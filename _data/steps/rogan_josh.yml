@@ -1,0 +1,68 @@
+# Steps for _recipes/rogan_josh.md — schema: scripts/validate_steps.py
+source_hash: e5dc65939f59
+steps:
+  - id: s1
+    label: "mélanger agneau et épices"
+    inputs:
+      - line: "1 kg de gigot d'agneau coupé en cubes de 3 cm de côté"
+      - line: "2 c. à c. de cardamome moulue"
+      - line: "2 c. à c. de cumin moulu"
+      - line: "2 c. à c. de coriandre moulue"
+    technique: melanger
+    duration: 3
+  - id: s2
+    label: "faire dorer, réserver"
+    detail: "beurre + moitié de l'huile"
+    inputs:
+      - s1
+      - line: "20 g de beurre"
+      - { line: "2 c. à s. d'huile végétale", part: moitié }
+    technique: dorer
+    duration: 12
+  - id: s3
+    label: "faire revenir à feu doux"
+    detail: "dans le reste d'huile"
+    inputs:
+      - { line: "2 c. à s. d'huile végétale", part: reste }
+      - line: "2 oignons (300 g) émincés"
+      - line: "4 gousses d'ail écrasées"
+      - line: "4 cm (20 g) de gingembre frais, râpé"
+      - line: "2 c. à c. de paprika doux"
+      - line: "¼ de c. à c. de piment de Cayenne"
+    technique: revenir
+    duration: 12
+  - id: s4
+    label: "remettre la viande, verser"
+    detail: "bouillon, tomates, laurier, cannelle"
+    inputs:
+      - s3
+      - s2
+      - line: "125 ml de bouillon de bœuf"
+      - line: "400 g de tomates pelées en conserve"
+      - line: "2 feuilles de laurier"
+      - line: "2 bâtons de cannelle"
+    technique: ajouter
+    duration: 3
+  - id: s5
+    label: "incorporer le yaourt"
+    detail: "progressivement"
+    inputs:
+      - s4
+      - line: "200 g de yaourt"
+    technique: incorporer
+    duration: 3
+  - id: s6
+    label: "mijoter à couvert"
+    detail: "1 h 30, feu doux, sans bouillir"
+    inputs: [s5]
+    technique: mijoter
+    duration: 90
+  - id: s7
+    label: "parsemer, servir"
+    detail: "amandes effilées, piment rouge"
+    inputs:
+      - s6
+      - line: "110 g d'amandes effilées et grillées"
+      - line: "1 piment rouge frais émincé"
+    technique: servir
+    duration: 2

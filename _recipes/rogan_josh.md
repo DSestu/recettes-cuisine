@@ -18,7 +18,7 @@ tags:
 - coriandre moulue
 - beurre
 - huile
-- oignons
+- oignon
 - gingembre
 - ail
 - paprika

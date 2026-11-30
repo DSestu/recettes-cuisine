@@ -1,0 +1,26 @@
+# Steps for _components/dip_de_thon.md — schema: scripts/validate_steps.py
+source_hash: ea0b72ab8a79
+steps:
+  - id: s1
+    label: "émietter"
+    inputs:
+      - line: "200 g de thon au naturel égoutté"
+    technique: emietter
+    duration: 2
+  - id: s2
+    label: "ciseler"
+    inputs:
+      - line: "Quelques brins de ciboulette"
+    technique: ciseler
+    duration: 2
+  - id: s3
+    label: "mélanger, saler, poivrer"
+    inputs:
+      - s1
+      - line: "150 g de fromage frais"
+      - line: "1 c. à café de moutarde"
+      - line: "1 c. à soupe de jus de citron"
+      - s2
+      - line: "Sel et poivre"
+    technique: melanger
+    duration: 3

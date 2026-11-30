@@ -1,0 +1,10 @@
+# Steps for _components/sauce_teriyaki.md — schema: scripts/validate_steps.py
+source_hash: ba4c89f5a5ef
+steps:
+  - id: s1
+    label: "mélanger"
+    inputs:
+      - line: "1/2tsp dark soy sauce"
+      - line: "3/2tsp mirin"
+    technique: melanger
+    duration: 1

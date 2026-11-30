@@ -1,0 +1,28 @@
+# Steps for _recipes/carottes_glacees.md — schema: scripts/validate_steps.py
+source_hash: 4dc97e4366f8
+steps:
+  - id: s1
+    label: "cuire à couvert à feu doux"
+    detail: "cuites mais un peu fermes"
+    inputs:
+      - line: "6 carottes (720 g) en tranches épaisses"
+      - line: "1 c. à s. d'huile d'olive"
+      - line: "30 g de beurre"
+    technique: cuire
+    duration: 8
+  - id: s2
+    label: "ajouter le sucre, caraméliser"
+    detail: "10 min en remuant sans cesse"
+    inputs:
+      - s1
+      - line: "2 c. à s. de sucre"
+    technique: carameliser
+    duration: 10
+  - id: s3
+    label: "incorporer persil et vinaigre"
+    inputs:
+      - s2
+      - line: "1 c. à s. de persil plat finement ciselé"
+      - line: "1 c. à s. de vinaigre balsamique"
+    technique: incorporer
+    duration: 2

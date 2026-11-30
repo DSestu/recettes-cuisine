@@ -1,0 +1,69 @@
+# Steps for _recipes/linguines_ricotta_pecorino_et_guanciale.md — schema: scripts/validate_steps.py
+source_hash: 5a902648ba10
+steps:
+  - id: s1
+    label: "tailler en petits lardons"
+    inputs:
+      - line: "400 g de guanciale"
+    technique: couper
+    duration: 3
+  - id: s2
+    label: "retirer la croûte, râper"
+    detail: "les deux tiers du pecorino"
+    inputs:
+      - { line: "200 g de pecorino romano", part: "deux tiers" }
+    technique: raper
+    duration: 3
+  - id: s3
+    label: "effeuiller"
+    inputs:
+      - line: "1 bouquet de basilic pourpre"
+    technique: couper
+    duration: 1
+  - id: s4
+    label: "cuire al dente"
+    detail: "eau salée, selon le paquet"
+    inputs:
+      - line: "500 g de linguine"
+      - line: "Sel"
+    technique: bouillir
+    duration: 10
+  - id: s5
+    label: "fouetter ricotta et pecorino"
+    detail: "jusqu'à crémeux"
+    inputs:
+      - line: "250 g de ricotta"
+      - s2
+    technique: fouetter
+    duration: 3
+  - id: s6
+    label: "griller à sec en remuant"
+    detail: "jusqu'à dorés, croustillants"
+    inputs: [s1]
+    technique: griller
+    duration: 8
+  - id: s7
+    label: "égoutter"
+    inputs: [s4]
+    technique: egoutter
+    duration: 1
+  - id: s8
+    label: "mélanger sur feu moyen"
+    detail: "1 à 2 min, avec huile et poivre"
+    inputs:
+      - s6
+      - s7
+      - s5
+      - line: "4 c. à soupe d'huile d'olive vierge extra"
+      - line: "Poivre noir du moulin"
+    technique: melanger
+    duration: 2
+  - id: s9
+    label: "dresser, saupoudrer"
+    detail: "basilic et reste de pecorino"
+    inputs:
+      - s8
+      - s3
+      - { line: "200 g de pecorino romano", part: reste }
+    technique: dresser
+    duration: 2

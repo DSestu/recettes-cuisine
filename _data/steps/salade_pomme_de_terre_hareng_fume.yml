@@ -1,0 +1,62 @@
+# Steps for _recipes/salade_pomme_de_terre_hareng_fume.md — schema: scripts/validate_steps.py
+source_hash: 96be54bbe007
+steps:
+  - id: s1
+    label: "cuire avec la peau"
+    detail: "20 min, eau salée"
+    inputs:
+      - line: "800 g de pommes de terre à chair ferme"
+    technique: bouillir
+    duration: 20
+  - id: s2
+    label: "égoutter, peler, trancher"
+    detail: "tiédies, rondelles épaisses"
+    inputs: [s1]
+    technique: couper
+    duration: 10
+  - id: s3
+    label: "émincer en fines rondelles"
+    inputs:
+      - line: "1 oignon rouge"
+    technique: emincer
+    duration: 3
+  - id: s4
+    label: "couper en morceaux de 3-4 cm"
+    inputs:
+      - line: "300 g de filets de hareng fumé"
+    technique: couper
+    duration: 3
+  - id: s5
+    label: "ciseler"
+    inputs:
+      - line: "Quelques brins de ciboulette"
+    technique: ciseler
+    duration: 2
+  - id: s6
+    label: "fouetter moutarde et vinaigre"
+    inputs:
+      - line: "2 c. à café de moutarde à l'ancienne"
+      - line: "2 c. à soupe de vinaigre de cidre"
+    technique: fouetter
+    duration: 2
+  - id: s7
+    label: "verser l'huile, assaisonner"
+    detail: "sel très léger"
+    inputs:
+      - s6
+      - line: "6 c. à soupe d'huile d'olive"
+      - line: "Sel et poivre"
+    technique: emulsionner
+    duration: 2
+  - id: s8
+    label: "dresser, arroser, parsemer"
+    detail: "servir sans attendre"
+    inputs:
+      - s2
+      - s4
+      - s3
+      - line: "1 poignée de jeunes pousses"
+      - s7
+      - s5
+    technique: dresser
+    duration: 3

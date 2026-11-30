@@ -19,7 +19,7 @@ tags:
 - concentre de tomate
 - coriandre
 - ghee
-- oignons
+- oignon
 - ail
 - coriandre moulue
 - garam massala

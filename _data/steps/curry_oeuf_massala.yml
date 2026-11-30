@@ -1,0 +1,92 @@
+# Steps for _recipes/curry_oeuf_massala.md — schema: scripts/validate_steps.py
+source_hash: f90bab02c41e
+steps:
+  - id: s1
+    label: "éplucher, ciseler"
+    inputs:
+      - line: "1 oignon"
+    technique: ciseler
+    duration: 3
+  - id: s2
+    label: "éplucher, écraser"
+    inputs:
+      - line: "2 gousses d'ail"
+    technique: ecraser
+    duration: 2
+  - id: s3
+    label: "éplucher, râper"
+    inputs:
+      - line: "3 cm de gingembre"
+    technique: raper
+    duration: 3
+  - id: s4
+    label: "épépiner, ciseler"
+    inputs:
+      - line: "1 piment oiseau frais"
+    technique: ciseler
+    duration: 3
+  - id: s5
+    label: "dorer l'oignon dans le ghee"
+    detail: "5 min"
+    inputs:
+      - line: "10 g de ghee"
+      - s1
+    technique: dorer
+    duration: 5
+  - id: s6
+    label: "ajouter l'ail"
+    detail: "3 min"
+    inputs: [s5, s2]
+    technique: revenir
+    duration: 3
+  - id: s7
+    label: "ajouter gingembre et épices"
+    inputs:
+      - s6
+      - s3
+      - line: "1 c. à café de garam massala"
+      - line: "1 c. à café de cardamome moulue"
+      - line: "1 c. à café de cumin moulu"
+      - line: "1 c. à café de coriandre moulue"
+    technique: ajouter
+    duration: 2
+  - id: s8
+    label: "mijoter avec tomates et piment"
+    detail: "15 min"
+    inputs:
+      - s7
+      - line: "15 cl d'eau"
+      - s4
+      - line: "400 g de tomates concassées"
+    technique: mijoter
+    duration: 15
+  - id: s9
+    label: "cuire à l'eau bouillante"
+    detail: "8 min"
+    inputs:
+      - line: "8 œufs"
+    technique: bouillir
+    duration: 8
+  - id: s10
+    label: "refroidir, écaler, couper"
+    inputs: [s9]
+    technique: refroidir
+    duration: 10
+  - id: s11
+    label: "plonger les œufs, lait de coco"
+    detail: "4 min de cuisson"
+    inputs:
+      - s8
+      - s10
+      - line: "15 cl de lait de coco"
+    technique: cuire
+    duration: 4
+  - id: s12
+    label: "parsemer, servir"
+    detail: "coriandre et zeste de citron vert"
+    inputs:
+      - s11
+      - line: "4 brins de coriandre fraîche"
+      - line: "1 citron vert bio"
+    technique: servir
+    duration: 3

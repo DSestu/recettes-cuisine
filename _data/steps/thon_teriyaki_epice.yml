@@ -1,0 +1,40 @@
+# Steps for _recipes/thon_teriyaki_epice.md — schema: scripts/validate_steps.py
+source_hash: 4151a3aaf32f
+steps:
+  - id: s1
+    label: "mélanger la marinade"
+    inputs:
+      - line: "180 ml de sauce soja japonaise"
+      - line: "60 ml de mirin"
+      - line: "2 c. à s. de miel"
+      - line: "1 c. à s. de pâte de wasabi"
+      - line: "1 c. à c. d'huile de sésame"
+    technique: melanger
+    duration: 3
+  - id: s2
+    label: "ajouter le thon, mariner"
+    detail: "125 ml de marinade réservés, 3 h min. au frais"
+    inputs:
+      - s1
+      - line: "300 g de thon cru très frais"
+    technique: mariner
+    duration: 180
+  - id: s3
+    label: "égoutter, cuire le thon"
+    detail: "poêle chaude huilée, cuisson courte"
+    inputs: [s2]
+    technique: saisir
+    duration: 5
+  - id: s4
+    label: "couper en 24 cubes"
+    inputs: [s3]
+    technique: couper
+    duration: 3
+  - id: s5
+    label: "dresser sur cuillères"
+    detail: "1 cube, 1 c. à c. de marinade réservée, gingembre"
+    inputs:
+      - s4
+      - line: "2 c. à s. (45 g) de gingembre rose mariné (gari), égoutté et coupé en fines lanières"
+    technique: dresser
+    duration: 8

@@ -1,0 +1,61 @@
+# Steps for _recipes/tiramisu_aux_speculoos.md — schema: scripts/validate_steps.py
+source_hash: "042f98343e86"
+steps:
+  - id: s1
+    label: "fouetter le mascarpone"
+    detail: "sucre glace, vanille, sel, pâte"
+    inputs:
+      - line: "500 g de mascarpone"
+      - line: "60 g de sucre glace"
+      - line: "1 c. à café d'extrait de vanille"
+      - line: "Sel"
+      - { line: "200 g de pâte de spéculoos", qty: "120 g" }
+    technique: fouetter
+    duration: 5
+  - id: s2
+    label: "monter en chantilly ferme"
+    detail: "crème bien froide, café soluble"
+    inputs:
+      - line: "25 cl de crème fleurette"
+      - { line: "Café soluble", part: chantilly }
+    technique: monter
+    duration: 5
+  - id: s3
+    label: "incorporer délicatement"
+    detail: "à la maryse"
+    inputs: [s1, s2]
+    technique: incorporer
+    duration: 3
+  - id: s4
+    label: "tremper les spéculoos"
+    detail: "rapidement dans le café"
+    inputs:
+      - line: "24 à 26 biscuits spéculoos"
+      - { line: "Café soluble", part: trempage }
+    technique: tremper
+    duration: 5
+  - id: s5
+    label: "alterner spéculoos et crème"
+    detail: "plat rond, en couches"
+    inputs: [s4, s3]
+    technique: assembler
+    duration: 8
+  - id: s6
+    label: "faire tiédir la pâte restante"
+    detail: "à feu doux"
+    inputs:
+      - { line: "200 g de pâte de spéculoos", qty: "80 g" }
+    technique: fondre
+    duration: 2
+  - id: s7
+    label: "répartir et marbrer"
+    detail: "petites cuillerées sur la crème"
+    inputs: [s5, s6]
+    technique: napper
+    duration: 5
+  - id: s8
+    label: "réfrigérer"
+    detail: "6 h avant de servir"
+    inputs: [s7]
+    technique: refrigerer
+    duration: 360

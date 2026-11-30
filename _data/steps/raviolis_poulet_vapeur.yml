@@ -1,0 +1,56 @@
+# Steps for _recipes/raviolis_poulet_vapeur.md — schema: scripts/validate_steps.py
+source_hash: 44dce7b19a93
+steps:
+  - id: s1
+    label: "tremper les champignons"
+    detail: "20 min, eau bouillante"
+    inputs:
+      - line: "2 champignons shiitake séchés"
+    technique: tremper
+    duration: 20
+  - id: s2
+    label: "ôter les pieds, émincer"
+    inputs: [s1]
+    technique: emincer
+    duration: 4
+  - id: s3
+    label: "mélanger la farce"
+    inputs:
+      - s2
+      - line: "500 g de poulet haché"
+      - line: "2 ciboules émincées"
+      - line: "1 c. à s. de ciboulette ciselée"
+      - line: "2 gousses d'ail écrasées"
+      - line: "2 c. à c. de gingembre frais râpé"
+      - line: "¼ de c. à c. de cinq-épices"
+      - line: "75 g de chapelure"
+      - line: "2 c. à s. de sauce hoisin"
+      - line: "1 c. à c. d'huile de sésame"
+      - line: "1 œuf légèrement battu"
+    technique: melanger
+    duration: 5
+  - id: s4
+    label: "façonner 30 boulettes"
+    inputs: [s3]
+    technique: faconner
+    duration: 10
+  - id: s5
+    label: "couvrir, réserver au frais"
+    detail: "30 min, sur plateaux"
+    inputs: [s4]
+    technique: refrigerer
+    duration: 30
+  - id: s6
+    label: "badigeonner, garnir, disposer"
+    detail: "carré mouillé + boulette, panier vapeur"
+    inputs:
+      - s5
+      - line: "30 carrés de pâte à raviolis"
+    technique: assembler
+    duration: 15
+  - id: s7
+    label: "cuire à la vapeur"
+    detail: "8 min"
+    inputs: [s6]
+    technique: cuire-vapeur
+    duration: 8

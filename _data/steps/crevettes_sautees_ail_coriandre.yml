@@ -1,0 +1,57 @@
+# Steps for _recipes/crevettes_sautees_ail_coriandre.md — schema: scripts/validate_steps.py
+source_hash: 7435ae282b7b
+steps:
+  - id: s1
+    label: "décortiquer, garder les queues"
+    inputs:
+      - line: "1 kg de crevettes moyennes crues"
+    technique: eplucher
+    duration: 10
+  - id: s2
+    label: "piler en pâte"
+    inputs:
+      - line: "2 c. à c. de coriandre (racines et tiges) hachée"
+      - line: "2 c. à c. de graines de coriandre séchées"
+      - line: "1 c. à c. de grains de poivre vert séchés"
+      - line: "4 gousses d'ail en quartiers"
+    technique: ecraser
+    duration: 5
+  - id: s3
+    label: "enrober les crevettes"
+    inputs:
+      - s1
+      - s2
+      - { line: "2 c. à s. d'huile d'arachide", part: moitié }
+    technique: melanger
+    duration: 3
+  - id: s4
+    label: "mariner au réfrigérateur"
+    detail: "3 h min."
+    inputs: [s3]
+    technique: mariner
+    duration: 180
+  - id: s5
+    label: "revenir en plusieurs fois"
+    detail: "au wok"
+    inputs:
+      - s4
+      - { line: "2 c. à s. d'huile d'arachide", part: reste }
+    technique: sauter
+    duration: 15
+  - id: s6
+    label: "ajouter germes et coriandre"
+    detail: "hors du feu"
+    inputs:
+      - s5
+      - line: "80 g de germes de soja"
+      - line: "1 c. à s. de feuilles de coriandre hachées + quelques feuilles entières"
+    technique: ajouter
+    duration: 2
+  - id: s7
+    label: "saupoudrer, servir"
+    inputs:
+      - s6
+      - line: "1 c. à s. d'échalotes frites"
+      - line: "1 c. à s. d'ail frit"
+    technique: saupoudrer
+    duration: 2

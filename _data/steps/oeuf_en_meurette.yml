@@ -1,0 +1,98 @@
+# Steps for _recipes/oeuf_en_meurette.md — schema: scripts/validate_steps.py
+source_hash: "638b54b2a1da"
+steps:
+  - id: s1
+    label: "couper en dés"
+    inputs:
+      - line: "100 g de lard paysan"
+    technique: couper
+    duration: 3
+  - id: s2
+    label: "éplucher, émincer"
+    inputs:
+      - line: "1 oignon"
+    technique: emincer
+    duration: 3
+  - id: s3
+    label: "nettoyer, émincer"
+    inputs:
+      - line: "100 g de champignons de Paris"
+    technique: emincer
+    duration: 4
+  - id: s4
+    label: "éplucher, dégermer, hacher"
+    inputs:
+      - { line: "2 gousses d'ail", part: sauce }
+    technique: hacher
+    duration: 2
+  - id: s5
+    label: "faire revenir l'oignon"
+    inputs:
+      - s2
+      - { line: "40 g de beurre", qty: "20 g" }
+    technique: revenir
+    duration: 5
+  - id: s6
+    label: "ajouter le lard, dorer"
+    inputs: [s5, s1]
+    technique: dorer
+    duration: 5
+  - id: s7
+    label: "ajouter champignons et farine"
+    inputs:
+      - s6
+      - s3
+      - line: "1 c. à soupe de farine"
+    technique: ajouter
+    duration: 4
+  - id: s8
+    label: "ajouter vin, aromates, ail"
+    inputs:
+      - s7
+      - line: "50 cl de vin rouge"
+      - line: "1 bouquet garni"
+      - s4
+      - line: "1 c. à café de sucre"
+      - line: "Sel et poivre"
+    technique: ajouter
+    duration: 3
+  - id: s9
+    label: "réduire à feu très doux"
+    detail: "45 min, sauce onctueuse"
+    inputs: [s8]
+    technique: reduire
+    duration: 45
+  - id: s10
+    label: "frotter à l'ail, couper"
+    inputs:
+      - line: "Pain rassis"
+      - { line: "2 gousses d'ail", part: croûtons }
+    technique: couper
+    duration: 4
+  - id: s11
+    label: "faire revenir les croûtons"
+    inputs:
+      - s10
+      - { line: "40 g de beurre", qty: "20 g" }
+    technique: revenir
+    duration: 5
+  - id: s12
+    label: "faire bouillir l'eau vinaigrée"
+    inputs:
+      - line: "2 c. à soupe de vinaigre blanc"
+    technique: bouillir
+    duration: 8
+  - id: s13
+    label: "pocher les œufs"
+    detail: "4 à 5 min, 4 par 4, égouttés"
+    inputs:
+      - s12
+      - line: "8 œufs"
+    technique: pocher
+    duration: 10
+  - id: s14
+    label: "dresser"
+    detail: "sauce, œufs, croûtons"
+    inputs: [s9, s13, s11]
+    technique: dresser
+    duration: 3

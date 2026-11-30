@@ -1,0 +1,102 @@
+# Steps for _recipes/lapin_abricots_boulgour_olives.md — schema: scripts/validate_steps.py
+source_hash: 93ef502a4464
+steps:
+  - id: s0
+    label: "Préchauffer le four"
+    detail: "200 °C"
+    before: true
+    technique: prechauffer
+    duration: 15
+  - id: s1
+    label: "tremper les abricots"
+    detail: "dans le vin, couvert, 1 h"
+    inputs:
+      - line: "200 g d'abricots secs"
+      - line: "180 ml de vin blanc sec"
+    technique: tremper
+    duration: 60
+  - id: s2
+    label: "fariner, dorer le lapin"
+    detail: "en plusieurs fois"
+    inputs:
+      - line: "2 kg de râbles de lapin coupés en morceaux"
+      - { line: "2 c. à s. de farine", part: moitié }
+      - line: "80 ml d'huile d'olive"
+    technique: dorer
+    duration: 20
+  - id: s3
+    label: "faire revenir oignons et ail"
+    detail: "jusqu'à tendreté"
+    inputs:
+      - line: "2 gros oignons coupés en rondelles"
+      - line: "2 gousses d'ail écrasées"
+    technique: revenir
+    duration: 8
+  - id: s4
+    label: "saupoudrer de farine, chauffer"
+    detail: "3 min en remuant"
+    inputs:
+      - s3
+      - { line: "2 c. à s. de farine", part: reste }
+    technique: revenir
+    duration: 3
+  - id: s5
+    label: "ajouter le reste, ébullition"
+    detail: "abricots non égouttés"
+    inputs:
+      - s4
+      - s1
+      - line: "2 feuilles de laurier"
+      - line: "3 branches de céleri (sans les feuilles) coupées en petits tronçons"
+      - line: "625 ml de bouillon de volaille"
+      - line: "2 c. à c. de miel"
+      - { line: "4 c. à c. de thym frais ciselé", part: moitié }
+      - { line: "4 c. à c. de romarin frais ciselé", part: moitié }
+      - line: "2 c. à c. de graines de coriandre écrasées"
+      - line: "1 c. à s. de vinaigre de malt"
+    technique: bouillir
+    duration: 8
+  - id: s6
+    label: "verser sur le lapin, mélanger"
+    inputs: [s2, s5]
+    technique: melanger
+    duration: 3
+  - id: s7
+    label: "couvrir, cuire au four"
+    detail: "2 h"
+    inputs: [s6]
+    technique: cuire-four
+    duration: 120
+  - id: s8
+    label: "faire bouillir eau et huile"
+    inputs:
+      - line: "500 ml d'eau"
+      - line: "2 c. à s. d'huile d'olive"
+    technique: bouillir
+    duration: 5
+  - id: s9
+    label: "cuire le blé, reposer"
+    detail: "15 min frémir, 10 min à couvert"
+    inputs:
+      - s8
+      - line: "160 g de blé concassé"
+    technique: cuire
+    duration: 25
+  - id: s10
+    label: "ajouter olives et persil"
+    detail: "remuer à la fourchette"
+    inputs:
+      - s9
+      - line: "80 g d'olives noires hachées"
+      - line: "2 c. à s. de persil frais ciselé"
+    technique: melanger
+    duration: 2
+  - id: s11
+    label: "ajouter thym, romarin, servir"
+    inputs:
+      - s7
+      - s10
+      - { line: "4 c. à c. de thym frais ciselé", part: reste }
+      - { line: "4 c. à c. de romarin frais ciselé", part: reste }
+    technique: servir
+    duration: 2

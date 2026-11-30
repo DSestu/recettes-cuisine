@@ -1,0 +1,64 @@
+# Steps for _recipes/chaussons_au_fromage.md — schema: scripts/validate_steps.py
+source_hash: b1c8182be5ae
+steps:
+  - id: s0
+    label: "Préchauffer le four"
+    detail: "200 °C, plaques huilées"
+    before: true
+    technique: prechauffer
+    duration: 15
+  - id: s1
+    label: "mélanger, pétrir"
+    inputs:
+      - line: "450 g de farine"
+      - line: "1 sachet de levure chimique"
+      - line: "180 ml d'huile d'olive"
+      - line: "180 ml d'eau tiède"
+    technique: petrir
+    duration: 10
+  - id: s2
+    label: "couvrir, réfrigérer"
+    detail: "1 h"
+    inputs: [s1]
+    technique: refrigerer
+    duration: 60
+  - id: s3
+    label: "abaisser, découper en disques"
+    detail: "2 mm, Ø 8 cm"
+    inputs: [s2]
+    technique: etaler
+    duration: 15
+  - id: s4
+    label: "mélanger la farce"
+    inputs:
+      - line: "100 g de feta émiettée"
+      - line: "100 g de ricotta"
+      - line: "1 œuf légèrement battu"
+      - line: "1 pincée de noix de muscade moulue"
+      - line: "1 pincée de poivre noir moulu"
+    technique: melanger
+    duration: 5
+  - id: s5
+    label: "garnir, fermer"
+    inputs: [s3, s4]
+    technique: faconner
+    duration: 10
+  - id: s6
+    label: "badigeonner de jaune et lait"
+    inputs:
+      - s5
+      - line: "1 jaune d'œuf"
+      - line: "2 c. à c. de lait"
+    technique: napper
+    duration: 3
+  - id: s7
+    label: "cuire au four"
+    detail: "20 min"
+    inputs: [s6]
+    technique: cuire-four
+    duration: 20
+  - id: s8
+    label: "servir chaud ou froid"
+    inputs: [s7]
+    technique: servir
+    duration: 1

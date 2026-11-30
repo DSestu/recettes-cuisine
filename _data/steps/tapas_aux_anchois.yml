@@ -1,0 +1,56 @@
+# Steps for _recipes/tapas_aux_anchois.md — schema: scripts/validate_steps.py
+source_hash: "32ec47e6ab6e"
+steps:
+  - id: s1
+    label: "tremper les anchois"
+    detail: "10 min dans le lait"
+    inputs:
+      - line: "8 filets d'anchois en saumure"
+      - line: "60 ml de lait"
+    technique: tremper
+    duration: 10
+  - id: s2
+    label: "frire le pain de mie"
+    detail: "doré sur les 2 faces, réservé"
+    inputs:
+      - { line: "4 c. à s. d'huile d'olive", qty: "1 c. à s." }
+      - line: "1 tranche de pain de mie ou 30 g de mie de pain"
+    technique: frire
+    duration: 5
+  - id: s3
+    label: "revenir oignon, ail, herbes"
+    detail: "en remuant sans cesse"
+    inputs:
+      - { line: "4 c. à s. d'huile d'olive", qty: "1 c. à s." }
+      - line: "1 bel oignon rouge émincé"
+      - line: "1 gousse d'ail coupée en quatre"
+      - line: "Quelques feuilles de persil ciselées"
+      - line: "Quelques feuilles de marjolaine ciselées"
+      - line: "1 brin de thym frais ciselé"
+    technique: revenir
+    duration: 6
+  - id: s4
+    label: "égoutter les anchois"
+    inputs: [s1]
+    technique: egoutter
+    duration: 2
+  - id: s5
+    label: "mixer en pâte épaisse"
+    detail: "huile versée progressivement"
+    inputs:
+      - s4
+      - s2
+      - s3
+      - line: "30 g d'olives noires dénoyautées et hachées"
+      - line: "4 c. à c. de câpres égouttées"
+      - line: "2 c. à c. de vinaigre de xérès"
+      - line: "1 c. à s. de jus de citron"
+      - { line: "4 c. à s. d'huile d'olive", qty: "2 c. à s." }
+    technique: mixer
+    duration: 5
+  - id: s6
+    label: "servir sur pain grillé"
+    detail: "tranches de pain de campagne"
+    inputs: [s5]
+    technique: servir
+    duration: 2

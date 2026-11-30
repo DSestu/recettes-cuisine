@@ -1,0 +1,69 @@
+# Steps for _recipes/sandwitch_dinde_marinee.md — schema: scripts/validate_steps.py
+source_hash: 4cb7781e0e4f
+steps:
+  - id: s1
+    label: "couper en lanières"
+    detail: "badigeonner de marinade soja-miel"
+    inputs:
+      - line: "600 g d'escalopes de dinde"
+    technique: couper
+    duration: 5
+  - id: s2
+    label: "mariner"
+    detail: "1 h, filmé, au frais"
+    inputs: [s1]
+    technique: mariner
+    duration: 60
+  - id: s3
+    label: "ôter les côtes, tailler"
+    inputs:
+      - line: "1 laitue romaine"
+    technique: couper
+    duration: 5
+  - id: s4
+    label: "laver, émincer en longueur"
+    detail: "à l'économe, sans peler"
+    inputs:
+      - line: "2 concombres"
+    technique: emincer
+    duration: 5
+  - id: s5
+    label: "effeuiller"
+    inputs:
+      - line: "2 brins de menthe"
+    technique: separer
+    duration: 2
+  - id: s6
+    label: "essuyer, griller les lanières"
+    detail: "4-5 min, feu vif, saler, poivrer"
+    inputs:
+      - s2
+      - line: "Sel et poivre"
+    technique: griller
+    duration: 6
+  - id: s7
+    label: "couper, ouvrir la baguette"
+    detail: "6 tronçons"
+    inputs:
+      - line: "2 baguettes"
+    technique: couper
+    duration: 3
+  - id: s8
+    label: "tartiner de moutarde"
+    inputs:
+      - s7
+      - line: "2 c. à soupe de moutarde en grains"
+    technique: napper
+    duration: 2
+  - id: s9
+    label: "garnir, ajouter la menthe"
+    detail: "salade, dinde, concombre, burrata"
+    inputs:
+      - s8
+      - s3
+      - s6
+      - s4
+      - line: "200 g de burrata"
+      - s5
+    technique: assembler
+    duration: 5

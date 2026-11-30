@@ -1,0 +1,50 @@
+# Steps for _recipes/spaghettonis_a_la_creme_de_roquette_et_de_basilic.md — schema: scripts/validate_steps.py
+source_hash: 2bf278f1f978
+steps:
+  - id: s1
+    label: "rincer, essorer, effeuiller"
+    detail: "roquette et basilic"
+    inputs:
+      - { line: "100 g de roquette", qty: "60 g" }
+      - line: "1 gros bouquet de basilic"
+    technique: laver
+    duration: 3
+  - id: s2
+    label: "mixer la crème"
+    detail: "brousse, mascarpone, parmesan"
+    inputs:
+      - s1
+      - line: "200 g de brousse de brebis"
+      - line: "200 g de mascarpone"
+      - line: "100 g de parmesan râpé"
+      - line: "Sel"
+      - line: "Poivre du moulin"
+    technique: mixer
+    duration: 4
+  - id: s3
+    label: "cuire les pâtes al dente"
+    detail: "eau bouillante salée"
+    inputs:
+      - line: "500 g de spaghettonis"
+    technique: bouillir
+    duration: 12
+  - id: s4
+    label: "détendre la moitié de la crème"
+    detail: "eau de cuisson, en fouettant"
+    inputs: [s2]
+    technique: fouetter
+    duration: 2
+  - id: s5
+    label: "égoutter, mélanger à la crème"
+    inputs: [s4, s3]
+    technique: melanger
+    duration: 2
+  - id: s6
+    label: "dresser, garnir, servir"
+    detail: "crème, roquette, filet d'huile"
+    inputs:
+      - s5
+      - { line: "100 g de roquette", qty: "40 g" }
+      - line: "Huile d'olive vierge extra"
+    technique: dresser
+    duration: 3

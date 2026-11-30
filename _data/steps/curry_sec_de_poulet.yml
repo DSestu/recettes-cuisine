@@ -1,0 +1,56 @@
+# Steps for _recipes/curry_sec_de_poulet.md — schema: scripts/validate_steps.py
+source_hash: 1f8afcc94759
+steps:
+  - id: s1
+    label: "faire dorer les oignons"
+    detail: "feu moyen, en remuant souvent"
+    inputs:
+      - line: "2 c. à s. de ghee"
+      - line: "2 oignons (300 g) émincés"
+    technique: dorer
+    duration: 10
+  - id: s2
+    label: "ajouter les épices"
+    detail: "jusqu'à dégagement des arômes"
+    inputs:
+      - s1
+      - line: "6 feuilles de curry ciselées"
+      - line: "1 c. à c. de graines de cumin"
+      - line: "1 c. à c. de graines de moutarde noire"
+      - line: "2 gousses d'ail écrasées"
+      - line: "2 c. à c. de gingembre frais râpé"
+      - line: "1 c. à c. de garam masala"
+      - line: "1 c. à c. de curcuma moulu"
+      - line: "½ c. à c. de piment en poudre"
+      - line: "1 c. à c. de sel"
+    technique: revenir
+    duration: 3
+  - id: s3
+    label: "enrober le poulet d'épices"
+    inputs:
+      - s2
+      - line: "6 blancs de poulet coupés en deux (1 kg)"
+    technique: incorporer
+    duration: 5
+  - id: s4
+    label: "verser l'eau, mijoter"
+    detail: "30 min à couvert"
+    inputs:
+      - s3
+      - line: "125 ml d'eau"
+    technique: mijoter
+    duration: 30
+  - id: s5
+    label: "mijoter à découvert"
+    detail: "15 min, pour épaissir"
+    inputs: [s4]
+    technique: reduire
+    duration: 15
+  - id: s6
+    label: "incorporer la coriandre"
+    detail: "hors du feu"
+    inputs:
+      - s5
+      - line: "1 c. à s. de coriandre ciselée"
+    technique: incorporer
+    duration: 1

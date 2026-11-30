@@ -1,0 +1,46 @@
+# Steps for _recipes/meringue_aux_amandes.md — schema: scripts/validate_steps.py
+source_hash: 38bb2424fb7d
+steps:
+  - id: s0
+    label: "Préchauffer le four"
+    detail: "90 °C, plaque sur papier sulfurisé"
+    before: true
+    technique: prechauffer
+    duration: 10
+  - id: s1
+    label: "monter en neige bien ferme"
+    detail: "sucre ajouté au fur et à mesure"
+    inputs:
+      - line: "3 blancs d'œuf"
+      - { line: "160 g de sucre en poudre (110 g + 50 g)", qty: "110 g" }
+    technique: monter
+    duration: 10
+  - id: s2
+    label: "ajouter sucres, mélanger"
+    detail: "sucre restant et sucre glace"
+    inputs:
+      - s1
+      - { line: "160 g de sucre en poudre (110 g + 50 g)", qty: "50 g" }
+      - line: "50 g de sucre glace"
+    technique: incorporer
+    duration: 2
+  - id: s3
+    label: "dresser en petits tas"
+    detail: "espacés, amandes effilées"
+    inputs:
+      - s2
+      - line: "100 g d'amandes effilées"
+    technique: dresser
+    duration: 6
+  - id: s4
+    label: "cuire à 120 °C"
+    detail: "20 min"
+    inputs: [s3]
+    technique: cuire-four
+    duration: 20
+  - id: s5
+    label: "poursuivre à 100 °C"
+    detail: "1 h"
+    inputs: [s4]
+    technique: cuire-four
+    duration: 60

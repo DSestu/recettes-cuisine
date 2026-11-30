@@ -1,0 +1,64 @@
+# Steps for _recipes/soupe_de_poisson_au_saumon.md — schema: scripts/validate_steps.py
+source_hash: 13b38c46f7d4
+steps:
+  - id: s1
+    label: "émincer finement"
+    inputs:
+      - line: "2 poireaux (blancs uniquement)"
+    technique: emincer
+    duration: 5
+  - id: s2
+    label: "faire suer au beurre"
+    detail: "jusqu'à réduction de moitié"
+    inputs:
+      - s1
+      - line: "beurre ou huile de tournesol"
+    technique: revenir
+    duration: 6
+  - id: s3
+    label: "couper en dés"
+    inputs:
+      - line: "2 pommes de terre"
+    technique: couper
+    duration: 4
+  - id: s4
+    label: "ajouter légumes, bouillon"
+    detail: "zeste de citron, sel, poivre"
+    inputs:
+      - s2
+      - s3
+      - line: "1 ou 2 carottes râpées"
+      - line: "1 litre de bouillon (ou fumet) de poisson"
+      - { line: "1 citron (jus et zeste)", part: zeste }
+      - line: "sel, poivre"
+    technique: ajouter
+    duration: 3
+  - id: s5
+    label: "laisser mijoter"
+    detail: "jusqu'à pommes de terre cuites"
+    inputs: [s4]
+    technique: mijoter
+    duration: 20
+  - id: s6
+    label: "ajouter le saumon, cuire"
+    detail: "2 à 3 min à feu doux"
+    inputs:
+      - s5
+      - line: "2 filets de saumon (sans peau), coupés en dés"
+    technique: cuire
+    duration: 3
+  - id: s7
+    label: "verser crème et jus de citron"
+    detail: "sans faire bouillir"
+    inputs:
+      - s6
+      - line: "20 cl de crème fraîche à 30%"
+      - { line: "1 citron (jus et zeste)", part: jus }
+    technique: incorporer
+    duration: 2
+  - id: s8
+    label: "couvrir, infuser, servir"
+    detail: "5 min hors du feu"
+    inputs: [s7]
+    technique: reposer
+    duration: 5

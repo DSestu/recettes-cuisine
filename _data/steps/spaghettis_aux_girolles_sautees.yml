@@ -1,0 +1,63 @@
+# Steps for _recipes/spaghettis_aux_girolles_sautees.md — schema: scripts/validate_steps.py
+source_hash: b7eed0503815
+steps:
+  - id: s1
+    label: "laver, couper la base du pied"
+    inputs:
+      - line: "600 g de girolles"
+    technique: laver
+    duration: 10
+  - id: s2
+    label: "peler, hacher"
+    inputs:
+      - line: "2 gousses d'ail"
+    technique: hacher
+    duration: 2
+  - id: s3
+    label: "effeuiller, hacher"
+    inputs:
+      - line: "1/2 botte de persil plat"
+    technique: hacher
+    duration: 3
+  - id: s4
+    label: "râper"
+    inputs:
+      - line: "125 g de parmesan"
+    technique: raper
+    duration: 3
+  - id: s5
+    label: "faire sauter les girolles"
+    detail: "8 min, saler, poivrer"
+    inputs:
+      - s1
+      - { line: "40 g de beurre mou", qty: "20 g" }
+      - line: "Sel"
+      - line: "Poivre du moulin"
+    technique: sauter
+    duration: 8
+  - id: s6
+    label: "ajouter ail et persil"
+    detail: "revenir 10 min"
+    inputs: [s5, s2, s3]
+    technique: revenir
+    duration: 10
+  - id: s7
+    label: "cuire les spaghettis"
+    detail: "eau salée, al dente"
+    inputs:
+      - line: "500 g de spaghettis"
+    technique: bouillir
+    duration: 10
+  - id: s8
+    label: "égoutter, enrober de beurre"
+    inputs:
+      - s7
+      - { line: "40 g de beurre mou", qty: "20 g" }
+    technique: melanger
+    duration: 3
+  - id: s9
+    label: "incorporer girolles, servir"
+    detail: "parmesan à part"
+    inputs: [s8, s6, s4]
+    technique: servir
+    duration: 3

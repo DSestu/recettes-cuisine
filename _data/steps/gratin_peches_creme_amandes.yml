@@ -1,0 +1,62 @@
+# Steps for _recipes/gratin_peches_creme_amandes.md — schema: scripts/validate_steps.py
+source_hash: 852e2e86e9f2
+steps:
+  - id: s0
+    label: "Préchauffer le four"
+    detail: "150 °C"
+    before: true
+    technique: prechauffer
+    duration: 10
+  - id: s00
+    label: "Beurrer les ramequins"
+    inputs:
+      - line: "20 g de beurre"
+    before: true
+    technique: beurrer
+    duration: 2
+  - id: s1
+    label: "prélever zeste et jus"
+    detail: "citron brossé, 1 c. à s. de zeste"
+    inputs:
+      - line: "1 citron vert non traité"
+    technique: raper
+    duration: 3
+  - id: s2
+    label: "couper en lamelles de 3 cm"
+    inputs:
+      - line: "4 pêches blanches"
+    technique: couper
+    duration: 4
+  - id: s3
+    label: "faire macérer les pêches"
+    detail: "sucre, zeste, 1 c. à c. de jus"
+    inputs:
+      - s2
+      - s1
+      - { line: "60 g de sucre", qty: "30 g" }
+    technique: mariner
+    duration: 5
+  - id: s4
+    label: "mélanger la crème d'amandes"
+    detail: "jusqu'à une crème lisse"
+    inputs:
+      - line: "40 g de poudre d'amandes"
+      - line: "1 c. à c. de maïzena"
+      - line: "40 g d'amandes effilées"
+      - { line: "60 g de sucre", qty: "30 g" }
+      - line: "1 sachet de sucre vanillé"
+      - line: "20 cl de crème liquide"
+    technique: melanger
+    duration: 4
+  - id: s5
+    label: "garnir les ramequins"
+    detail: "crème, pêches, puis crème"
+    inputs: [s3, s4]
+    technique: assembler
+    duration: 4
+  - id: s6
+    label: "cuire"
+    detail: "20 min, 150 °C, dessus doré"
+    inputs: [s5]
+    technique: cuire-four
+    duration: 20

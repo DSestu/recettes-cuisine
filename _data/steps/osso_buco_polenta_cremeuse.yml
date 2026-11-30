@@ -1,0 +1,84 @@
+# Steps for _recipes/osso_buco_polenta_cremeuse.md — schema: scripts/validate_steps.py
+source_hash: 879c9616a442
+steps:
+  - id: s0
+    label: "Préchauffer le four"
+    detail: "160 °C"
+    before: true
+    technique: prechauffer
+    duration: 15
+  - id: s1
+    label: "émincer, presser"
+    inputs:
+      - line: "2 oignons"
+      - line: "3 gousses d'ail"
+    technique: emincer
+    duration: 8
+  - id: s2
+    label: "faire dorer la viande"
+    detail: "5 min de chaque côté"
+    inputs:
+      - line: "6 tranches de jarret de veau"
+      - line: "2 c. à soupe d'huile"
+    technique: dorer
+    duration: 10
+  - id: s3
+    label: "faire revenir oignons et ail"
+    detail: "5 min dans la sauteuse"
+    inputs: [s1]
+    technique: revenir
+    duration: 5
+  - id: s4
+    label: "verser le vin, réduire"
+    detail: "5 min, gratter les sucs"
+    inputs:
+      - s3
+      - line: "15 cl de vin blanc sec"
+    technique: reduire
+    duration: 5
+  - id: s5
+    label: "ajouter sauce, bouillon"
+    detail: "jusqu'au frémissement"
+    inputs:
+      - s4
+      - line: "30 cl de sauce tomate"
+      - line: "250 g de tomates pelées"
+      - line: "30 cl de bouillon de volaille"
+      - line: "2 brins de thym"
+      - line: "1 feuille de laurier"
+      - line: "Sel et poivre"
+    technique: mijoter
+    duration: 5
+  - id: s6
+    label: "verser sur viande, enfourner"
+    detail: "couvert, 2 h 30, viande fondante"
+    inputs: [s2, s5]
+    technique: braiser
+    duration: 150
+  - id: s7
+    label: "cuire la polenta"
+    detail: "4 à 5 min, eau salée"
+    inputs:
+      - { line: "Pour la polenta&nbsp;: 1,3 L d'eau, 300 g de polenta instantanée, 15 cl de crème liquide, 50 g de parmesan, sel et poivre", part: eau }
+      - { line: "Pour la polenta&nbsp;: 1,3 L d'eau, 300 g de polenta instantanée, 15 cl de crème liquide, 50 g de parmesan, sel et poivre", part: polenta }
+      - { line: "Pour la polenta&nbsp;: 1,3 L d'eau, 300 g de polenta instantanée, 15 cl de crème liquide, 50 g de parmesan, sel et poivre", part: sel et poivre }
+    technique: cuire
+    duration: 5
+  - id: s8
+    label: "ajouter crème et parmesan"
+    detail: "hors du feu, réchauffer 2 min"
+    inputs:
+      - s7
+      - { line: "Pour la polenta&nbsp;: 1,3 L d'eau, 300 g de polenta instantanée, 15 cl de crème liquide, 50 g de parmesan, sel et poivre", part: crème }
+      - { line: "Pour la polenta&nbsp;: 1,3 L d'eau, 300 g de polenta instantanée, 15 cl de crème liquide, 50 g de parmesan, sel et poivre", part: parmesan }
+    technique: incorporer
+    duration: 3
+  - id: s9
+    label: "parsemer de gremolata"
+    detail: "servir avec la polenta"
+    inputs:
+      - s6
+      - line: "Ingrédients supplémentaires pour la *Gremolata* — voir composant"
+      - s8
+    technique: servir
+    duration: 3

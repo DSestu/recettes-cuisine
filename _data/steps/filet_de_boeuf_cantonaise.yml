@@ -1,0 +1,53 @@
+# Steps for _recipes/filet_de_boeuf_cantonaise.md — schema: scripts/validate_steps.py
+source_hash: c2b6215cb943
+steps:
+  - id: s1
+    label: "parer, trancher, aplatir"
+    detail: "tranches de 5 mm"
+    inputs:
+      - line: "750 g de bœuf, dans le filet"
+    technique: couper
+    duration: 15
+  - id: s2
+    label: "mariner au frais"
+    detail: "3 h min."
+    inputs:
+      - s1
+      - line: "2 c. à c. de sucre"
+      - line: "2 c. à c. de fécule de maïs"
+      - line: "1 c. à s. de sauce soja"
+      - line: "1 c. à s. de sauce d'huître"
+      - { line: "2 c. à s. de xérès", part: moitié }
+    technique: mariner
+    duration: 180
+  - id: s3
+    label: "couper en fines lamelles"
+    inputs:
+      - line: "2 oignons (300 g)"
+    technique: emincer
+    duration: 5
+  - id: s4
+    label: "faire sauter jusqu'à blondir"
+    detail: "puis retirer"
+    inputs:
+      - s3
+      - { line: "1 ½ c. à s. d'huile d'arachide", part: oignon }
+    technique: sauter
+    duration: 5
+  - id: s5
+    label: "faire revenir le bœuf"
+    detail: "par petites quantités, 2 côtés"
+    inputs:
+      - s2
+      - { line: "1 ½ c. à s. d'huile d'arachide", part: viande }
+    technique: revenir
+    duration: 10
+  - id: s6
+    label: "remettre le bœuf, faire sauter"
+    inputs:
+      - s5
+      - s4
+      - { line: "2 c. à s. de xérès", part: reste }
+      - line: "160 g de germes de soja"
+    technique: sauter
+    duration: 5

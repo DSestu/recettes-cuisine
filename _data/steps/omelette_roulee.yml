@@ -1,0 +1,41 @@
+# Steps for _recipes/omelette_roulee.md — schema: scripts/validate_steps.py
+source_hash: 869a170a8c4a
+steps:
+  - id: s1
+    label: "mélanger, dissoudre le sucre"
+    inputs:
+      - line: "8 œufs légèrement battus"
+      - line: "1 c. à s. d'eau ou de bouillon dashi"
+      - line: "2 c. à c. de sucre"
+      - line: "3 c. à c. de mirin"
+      - line: "2 c. à c. de sauce soja claire"
+    technique: melanger
+    duration: 5
+  - id: s2
+    label: "cuire en couches, replier"
+    detail: "une fine couche à la fois"
+    inputs:
+      - s1
+      - line: "2 c. à s. d'huile végétale"
+    technique: cuire
+    active: true
+    duration: 12
+  - id: s3
+    label: "rouler au makisu, refroidir"
+    inputs: [s2]
+    technique: faconner
+    duration: 8
+  - id: s4
+    label: "couper en tranches"
+    detail: "1 cm"
+    inputs: [s3]
+    technique: couper
+    duration: 2
+  - id: s5
+    label: "servir sauce soja et daikon"
+    inputs:
+      - s4
+      - line: "80 ml de sauce soja japonaise"
+      - line: "60 g de daikon finement râpé"
+    technique: servir
+    duration: 2

@@ -1,0 +1,17 @@
+# Steps for _components/marinade_moutarde_miel.md — schema: scripts/validate_steps.py
+source_hash: 89ae127e5b42
+steps:
+  - id: s1
+    label: "mélanger jusqu'à homogène"
+    inputs:
+      - line: "2 c. à soupe de miel"
+      - line: "3 c. à soupe de moutarde"
+      - line: "1 c. à soupe d'huile d'olive"
+    technique: melanger
+    duration: 3
+  - id: s2
+    label: "laisser reposer au frais"
+    detail: "30 min min., sur la viande"
+    inputs: [s1]
+    technique: reposer
+    duration: 30

@@ -1,0 +1,63 @@
+# Steps for _recipes/gateau_marbre.md — schema: scripts/validate_steps.py
+source_hash: 2b95039b625a
+steps:
+  - id: s0
+    label: "Beurrer un moule"
+    before: true
+    technique: beurrer
+    duration: 2
+  - id: s1
+    label: "mélanger"
+    inputs:
+      - line: "100g de beurre"
+      - line: "200g de sucre"
+    technique: melanger
+    duration: 3
+  - id: s2
+    label: "battre en neige"
+    inputs:
+      - { line: "3 œufs", part: blancs }
+    technique: monter
+    duration: 5
+  - id: s3
+    label: "faire fondre"
+    inputs:
+      - line: "60g de chocolat"
+    technique: fondre
+    duration: 5
+  - id: s4
+    label: "ajouter"
+    inputs:
+      - s1
+      - { line: "3 œufs", part: jaunes }
+      - line: "200g de farine"
+      - line: "1 dl de lait"
+      - line: "1 sachet de levure chimique"
+    technique: ajouter
+    duration: 3
+  - id: s5
+    label: "incorporer les blancs"
+    inputs: [s4, s2]
+    technique: incorporer
+    duration: 2
+  - id: s6
+    label: "diviser en deux parts égales"
+    inputs: [s5]
+    technique: diviser
+    duration: 1
+  - id: s7
+    label: "chocolat dans une des moitiés"
+    inputs: [s6, s3]
+    technique: ajouter
+    duration: 2
+  - id: s8
+    label: "verser en alternant"
+    inputs: [s7]
+    technique: verser
+    duration: 2
+  - id: s9
+    label: "cuire 1 h"
+    detail: "th. 5–6 (160–180 °C)"
+    inputs: [s8]
+    technique: cuire-four
+    duration: 60

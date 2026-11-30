@@ -1,0 +1,14 @@
+# Steps for _components/melange_epices_noix_de_coco.md — schema: scripts/validate_steps.py
+source_hash: e265f79892c6
+steps:
+  - id: s1
+    label: "réduire en poudre au robot"
+    inputs:
+      - line: "45 g de noix de coco sèche grillée"
+      - line: "2 gousses d'ail émincées"
+      - line: "½ c. à c. de curcuma moulu"
+      - line: "2 c. à c. de coriandre moulue"
+      - line: "2 longs piments rouges secs broyés"
+      - line: "1 c. à c. de sel"
+    technique: mixer
+    duration: 3

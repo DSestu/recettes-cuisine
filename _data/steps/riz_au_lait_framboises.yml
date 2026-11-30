@@ -1,0 +1,73 @@
+# Steps for _recipes/riz_au_lait_framboises.md — schema: scripts/validate_steps.py
+source_hash: 773828ef52e4
+steps:
+  - id: s1
+    label: "chauffer lait, crème, sucre"
+    detail: "moitié du sucre, feu moyen"
+    inputs:
+      - line: "25 cl de lait"
+      - line: "20 cl de crème liquide"
+      - { line: "100 g de sucre", part: moitié }
+    technique: chauffer
+    duration: 5
+  - id: s2
+    label: "rincer, égoutter le riz"
+    detail: "eau froide"
+    inputs:
+      - line: "150 g de riz rond"
+    technique: laver
+    duration: 2
+  - id: s3
+    label: "ajouter le riz et la vanille"
+    detail: "gousse fendue, grains grattés"
+    inputs:
+      - s1
+      - s2
+      - line: "1 gousse de vanille"
+    technique: ajouter
+    duration: 3
+  - id: s4
+    label: "cuire à feu doux"
+    detail: "jusqu'à riz tendre et crémeux"
+    inputs: [s3]
+    technique: mijoter
+    duration: 25
+  - id: s5
+    label: "tremper la gélatine"
+    detail: "10 min, eau froide"
+    inputs:
+      - line: "2 feuilles de gélatine"
+    technique: tremper
+    duration: 10
+  - id: s6
+    label: "chauffer framboises et sucre"
+    detail: "sucre restant, 2 c. à s. d'eau, feu doux"
+    inputs:
+      - line: "350 g de framboises"
+      - { line: "100 g de sucre", part: reste }
+    technique: chauffer
+    duration: 5
+  - id: s7
+    label: "essorer, ajouter la gélatine"
+    detail: "jusqu'à dissolution complète"
+    inputs: [s6, s5]
+    technique: incorporer
+    duration: 3
+  - id: s8
+    label: "laisser au frais"
+    detail: "1 h min., riz au lait et coulis"
+    inputs: [s4, s7]
+    technique: refrigerer
+    duration: 60
+  - id: s9
+    label: "émietter les biscuits"
+    inputs:
+      - line: "1 paquet de biscuits secs"
+    technique: emietter
+    duration: 3
+  - id: s10
+    label: "monter les verrines"
+    detail: "¾ riz au lait, coulis, biscuits"
+    inputs: [s8, s9]
+    technique: assembler
+    duration: 5

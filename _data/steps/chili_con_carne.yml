@@ -1,0 +1,59 @@
+# Steps for _recipes/chili_con_carne.md — schema: scripts/validate_steps.py
+source_hash: ae02d6299c31
+steps:
+  - id: s1
+    label: "peler, hacher"
+    inputs:
+      - line: "2 oignons rouges"
+      - line: "2 gousses d'ail"
+    technique: hacher
+    duration: 6
+  - id: s2
+    label: "faire revenir"
+    detail: "5 min, feu vif"
+    inputs:
+      - s1
+      - line: "2 c. à soupe d'huile d'olive"
+    technique: revenir
+    duration: 5
+  - id: s3
+    label: "ajouter le bœuf en l'émiettant"
+    detail: "5 min en remuant"
+    inputs:
+      - s2
+      - line: "800 g de bœuf haché"
+    technique: sauter
+    duration: 5
+  - id: s4
+    label: "incorporer épices et concentré"
+    detail: "2 min, feu moyen"
+    inputs:
+      - s3
+      - line: "2 c. à café d'épices à chili"
+      - line: "2 c. à soupe de concentré de tomate"
+    technique: incorporer
+    duration: 2
+  - id: s5
+    label: "verser, laisser cuire"
+    detail: "30 min"
+    inputs:
+      - s4
+      - line: "20 cl de bouillon de bœuf chaud"
+      - line: "350 g de pulpe de tomate"
+      - line: "2 feuilles de laurier"
+      - line: "500 g de haricots rouges (conserve)"
+      - line: "Sel et poivre"
+    technique: mijoter
+    duration: 30
+  - id: s6
+    label: "effeuiller, presser"
+    inputs:
+      - line: "2 brins d'origan"
+      - line: "1 citron vert"
+    technique: couper
+    duration: 3
+  - id: s7
+    label: "incorporer, servir très chaud"
+    inputs: [s5, s6]
+    technique: servir
+    duration: 2

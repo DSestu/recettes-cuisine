@@ -1,0 +1,39 @@
+# Steps for _recipes/bouillon_emilia.md — schema: scripts/validate_steps.py
+source_hash: 0d409f9f5b31
+steps:
+  - id: s1
+    label: "couper en petits morceaux"
+    inputs:
+      - line: "1kg de viande (e.g. plat de côte, jarret de bœuf, langue de boeuf). Le jarret contient des os à moelle."
+      - line: "Gros plus avec plusieurs os à moelle potentiellement à rajouter"
+      - line: "500g de carottes"
+      - line: "3-4 poireaux"
+      - line: "1 oignon"
+      - line: "3-4 gousses d'ail"
+      - line: "3-4 tomates pelées"
+      - line: "Céléri"
+      - line: "2-3 pommes de terre"
+    technique: couper
+    duration: 20
+  - id: s2
+    label: "cuire à feu doux"
+    detail: "2 h, eau, aromates"
+    inputs:
+      - s1
+      - line: "1 feuille de laurier"
+      - line: "4-5 clous de girofle"
+      - line: "Thym"
+    technique: mijoter
+    duration: 120
+  - id: s3
+    label: "laisser réduire"
+    detail: "selon l'intensité désirée"
+    inputs: [s2]
+    technique: reduire
+    duration: 10
+  - id: s4
+    label: "sortir, découper la viande"
+    detail: "solide et bouillon séparés"
+    inputs: [s3]
+    technique: servir
+    duration: 5

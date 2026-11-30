@@ -1,0 +1,28 @@
+# Steps for _recipes/coleslaw_japonais.md — schema: scripts/validate_steps.py
+source_hash: 987957a38431
+steps:
+  - id: s1
+    label: "saler, laisser reposer"
+    detail: "15 min, dans une passoire"
+    inputs:
+      - line: "1/2 petit daikon (150 g) coupé en fins bâtonnets"
+      - line: "sel"
+    technique: dessaler
+    active: false
+    duration: 15
+  - id: s2
+    label: "presser l'excédent d'eau"
+    inputs: [s1]
+    technique: egoutter
+    duration: 2
+  - id: s3
+    label: "mélanger délicatement"
+    detail: "avec la sauce à la moutarde et au soja"
+    inputs:
+      - s2
+      - line: "1/2 petit chou chinois (350 g) coupé en fines lanières"
+      - line: "1 grosse carotte (180 g) coupée en fins bâtonnets"
+      - line: "2 ciboules (50 g) émincées"
+      - line: "1 c. à s. de graines de sésame noir grillées"
+    technique: melanger
+    duration: 3

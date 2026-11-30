@@ -1,0 +1,84 @@
+# Steps for _recipes/risotto_aux_champignons_et_aux_chataignes.md — schema: scripts/validate_steps.py
+source_hash: 584050a944c2
+steps:
+  - id: s1
+    label: "émincer, hacher"
+    detail: "oignon puis ail"
+    inputs:
+      - line: "1 oignon"
+      - line: "1 gousse d'ail"
+    technique: emincer
+    duration: 4
+  - id: s2
+    label: "nettoyer, couper en lamelles"
+    inputs:
+      - line: "200 g de champignons de Paris"
+    technique: couper
+    duration: 4
+  - id: s3
+    label: "concasser grossièrement"
+    inputs:
+      - line: "150 g de châtaignes cuites (sous vide ou en bocal)"
+    technique: couper
+    duration: 2
+  - id: s4
+    label: "faire revenir"
+    detail: "5 min, sauteuse"
+    inputs:
+      - s1
+      - line: "2 c. à soupe d'huile d'olive"
+    technique: revenir
+    duration: 5
+  - id: s5
+    label: "ajouter les champignons"
+    detail: "dorer 10 min, saler, poivrer"
+    inputs:
+      - s4
+      - s2
+      - line: "Sel et poivre du moulin"
+    technique: dorer
+    duration: 10
+  - id: s6
+    label: "faire nacrer le riz"
+    detail: "2 min, jusqu'à translucide"
+    inputs:
+      - s5
+      - line: "300 g de riz arborio"
+    technique: revenir
+    duration: 2
+  - id: s7
+    label: "verser le vin, évaporer"
+    inputs:
+      - s6
+      - line: "10 cl de vin blanc sec"
+    technique: reduire
+    duration: 3
+  - id: s8
+    label: "chauffer le bouillon"
+    detail: "feu très doux"
+    inputs:
+      - line: "1 l de bouillon de légumes"
+    technique: chauffer
+    duration: 5
+  - id: s9
+    label: "verser le bouillon à la louche"
+    detail: "en remuant, environ 15 min"
+    inputs: [s7, s8]
+    technique: cuire
+    duration: 15
+    active: true
+  - id: s10
+    label: "ajouter les châtaignes"
+    detail: "5 min avant la fin"
+    inputs: [s9, s3]
+    technique: cuire
+    duration: 5
+  - id: s11
+    label: "lier beurre et parmesan"
+    detail: "rectifier, servir aussitôt"
+    inputs:
+      - s10
+      - line: "30 g de beurre"
+      - line: "40 g de parmesan râpé"
+    technique: incorporer
+    duration: 2

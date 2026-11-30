@@ -1,0 +1,15 @@
+# Steps for _components/sauce_piquante_yaourt.md — schema: scripts/validate_steps.py
+source_hash: 6e62a7ff498a
+steps:
+  - id: s1
+    label: "mélanger tous les ingrédients"
+    inputs:
+      - line: "2 petits piments thaïs rouges frais finement hachés"
+      - line: "1 c. à s. de menthe finement hachée"
+      - line: "1 c. à s. de persil plat finement haché"
+      - line: "1 c. à s. de coriandre finement hachée"
+      - line: "1 gousse d'ail écrasée"
+      - line: "½ c. à c. de cumin moulu"
+      - line: "500 g de yaourt ferme"
+    technique: melanger
+    duration: 10

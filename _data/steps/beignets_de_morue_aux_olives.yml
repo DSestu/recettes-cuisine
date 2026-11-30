@@ -1,0 +1,67 @@
+# Steps for _recipes/beignets_de_morue_aux_olives.md — schema: scripts/validate_steps.py
+source_hash: d001f60e10a4
+steps:
+  - id: s1
+    label: "dessaler la morue"
+    detail: "une nuit, eau changée 3-4 fois"
+    inputs:
+      - line: "625 g de filets de morue salée, avec la peau"
+    technique: dessaler
+    duration: 720
+  - id: s2
+    label: "pocher, émietter"
+    detail: "5 min à frémir, sans peau ni arêtes"
+    inputs: [s1]
+    technique: pocher
+    duration: 15
+  - id: s3
+    label: "cuire à l'eau ou vapeur"
+    inputs:
+      - line: "3 pommes de terre (600 g) coupées en deux"
+    technique: bouillir
+    duration: 20
+  - id: s4
+    label: "écraser grossièrement"
+    inputs: [s3]
+    technique: ecraser
+    duration: 3
+  - id: s5
+    label: "faire revenir"
+    detail: "jusqu'à oignon tendre"
+    inputs:
+      - line: "1 c. à s. d'huile d'olive"
+      - line: "1 oignon jaune (150 g) finement haché"
+      - line: "2 gousses d'ail écrasées"
+    technique: revenir
+    duration: 8
+  - id: s6
+    label: "mélanger"
+    inputs:
+      - s2
+      - s5
+      - s4
+      - line: "5 ou 6 branches de persil plat ciselées"
+      - line: "60 g d'olives vertes dénoyautées finement hachées"
+      - line: "1 œuf"
+    technique: melanger
+    duration: 5
+  - id: s7
+    label: "former des boulettes"
+    detail: "1 c. à s. par boulette"
+    inputs: [s6]
+    technique: faconner
+    duration: 10
+  - id: s8
+    label: "réfrigérer"
+    detail: "30 min, sur papier sulfurisé"
+    inputs: [s7]
+    technique: refrigerer
+    duration: 30
+  - id: s9
+    label: "frire, égoutter"
+    detail: "en plusieurs tournées"
+    inputs:
+      - s8
+      - line: "Huile végétale pour la friture"
+    technique: frire
+    duration: 15

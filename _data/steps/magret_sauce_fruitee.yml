@@ -1,0 +1,67 @@
+# Steps for _recipes/magret_sauce_fruitee.md — schema: scripts/validate_steps.py
+source_hash: "ca095f5dce95"
+steps:
+  - id: s1
+    label: "peler, détacher les segments"
+    inputs:
+      - { line: "10 clémentines", part: segments }
+    technique: couper
+    duration: 8
+  - id: s2
+    label: "presser pour le jus"
+    detail: "à réserver pour la sauce"
+    inputs:
+      - { line: "10 clémentines", part: jus }
+      - { line: "2 oranges", part: jus }
+    technique: ecraser
+    duration: 5
+  - id: s3
+    label: "couper en tranches"
+    inputs:
+      - { line: "2 oranges", part: tranches }
+    technique: couper
+    duration: 3
+  - id: s4
+    label: "cuire les carottes"
+    detail: "eau bouillante, 30 min"
+    inputs:
+      - line: "6 carottes"
+    technique: bouillir
+    duration: 30
+  - id: s5
+    label: "mixer en purée"
+    inputs:
+      - s4
+      - { line: "40 g de beurre (20 g pour la purée, 20 g pour la sauce)", qty: "20 g" }
+      - line: "15 cl de crème fraîche"
+      - line: "Sel et poivre"
+    technique: mixer
+    duration: 3
+  - id: s6
+    label: "cuire côté peau"
+    detail: "peau entaillée, 8 min, feu doux"
+    inputs:
+      - line: "3 gros magrets de canard"
+    technique: saisir
+    duration: 8
+  - id: s7
+    label: "retourner, ajouter les fruits"
+    detail: "couvert, 2 min, puis repos"
+    inputs: [s6, s1, s3]
+    technique: cuire
+    duration: 3
+  - id: s8
+    label: "préparer la sauce fruitée"
+    detail: "voir composant"
+    inputs:
+      - s2
+      - { line: "40 g de beurre (20 g pour la purée, 20 g pour la sauce)", qty: "20 g" }
+      - line: "Ingrédients supplémentaires pour la *Sauce fruitée* — voir composant"
+    technique: reduire
+    duration: 10
+  - id: s9
+    label: "trancher, napper, servir"
+    detail: "avec la purée de carotte"
+    inputs: [s7, s5, s8]
+    technique: napper
+    duration: 3

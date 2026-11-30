@@ -1,0 +1,54 @@
+# Steps for _recipes/ribs_sauce_orange.md — schema: scripts/validate_steps.py
+source_hash: "a09fe4b2847d"
+steps:
+  - id: s0
+    label: "Préchauffer le four"
+    detail: "180 °C"
+    before: true
+    technique: prechauffer
+    duration: 10
+  - id: s1
+    label: "badigeonner d'huile, saler"
+    detail: "sur plaque chemisée de papier"
+    inputs:
+      - line: "2,5 kg de travers de porc"
+      - line: "5 cl d'huile"
+      - line: "Sel et poivre"
+    technique: assaisonner
+    duration: 5
+  - id: s2
+    label: "couvrir, enfourner"
+    detail: "25 min"
+    inputs: [s1]
+    technique: cuire-four
+    duration: 25
+  - id: s3
+    label: "préparer la sauce à l'orange"
+    detail: "voir composant"
+    inputs:
+      - line: "3 oranges"
+      - line: "1 échalote"
+      - line: "2 gousses d'ail"
+      - line: "20 cl de fond de veau"
+      - line: "3 c. à soupe de sauce soja"
+      - line: "2 c. à soupe de sucre roux"
+      - line: "2 c. à soupe de vinaigre balsamique"
+      - line: "1 c. à soupe de paprika fumé"
+    technique: reduire
+    duration: 15
+  - id: s4
+    label: "badigeonner de sauce"
+    inputs: [s2, s3]
+    technique: napper
+    duration: 3
+  - id: s5
+    label: "enfourner sans couvrir"
+    detail: "15 min à 210 °C, en badigeonnant"
+    inputs: [s4]
+    technique: cuire-four
+    duration: 15
+  - id: s6
+    label: "servir avec frites et sauce"
+    inputs: [s5]
+    technique: servir
+    duration: 2

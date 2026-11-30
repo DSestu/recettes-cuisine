@@ -1,0 +1,69 @@
+# Steps for _components/sauce_bolognaise.md — schema: scripts/validate_steps.py
+source_hash: "9223993eb702"
+steps:
+  - id: s1
+    label: "couper en petits morceaux"
+    inputs:
+      - line: "1 oignon émincé"
+      - line: "1 gousse d'ail hachée"
+    technique: couper
+    duration: 4
+  - id: s2
+    label: "faire revenir à feu doux"
+    detail: "jusqu'à oignons translucides"
+    inputs:
+      - s1
+      - { line: "2 c. à soupe d'huile d'olive", part: moitié }
+    technique: revenir
+    duration: 5
+  - id: s3
+    label: "pousser le feu"
+    detail: "1 à 2 min, puis baisser"
+    inputs: [s2]
+    technique: revenir
+    duration: 2
+  - id: s4
+    label: "ajouter tomate, herbes"
+    detail: "saler, poivrer"
+    inputs:
+      - s3
+      - line: "800 g de pulpe de tomate (ou 500 g de tomates fraîches)"
+      - { line: "Sel", part: sauce }
+      - { line: "Poivre du moulin", part: sauce }
+      - line: "1 c. à soupe d'herbes aromatiques (origan, thym, basilic)"
+    technique: ajouter
+    duration: 2
+  - id: s5
+    label: "mijoter à feu doux"
+    detail: "20 min"
+    inputs: [s4]
+    technique: mijoter
+    duration: 20
+  - id: s6
+    label: "ajouter le sucre"
+    detail: "mixer ou non, selon goût"
+    inputs:
+      - s5
+      - line: "2 morceaux de sucre"
+    technique: ajouter
+    duration: 1
+  - id: s7
+    label: "faire revenir la viande"
+    detail: "3 à 5 min, feu moyen, saler, poivrer"
+    inputs:
+      - line: "300 g de viande de bœuf hachée"
+      - { line: "2 c. à soupe d'huile d'olive", part: reste }
+      - { line: "Sel", part: viande }
+      - { line: "Poivre du moulin", part: viande }
+    technique: revenir
+    duration: 5
+  - id: s8
+    label: "dégraisser à l'écumoire"
+    inputs: [s7]
+    technique: egoutter
+    duration: 2
+  - id: s9
+    label: "mélanger à la sauce tomate"
+    inputs: [s6, s8]
+    technique: melanger
+    duration: 2

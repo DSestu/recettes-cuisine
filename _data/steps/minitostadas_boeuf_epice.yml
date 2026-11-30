@@ -1,0 +1,80 @@
+# Steps for _recipes/minitostadas_boeuf_epice.md — schema: scripts/validate_steps.py
+source_hash: 5423ba2f27b8
+steps:
+  - id: s1
+    label: "tremper dans l'eau bouillante"
+    detail: "20 min"
+    inputs:
+      - line: "2 piments chipotles"
+      - line: "125 ml d'eau bouillante"
+    technique: tremper
+    duration: 20
+  - id: s2
+    label: "découper 3 disques de 7 cm"
+    detail: "dans chaque tortilla"
+    inputs:
+      - line: "12 tortillas de maïs de 17 cm de diamètre"
+    technique: couper
+    duration: 5
+  - id: s3
+    label: "frire jusqu'à belle coloration"
+    detail: "puis égoutter sur papier absorbant"
+    inputs:
+      - s2
+      - line: "Huile végétale pour la friture"
+    technique: frire
+    duration: 10
+  - id: s4
+    label: "égoutter, mixer avec le jus"
+    detail: "queues retirées"
+    inputs: [s1]
+    technique: mixer
+    duration: 5
+  - id: s5
+    label: "faire revenir oignon et ail"
+    inputs:
+      - line: "1 c. à c. d'huile d'olive"
+      - line: "1 petit oignon jaune (80 g) coupé en tranches fines"
+      - line: "1 gousse d'ail écrasée"
+    technique: revenir
+    duration: 5
+  - id: s6
+    label: "colorer le bœuf à feu vif"
+    inputs:
+      - s5
+      - line: "280 g de bœuf haché"
+    technique: saisir
+    duration: 5
+  - id: s7
+    label: "incorporer, faire bouillir"
+    detail: "concentré, bière, purée de piment"
+    inputs:
+      - s6
+      - line: "1 c. à c. de concentré de tomates"
+      - line: "250 ml de bière"
+      - s4
+    technique: incorporer
+    duration: 3
+  - id: s8
+    label: "mijoter sans couvrir"
+    detail: "15 min, liquide presque évaporé"
+    inputs: [s7]
+    technique: mijoter
+    duration: 15
+  - id: s9
+    label: "incorporer la coriandre"
+    detail: "hors du feu"
+    inputs:
+      - s8
+      - line: "1 grosse poignée de coriandre ciselée"
+    technique: incorporer
+    duration: 1
+  - id: s10
+    label: "garnir de farce et de crème"
+    detail: "1 c. à c. de farce, ½ c. à c. de crème"
+    inputs:
+      - s3
+      - s9
+      - line: "120 g de crème fraîche"
+    technique: dresser
+    duration: 5

@@ -1,0 +1,58 @@
+# Steps for _recipes/nouilles_riz_complet_sautee_express.md — schema: scripts/validate_steps.py
+source_hash: 01f6b01e588b
+steps:
+  - id: s1
+    label: "mélanger la sauce"
+    inputs:
+      - line: "8 c. à soupe de sauce soja"
+      - line: "4 c. à soupe de vinaigre de riz"
+      - line: "2 c. à soupe d'huile de sésame"
+      - line: "Poivre"
+    technique: melanger
+    duration: 2
+  - id: s2
+    label: "cuire, rafraîchir, égoutter"
+    detail: "eau salée, temps du paquet"
+    inputs:
+      - line: "600 g de nouilles de riz complet"
+    technique: bouillir
+    duration: 12
+  - id: s3
+    label: "émincer l'oignon"
+    inputs:
+      - line: "1 oignon cébette"
+    technique: emincer
+    duration: 2
+  - id: s4
+    label: "faire revenir l'oignon"
+    detail: "quelques minutes, au wok"
+    inputs:
+      - s3
+      - { line: "Huile végétale", part: oignon }
+    technique: revenir
+    duration: 3
+  - id: s5
+    label: "déglacer avec la sauce"
+    inputs: [s4, s1]
+    technique: deglacer
+    duration: 1
+  - id: s6
+    label: "ajouter les nouilles, mélanger"
+    detail: "assaisonner"
+    inputs: [s5, s2]
+    technique: sauter
+    duration: 3
+  - id: s7
+    label: "cuire les œufs au plat"
+    inputs:
+      - line: "4 œufs"
+      - { line: "Huile végétale", part: œufs }
+    technique: cuire
+    active: true
+    duration: 5
+  - id: s8
+    label: "dresser, poser un œuf"
+    detail: "4 assiettes creuses"
+    inputs: [s6, s7]
+    technique: dresser
+    duration: 3

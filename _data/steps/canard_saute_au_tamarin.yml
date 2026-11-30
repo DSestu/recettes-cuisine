@@ -1,0 +1,76 @@
+# Steps for _recipes/canard_saute_au_tamarin.md — schema: scripts/validate_steps.py
+source_hash: 293a6f046335
+steps:
+  - id: s1
+    label: "faire tremper le tamarin"
+    detail: "30 min"
+    inputs:
+      - line: "25 g de pulpe de tamarin séchée"
+      - line: "125 ml d'eau bouillante"
+    technique: tremper
+    duration: 30
+  - id: s2
+    label: "passer au tamis, presser"
+    detail: "garder le jus"
+    inputs: [s1]
+    technique: tamiser
+    duration: 5
+  - id: s3
+    label: "couper en bâtonnets fins"
+    inputs:
+      - line: "6 cm de gingembre frais, pelé"
+    technique: couper
+    duration: 5
+  - id: s4
+    label: "faire revenir à feu vif"
+    inputs:
+      - s3
+      - line: "1 c. à s. d'huile d'arachide"
+      - line: "2 gousses d'ail pilées"
+      - line: "2 longs piments rouges hachés"
+    technique: revenir
+    duration: 3
+  - id: s5
+    label: "ajouter canard et poivron"
+    detail: "remuer vivement"
+    inputs:
+      - s4
+      - line: "1 gros canard laqué découpé en 12 morceaux"
+      - line: "1 poivron rouge en fines lanières"
+    technique: sauter
+    duration: 5
+  - id: s6
+    label: "verser, bouillir 1 min"
+    inputs:
+      - s5
+      - line: "60 ml de bouillon de poulet"
+      - line: "2 c. à s. de sauce d'huître"
+      - line: "1 c. à s. de sauce de poisson"
+      - line: "2 c. à s. de sucre de palme râpé ou sucre roux"
+      - s2
+    technique: bouillir
+    duration: 3
+  - id: s7
+    label: "ajouter le bok choy"
+    detail: "jusqu'à ce qu'il flétrisse"
+    inputs:
+      - s6
+      - line: "2 minibok choy coupés en quatre"
+    technique: cuire
+    duration: 3
+  - id: s8
+    label: "incorporer pois et oignons"
+    detail: "encore croquants"
+    inputs:
+      - s7
+      - line: "100 g de pois gourmands coupés en deux ou en trois"
+      - line: "8 oignons verts en tronçons de 5 cm"
+    technique: sauter
+    duration: 3
+  - id: s9
+    label: "ajouter la coriandre, servir"
+    inputs:
+      - s8
+      - line: "1 poignée de coriandre"
+    technique: servir
+    duration: 2

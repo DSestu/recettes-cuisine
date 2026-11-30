@@ -1,0 +1,69 @@
+# Steps for _recipes/potage_de_chou-fleur.md — schema: scripts/validate_steps.py
+source_hash: "935da2a16842"
+steps:
+  - id: s1
+    label: "éplucher, ébouillanter"
+    inputs:
+      - line: "600 g de chou-fleur"
+    technique: blanchir
+    duration: 5
+  - id: s2
+    label: "rafraîchir, égoutter"
+    inputs: [s1]
+    technique: egoutter
+    duration: 3
+  - id: s3
+    label: "étuver au beurre fondu"
+    detail: "20 min"
+    inputs:
+      - s2
+      - { line: "130 g de beurre", qty: "100 g" }
+    technique: cuire
+    duration: 20
+  - id: s4
+    label: "couper en quartiers"
+    inputs:
+      - line: "350 g de pommes de terre"
+    technique: couper
+    duration: 4
+  - id: s5
+    label: "ajouter, cuire doucement"
+    detail: "20 min"
+    inputs:
+      - s3
+      - s4
+      - line: "1 litre de lait"
+      - line: "1 bouillon blanc"
+      - line: "15 g de sel"
+    technique: mijoter
+    duration: 20
+  - id: s6
+    label: "passer en foulant à fond"
+    detail: "à l'étamine, recueillir la purée"
+    inputs: [s5]
+    technique: mixer
+    duration: 6
+  - id: s7
+    label: "faire bouillir, ajuster"
+    detail: "hors du feu, crème fraîche"
+    inputs:
+      - s6
+      - line: "10 cl de crème fraîche"
+    technique: bouillir
+    duration: 5
+  - id: s8
+    label: "beurrer le potage"
+    detail: "au moment de servir"
+    inputs:
+      - s7
+      - { line: "130 g de beurre", qty: "30 g" }
+    technique: incorporer
+    duration: 2
+  - id: s9
+    label: "ajouter cerfeuil et croûtons"
+    inputs:
+      - s8
+      - line: "1 pincée de cerfeuil"
+      - line: "Croûtons"
+    technique: servir
+    duration: 2

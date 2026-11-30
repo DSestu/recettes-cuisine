@@ -1,0 +1,114 @@
+# Steps for _recipes/magret_de_canard_clementines_corse_puree_de_butternut.md — schema: scripts/validate_steps.py
+source_hash: de59cac1dd87
+steps:
+  - id: s1
+    label: "éplucher, couper"
+    inputs:
+      - line: "800 g de butternut"
+    technique: couper
+    duration: 6
+  - id: s2
+    label: "cuire dans le lait"
+    detail: "20 min, feu doux"
+    inputs:
+      - s1
+      - line: "30 cl de lait"
+    technique: mijoter
+    duration: 20
+  - id: s3
+    label: "égoutter, garder le lait"
+    inputs: [s2]
+    technique: egoutter
+    duration: 2
+  - id: s4
+    label: "mixer en purée lisse"
+    detail: "lait de cuisson au besoin"
+    inputs: [s3]
+    technique: mixer
+    duration: 4
+  - id: s5
+    label: "assaisonner, réserver au chaud"
+    inputs:
+      - s4
+      - line: "Sel"
+      - line: "Poivre"
+      - line: "2 pincées de noix de muscade"
+      - line: "1 c. à soupe de purée de noisettes"
+    technique: assaisonner
+    duration: 2
+  - id: s6
+    label: "caraméliser"
+    detail: "3 min, feu vif"
+    inputs:
+      - line: "10 cl de vinaigre d'agrumes"
+      - line: "2 c. à soupe de miel"
+    technique: carameliser
+    duration: 3
+  - id: s7
+    label: "ajouter bière, fond, jus"
+    detail: "+ 10 cl d'eau, thym, au fouet"
+    inputs:
+      - s6
+      - line: "15 cl de bière"
+      - line: "1 c. à café de fond de veau déshydraté"
+      - { line: "6 clémentines de Corse", part: jus }
+      - line: "1 branche de thym"
+    technique: ajouter
+    duration: 3
+  - id: s8
+    label: "réduire"
+    detail: "10 min, sauce sirupeuse"
+    inputs: [s7]
+    technique: reduire
+    duration: 10
+  - id: s9
+    label: "saisir côté peau"
+    detail: "2-3 min, feu fort"
+    inputs:
+      - line: "2 magrets de canard"
+    technique: saisir
+    duration: 3
+  - id: s10
+    label: "retourner, cuire côté chair"
+    detail: "4 min, feu réduit"
+    inputs: [s9]
+    technique: cuire
+    active: true
+    duration: 4
+  - id: s11
+    label: "envelopper, reposer"
+    detail: "5 min, papier aluminium"
+    inputs: [s10]
+    technique: reposer
+    duration: 5
+  - id: s12
+    label: "éplucher, détacher quartiers"
+    inputs:
+      - { line: "6 clémentines de Corse", part: quartiers }
+    technique: eplucher
+    duration: 4
+  - id: s13
+    label: "faire revenir"
+    detail: "3-4 min, dans le gras de canard"
+    inputs: [s12]
+    technique: revenir
+    duration: 4
+  - id: s14
+    label: "trancher, saler, poivrer"
+    inputs:
+      - s11
+      - line: "Fleur de sel"
+      - line: "Poivre du moulin"
+    technique: couper
+    duration: 2
+  - id: s15
+    label: "dresser, décorer, servir"
+    detail: "sauce, purée, quartiers, noisettes"
+    inputs:
+      - s14
+      - s8
+      - s5
+      - s13
+      - line: "30 g de noisettes concassées"
+    technique: servir
+    duration: 2

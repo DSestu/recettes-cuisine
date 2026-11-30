@@ -1,0 +1,51 @@
+# Steps for _recipes/raviolis_frits.md — schema: scripts/validate_steps.py
+source_hash: 5860287d2de9
+steps:
+  - id: s1
+    label: "réhydrater dans l'eau chaude"
+    detail: "20 min, eau bouillante"
+    inputs:
+      - line: "5 champignons shiitake séchés"
+    technique: tremper
+    duration: 20
+  - id: s2
+    label: "retirer les pieds, émincer"
+    inputs: [s1]
+    technique: emincer
+    duration: 5
+  - id: s3
+    label: "mélanger la farce"
+    inputs:
+      - line: "250 g de porc haché"
+      - s2
+      - line: "4 ciboules émincées"
+      - line: "150 g de bok choy émincé finement"
+      - line: "1 c. à s. de xérès sec"
+      - line: "1 c. à s. de sauce hoisin"
+      - line: "1 gousse d'ail écrasée"
+      - line: "1 c. à c. de gingembre frais râpé"
+    technique: melanger
+    duration: 5
+  - id: s4
+    label: "garnir, sceller les raviolis"
+    detail: "bords badigeonnés d'œuf battu"
+    inputs:
+      - s3
+      - line: "40 carrés de pâte à raviolis"
+      - line: "1 œuf légèrement battu"
+    technique: faconner
+    duration: 25
+  - id: s5
+    label: "frire par petites quantités"
+    detail: "huile bien chaude, jusqu'à dorés"
+    inputs:
+      - s4
+      - line: "Huile végétale pour friture"
+    technique: frire
+    duration: 15
+  - id: s6
+    label: "égoutter, servir"
+    detail: "avec une sauce aux piments doux"
+    inputs: [s5]
+    technique: servir
+    duration: 2

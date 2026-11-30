@@ -1,0 +1,71 @@
+# Steps for _recipes/cote_de_veau_balsamique_burrata.md — schema: scripts/validate_steps.py
+source_hash: 8707a0f4e6ba
+steps:
+  - id: s0
+    label: "Préchauffer le four"
+    detail: "180 °C"
+    before: true
+    technique: prechauffer
+    duration: 10
+  - id: s1
+    label: "couper les têtes d'ail en 2"
+    detail: "sans les éplucher"
+    inputs:
+      - line: "2 têtes d'ail"
+    technique: couper
+    duration: 3
+  - id: s2
+    label: "assaisonner, enfourner"
+    detail: "25 min, tomates confites"
+    inputs:
+      - s1
+      - line: "400 g de tomates cerise"
+      - { line: "2 c. à soupe d'huile d'olive", part: tomates }
+      - { line: "1 petit bouquet de basilic", part: feuilles }
+      - line: "Fleur de sel"
+      - line: "Poivre noir"
+    technique: rotir
+    duration: 25
+  - id: s3
+    label: "faire dorer les côtes de veau"
+    detail: "poêle chaude, salées et poivrées"
+    inputs:
+      - line: "2 côtes de veau de 500 g"
+      - { line: "2 c. à soupe d'huile d'olive", part: veau }
+    technique: dorer
+    duration: 8
+  - id: s4
+    label: "déglacer au balsamique"
+    inputs:
+      - s3
+      - line: "2 c. à soupe de vinaigre balsamique"
+    technique: deglacer
+    duration: 2
+  - id: s5
+    label: "verser sur les tomates"
+    detail: "puis déposer les côtes"
+    inputs: [s2, s4]
+    technique: assembler
+    duration: 2
+  - id: s6
+    label: "poursuivre la cuisson au four"
+    detail: "selon la cuisson souhaitée"
+    inputs: [s5]
+    technique: cuire-four
+    duration: 12
+  - id: s7
+    label: "assaisonner la burrata"
+    inputs:
+      - line: "1 burrata"
+      - { line: "2 c. à soupe d'huile d'olive", part: burrata }
+    technique: assaisonner
+    duration: 3
+  - id: s8
+    label: "trancher, servir, parsemer"
+    detail: "basilic frais"
+    inputs:
+      - s6
+      - s7
+      - { line: "1 petit bouquet de basilic", part: frais }
+    technique: servir
+    duration: 3

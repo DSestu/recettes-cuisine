@@ -1,0 +1,46 @@
+# Steps for _recipes/soupe_miso_porc_haricots_verts.md — schema: scripts/validate_steps.py
+source_hash: 5b81ff07e26d
+steps:
+  - id: s1
+    label: "porter le dashi à ébullition"
+    inputs:
+      - { line: "1 litre de bouillon dashi", part: casserole }
+    technique: bouillir
+    duration: 8
+  - id: s2
+    label: "ajouter porc et haricots"
+    detail: "ébullition, puis 2 min à découvert"
+    inputs:
+      - s1
+      - line: "100 g de filet de porc coupé en fines tranches"
+      - line: "8 haricots verts coupés en petits morceaux"
+    technique: cuire
+    duration: 5
+  - id: s3
+    label: "diluer le miso dans du dashi"
+    detail: "250 ml de dashi chaud, peu à peu"
+    inputs:
+      - line: "75 g de miso rouge"
+      - { line: "1 litre de bouillon dashi", part: miso }
+    technique: melanger
+    duration: 2
+  - id: s4
+    label: "verser, porter à ébullition"
+    detail: "retirer du feu aussitôt"
+    inputs: [s2, s3]
+    technique: bouillir
+    duration: 3
+  - id: s5
+    label: "incorporer le jus de gingembre"
+    inputs:
+      - s4
+      - line: "2 c. à c. de jus de gingembre frais"
+    technique: incorporer
+    duration: 1
+  - id: s6
+    label: "décorer de ciboules, servir"
+    inputs:
+      - s5
+      - line: "2 ciboules émincées"
+    technique: servir
+    duration: 2

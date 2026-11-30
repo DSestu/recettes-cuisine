@@ -1,0 +1,57 @@
+# Steps for _recipes/champignons_en_salade.md — schema: scripts/validate_steps.py
+source_hash: 9069c0274e96
+steps:
+  - id: s0
+    label: "Faire chauffer l'eau"
+    detail: "2 litres d'eau salée"
+    before: true
+    technique: chauffer
+    duration: 10
+  - id: s1
+    label: "éplucher, laver"
+    inputs:
+      - line: "125 g de haricots verts"
+    technique: eplucher
+    duration: 5
+  - id: s2
+    label: "cuire à l'eau bouillante"
+    detail: "10 à 15 min"
+    inputs: [s1]
+    technique: bouillir
+    duration: 15
+  - id: s3
+    label: "nettoyer, émincer"
+    detail: "lamelles fines, sans le pied"
+    inputs:
+      - line: "125 g de champignons de Paris"
+    technique: emincer
+    duration: 8
+  - id: s4
+    label: "rafraîchir, égoutter"
+    detail: "eau froide"
+    inputs: [s2]
+    technique: egoutter
+    duration: 3
+  - id: s5
+    label: "ajouter aux champignons"
+    inputs: [s3, s4]
+    technique: ajouter
+    duration: 1
+  - id: s6
+    label: "éplucher, hacher"
+    detail: "finement"
+    inputs:
+      - line: "1 échalote"
+    technique: hacher
+    duration: 3
+  - id: s7
+    label: "parsemer d'échalote"
+    inputs: [s5, s6]
+    technique: saupoudrer
+    duration: 1
+  - id: s8
+    label: "verser la vinaigrette, servir"
+    detail: "Vinaigrette à la moutarde, au moment de servir"
+    inputs: [s7]
+    technique: servir
+    duration: 2

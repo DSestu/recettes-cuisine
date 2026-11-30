@@ -1,0 +1,58 @@
+# Steps for _recipes/veloute_de_potiron.md — schema: scripts/validate_steps.py
+source_hash: 56e69015f48c
+steps:
+  - id: s1
+    label: "peler, épépiner, couper"
+    detail: "potiron en cubes"
+    inputs:
+      - line: "800g de potiron"
+    technique: couper
+    duration: 6
+  - id: s2
+    label: "infuser le safran"
+    detail: "5 cl d'eau chaude"
+    inputs:
+      - line: "2 pistils de safran"
+    technique: tremper
+    duration: 2
+  - id: s3
+    label: "piler les baies roses"
+    detail: "au mortier"
+    inputs:
+      - line: "1 c. à café de baies roses"
+    technique: ecraser
+    duration: 1
+  - id: s4
+    label: "effeuiller, hacher le persil"
+    inputs:
+      - line: "2 brins de persil"
+    technique: hacher
+    duration: 2
+  - id: s5
+    label: "plonger dans l'eau bouillante"
+    detail: "15-20 min, eau salée, bien tendre"
+    inputs:
+      - s1
+      - { line: "sel et poivre", part: sel }
+    technique: bouillir
+    duration: 15
+  - id: s6
+    label: "sortir, mixer avec le safran"
+    detail: "sel, poivre, eau de cuisson"
+    inputs:
+      - s5
+      - s2
+      - { line: "sel et poivre", part: poivre }
+    technique: mixer
+    duration: 3
+  - id: s7
+    label: "servir, garnir"
+    detail: "quenelle de mascarpone au centre"
+    inputs:
+      - s6
+      - line: "250g de mascarpone"
+      - line: "1 c. à café de graines de nigelle"
+      - s4
+      - s3
+    technique: servir
+    duration: 3

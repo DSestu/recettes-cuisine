@@ -1,0 +1,68 @@
+# Steps for _recipes/crevettes_au_miel.md — schema: scripts/validate_steps.py
+source_hash: 57cedd70b4c7
+steps:
+  - id: s1
+    label: "décortiquer, ôter le filament"
+    detail: "queue conservée"
+    inputs:
+      - line: "1,5 kg de grosses crevettes crues"
+    technique: eplucher
+    duration: 15
+  - id: s2
+    label: "tamiser la farine"
+    inputs:
+      - line: "150 g de farine avec levure incorporée"
+    technique: tamiser
+    duration: 2
+  - id: s3
+    label: "incorporer eau et œuf au fouet"
+    detail: "pâte lisse"
+    inputs:
+      - s2
+      - line: "310 ml d'eau"
+      - line: "1 œuf légèrement battu"
+    technique: fouetter
+    duration: 4
+  - id: s4
+    label: "enrober de fécule de maïs"
+    inputs:
+      - s1
+      - line: "Fécule de maïs"
+    technique: fariner
+    duration: 4
+  - id: s5
+    label: "plonger dans la pâte"
+    detail: "une par une"
+    inputs: [s4, s3]
+    technique: tremper
+    duration: 8
+  - id: s6
+    label: "faire sauter, égoutter"
+    detail: "petites quantités, légèrement dorées"
+    inputs:
+      - s5
+      - line: "Huile végétale pour friture"
+    technique: sauter
+    duration: 12
+  - id: s7
+    label: "chauffer huile et miel"
+    detail: "sans couvrir, jusqu'à ébullition"
+    inputs:
+      - line: "2 c. à c. d'huile d'arachide"
+      - line: "60 ml de miel"
+    technique: chauffer
+    duration: 5
+  - id: s8
+    label: "enrober les crevettes de miel"
+    inputs: [s6, s7]
+    technique: incorporer
+    duration: 3
+  - id: s9
+    label: "servir sur lit d'épinards"
+    detail: "parsemer de sésame"
+    inputs:
+      - s8
+      - line: "100 g de pousses d'épinard"
+      - line: "2 c. à s. de graines de sésame grillées"
+    technique: servir
+    duration: 2

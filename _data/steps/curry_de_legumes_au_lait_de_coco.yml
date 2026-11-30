@@ -1,0 +1,64 @@
+# Steps for _recipes/curry_de_legumes_au_lait_de_coco.md — schema: scripts/validate_steps.py
+source_hash: c20e46a2f692
+steps:
+  - id: s1
+    label: "mixer en pâte homogène"
+    inputs:
+      - line: "6 gousses d'ail coupées en quatre"
+      - line: "3 piments oiseau rouges hachés"
+      - line: "1 blanc de citronnelle (20 g) haché"
+      - line: "1 c. à s. de galanga mariné"
+      - line: "4 cm de gingembre frais, en petits dés"
+      - line: "20 g de curcuma frais, haché"
+    technique: mixer
+    duration: 5
+  - id: s2
+    label: "porter à ébullition"
+    detail: "moitié du lait de coco, au wok"
+    inputs:
+      - { line: "500 ml de lait de coco", part: moitié }
+    technique: bouillir
+    duration: 5
+  - id: s3
+    label: "ajouter la pâte, fouetter"
+    detail: "feu vif"
+    inputs: [s2, s1]
+    technique: fouetter
+    duration: 3
+  - id: s4
+    label: "ajouter le lait, épaissir"
+    detail: "reste du lait, kaffir entières, feu moyen"
+    inputs:
+      - s3
+      - { line: "500 ml de lait de coco", part: reste }
+      - { line: "2 feuilles de citron kaffir entières + 2 feuilles ciselées très fin", part: entières }
+    technique: cuire
+    active: true
+    duration: 5
+  - id: s5
+    label: "ajouter les légumes, frémir"
+    detail: "5 min sans couvrir, un peu fermes"
+    inputs:
+      - s4
+      - line: "4 courgettes en morceaux"
+      - line: "6 pâtissons jaunes, en morceaux"
+      - line: "200 g de fleurettes de chou-fleur"
+      - line: "100 g de mini-épis de maïs coupés en deux dans la longueur"
+    technique: mijoter
+    duration: 8
+  - id: s6
+    label: "incorporer hors du feu"
+    inputs:
+      - s5
+      - line: "2 c. à s. de sauce soja"
+      - line: "2 c. à s. de jus de citron vert"
+      - line: "1 poignée de basilic thaï ciselé"
+    technique: incorporer
+    duration: 2
+  - id: s7
+    label: "décorer de kaffir, servir"
+    inputs:
+      - s6
+      - { line: "2 feuilles de citron kaffir entières + 2 feuilles ciselées très fin", part: ciselées }
+    technique: servir
+    duration: 2

@@ -1,0 +1,63 @@
+# Steps for _recipes/soupe_pimentee_au_boeuf.md — schema: scripts/validate_steps.py
+source_hash: "ff9b61a5404e"
+steps:
+  - id: s1
+    label: "mélanger eau et bouillon"
+    inputs:
+      - line: "750 ml d'eau"
+      - line: "750 ml de bouillon de bœuf"
+    technique: melanger
+    duration: 1
+  - id: s2
+    label: "ajouter aromates, ébullition"
+    detail: "moitié du piment"
+    inputs:
+      - s1
+      - line: "6 oignons verts hachés"
+      - line: "2 gousses d'ail émincées"
+      - line: "3 racines de coriandre fraîche"
+      - line: "2 c. à s. de sauce soja"
+      - line: "2 c. à c. de cassonade"
+      - { line: "1 piment oiseau rouge haché", part: moitié }
+    technique: bouillir
+    duration: 6
+  - id: s3
+    label: "laisser frémir"
+    detail: "15 min, sans couvrir"
+    inputs: [s2]
+    technique: mijoter
+    duration: 15
+  - id: s4
+    label: "attendre que ce soit tiède"
+    inputs: [s3]
+    technique: refroidir
+    duration: 10
+  - id: s5
+    label: "filtrer au tamis fin"
+    inputs: [s4]
+    technique: tamiser
+    duration: 3
+  - id: s6
+    label: "réchauffer jusqu'à ébullition"
+    inputs: [s5]
+    technique: chauffer
+    duration: 5
+  - id: s7
+    label: "incorporer, laisser frémir"
+    detail: "feu doux, jusqu'à viande cuite"
+    inputs:
+      - s6
+      - line: "375 g de bœuf en tranches fines"
+      - line: "425 g de champignons de Paris en conserve, rincés et égouttés"
+      - { line: "1 piment oiseau rouge haché", part: reste }
+      - line: "60 ml de jus de citron vert"
+    technique: cuire
+    duration: 5
+  - id: s8
+    label: "ajouter la coriandre, servir"
+    detail: "hors du feu"
+    inputs:
+      - s7
+      - line: "1 c. à s. de coriandre ciselée"
+    technique: servir
+    duration: 1

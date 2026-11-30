@@ -1,0 +1,47 @@
+# Steps for _recipes/curry_de_poulet_de_tobago.md — schema: scripts/validate_steps.py
+source_hash: c0541bf98186
+steps:
+  - id: s1
+    label: "dorer le poulet"
+    detail: "5 min, puis réserver"
+    inputs:
+      - line: "75 g de beurre"
+      - line: "1 poulet (1,5 kg), découpé en 8 morceaux"
+    technique: dorer
+    duration: 5
+  - id: s2
+    label: "faire fondre oignons et ail"
+    detail: "jusqu'à légère coloration"
+    inputs:
+      - line: "2 oignons émincés"
+      - line: "2 gousses d'ail émincées"
+    technique: revenir
+    duration: 10
+  - id: s3
+    label: "ajouter les épices"
+    detail: "1 min, jusqu'à ce que ça embaume"
+    inputs:
+      - s2
+      - line: "1 c. à s. de curry en poudre"
+      - line: "1 ou ½ petit piment antillais rouge épépiné et émincé"
+      - line: "½ c. à c. de filaments de safran"
+    technique: revenir
+    duration: 1
+  - id: s4
+    label: "ajouter poulet, lait, eau"
+    detail: "ébullition, puis 40 min à feu doux"
+    inputs:
+      - s1
+      - s3
+      - { line: "250 ml de lait de coco", part: moitié }
+      - line: "½ c. à c. de sel fin"
+      - line: "500 ml d'eau, environ"
+    technique: mijoter
+    duration: 50
+  - id: s5
+    label: "ajouter le lait, servir"
+    inputs:
+      - s4
+      - { line: "250 ml de lait de coco", part: reste }
+    technique: servir
+    duration: 3

@@ -1,0 +1,39 @@
+# Steps for _components/sauce_fruitee.md — schema: scripts/validate_steps.py
+source_hash: 29faf9c7844e
+steps:
+  - id: s1
+    label: "faire revenir les échalotes"
+    detail: "3 min, dans la graisse chaude"
+    inputs:
+      - line: "1 c. à soupe de graisse de canard (réservée de la cuisson des magrets)"
+      - line: "2 échalotes pelées et hachées"
+    technique: revenir
+    duration: 5
+  - id: s2
+    label: "déglacer, ajouter le vin"
+    detail: "réduire 3 min"
+    inputs:
+      - s1
+      - line: "2 c. à soupe de vinaigre balsamique"
+      - line: "10 cl de vin blanc"
+    technique: deglacer
+    duration: 4
+  - id: s3
+    label: "incorporer jus et gelée"
+    detail: "réduire 5 min"
+    inputs:
+      - s2
+      - line: "Jus de 4 clémentines"
+      - line: "Jus de 1 orange"
+      - line: "2 c. à soupe de gelée de cerise"
+    technique: reduire
+    duration: 5
+  - id: s4
+    label: "ajouter le beurre, fouetter"
+    detail: "saler, poivrer, lier"
+    inputs:
+      - s3
+      - line: "20 g de beurre"
+      - line: "Sel et poivre"
+    technique: emulsionner
+    duration: 2

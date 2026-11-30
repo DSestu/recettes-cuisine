@@ -1,0 +1,62 @@
+# Steps for _recipes/creme_brulee.md — schema: scripts/validate_steps.py
+source_hash: c4bed8cf46f2
+steps:
+  - id: s0
+    label: "Préchauffer le four"
+    detail: "160 °C, chaleur traditionnelle"
+    before: true
+    technique: prechauffer
+    duration: 15
+  - id: s1
+    label: "chauffer crème et vanille"
+    detail: "jusqu'aux frémissements"
+    inputs:
+      - line: "500 ml de crème fraîche liquide entière"
+      - line: "1 gousse de vanille (ou 1 c. à c. d'extrait de vanille)"
+    technique: chauffer
+    duration: 5
+  - id: s2
+    label: "couvrir, laisser infuser"
+    detail: "10 min"
+    inputs: [s1]
+    technique: reposer
+    duration: 10
+  - id: s3
+    label: "fouetter jusqu'à blanchiment"
+    inputs:
+      - line: "6 jaunes d'œufs"
+      - line: "100 g de sucre en poudre"
+    technique: fouetter
+    duration: 5
+  - id: s4
+    label: "verser la crème en fouettant"
+    detail: "crème filtrée, petit à petit"
+    inputs: [s2, s3]
+    technique: incorporer
+    duration: 5
+  - id: s5
+    label: "répartir, bain-marie"
+    detail: "ramequins, eau à mi-hauteur"
+    inputs: [s4]
+    technique: assembler
+    duration: 5
+  - id: s6
+    label: "cuire au four"
+    detail: "30 à 35 min"
+    inputs: [s5]
+    technique: cuire-four
+    duration: 35
+  - id: s7
+    label: "refroidir, réfrigérer"
+    detail: "2 h min."
+    inputs: [s6]
+    technique: refrigerer
+    duration: 130
+  - id: s8
+    label: "saupoudrer, caraméliser"
+    detail: "chalumeau, juste avant"
+    inputs:
+      - s7
+      - line: "cassonade (pour la caramélisation finale)"
+    technique: carameliser
+    duration: 3

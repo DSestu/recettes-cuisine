@@ -1,0 +1,72 @@
+# Steps for _recipes/soupe_ardennaise.md — schema: scripts/validate_steps.py
+source_hash: 7caff564eb47
+steps:
+  - id: s1
+    label: "nettoyer, tailler en julienne"
+    detail: "endives et blancs de poireaux"
+    inputs:
+      - line: "6 endives"
+      - line: "2 blancs de poireaux"
+    technique: emincer
+    duration: 10
+  - id: s2
+    label: "couper en lames minces"
+    detail: "pommes de terre épluchées"
+    inputs:
+      - line: "2 pommes de terre moyennes"
+    technique: couper
+    duration: 5
+  - id: s3
+    label: "étuver à couvert"
+    detail: "15 min, légumes fondus non rissolés"
+    inputs:
+      - { line: "150g de beurre", qty: "50 g" }
+      - s1
+      - s2
+    technique: cuire
+    duration: 15
+  - id: s4
+    label: "ajouter l'eau, saler, cuire"
+    detail: "ébullition lente, 45 min"
+    inputs:
+      - s3
+      - line: "1 litre d'eau"
+      - { line: "10g de sel", qty: "8 g" }
+    technique: mijoter
+    duration: 45
+  - id: s5
+    label: "ajouter le lait"
+    detail: "en fin de cuisson"
+    inputs:
+      - s4
+      - line: "0,5 litre de lait"
+    technique: ajouter
+    duration: 2
+  - id: s6
+    label: "couper en fines tranches"
+    inputs:
+      - line: "1 flûte à potage (ou équivalent en pain)"
+    technique: couper
+    duration: 3
+  - id: s7
+    label: "griller légèrement au four"
+    inputs: [s6]
+    technique: griller
+    duration: 5
+  - id: s8
+    label: "placer dans la soupière"
+    detail: "avec le reste du beurre"
+    inputs:
+      - s7
+      - { line: "150g de beurre", qty: "100 g" }
+    technique: assembler
+    duration: 2
+  - id: s9
+    label: "assaisonner, verser sur pain"
+    detail: "soupe bouillante, au service"
+    inputs:
+      - s5
+      - s8
+      - { line: "10g de sel", qty: "2 g" }
+    technique: servir
+    duration: 3
