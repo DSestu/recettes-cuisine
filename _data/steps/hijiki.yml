@@ -1,0 +1,39 @@
+# Steps for _recipes/hijiki.md — schema: scripts/validate_steps.py
+source_hash: 0f806a11d9c0
+steps:
+  - id: s1
+    label: "tremper, égoutter"
+    detail: "15 min dans l'eau"
+    inputs:
+      - line: "1 c. à café d'algue hijiki"
+    technique: tremper
+    duration: 15
+  - id: s2
+    label: "couper en fines tranches"
+    inputs:
+      - line: "20g de racine de lotus"
+    technique: couper
+    duration: 5
+  - id: s3
+    label: "cuire avec le dashi"
+    detail: "jusqu'à absorption"
+    inputs:
+      - s1
+      - s2
+      - line: "50ml de dashi"
+    technique: cuire
+    duration: 10
+  - id: s4
+    label: "couper en petits morceaux"
+    inputs:
+      - line: "1 tomate cerise"
+    technique: couper
+    duration: 2
+  - id: s5
+    label: "mélanger à la vinaigrette miso"
+    inputs:
+      - s3
+      - s4
+      - line: "5g de fèves de soja vertes"
+    technique: melanger
+    duration: 3

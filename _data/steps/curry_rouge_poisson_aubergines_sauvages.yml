@@ -1,0 +1,74 @@
+# Steps for _recipes/curry_rouge_poisson_aubergines_sauvages.md — schema: scripts/validate_steps.py
+source_hash: 4a5076b82401
+steps:
+  - id: s1
+    label: "couper en gros morceaux"
+    inputs:
+      - line: "500 g de poisson blanc"
+    technique: couper
+    duration: 3
+  - id: s2
+    label: "mixer en pâte homogène"
+    inputs:
+      - s1
+      - line: "1 gousse d'ail coupée en quatre"
+      - line: "1 c. à s. de coriandre hachée (tiges et racines)"
+      - line: "1 c. à s. de sauce soja"
+      - line: "1 c. à s. de fécule de maïs"
+    technique: mixer
+    duration: 3
+  - id: s3
+    label: "façonner 8 boulettes"
+    inputs: [s2]
+    technique: faconner
+    duration: 8
+  - id: s4
+    label: "faire revenir la pâte de curry"
+    inputs:
+      - line: "2 c. à c. d'huile d'arachide"
+      - line: "2 c. à s. de pâte de curry rouge"
+    technique: revenir
+    duration: 3
+  - id: s5
+    label: "ajouter le lait de coco"
+    detail: "ébullition, en remuant"
+    inputs:
+      - s4
+      - line: "400 ml de lait de coco"
+    technique: bouillir
+    duration: 3
+  - id: s6
+    label: "plonger boulettes, aubergines"
+    detail: "5 min sans couvrir"
+    inputs:
+      - s5
+      - s3
+      - line: "60 g d'aubergines sauvages"
+    technique: mijoter
+    duration: 5
+  - id: s7
+    label: "ajouter sucre, citron, sauce"
+    inputs:
+      - s6
+      - line: "2 c. à c. de sucre de palme râpé ou sucre roux"
+      - line: "1 c. à s. de jus de citron vert"
+      - line: "1 c. à s. de sauce de poisson"
+    technique: incorporer
+    duration: 2
+  - id: s8
+    label: "ajouter les oignons verts"
+    inputs:
+      - s7
+      - line: "2 oignons verts émincés"
+    technique: ajouter
+    duration: 1
+  - id: s9
+    label: "garnir, servir"
+    detail: "germes, piment, coriandre"
+    inputs:
+      - s8
+      - line: "40 g de germes de soja"
+      - line: "2 longs piments rouges émincés"
+      - line: "1 poignée de feuilles de coriandre"
+    technique: servir
+    duration: 3

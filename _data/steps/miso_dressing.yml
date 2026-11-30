@@ -1,0 +1,13 @@
+# Steps for _components/miso_dressing.md — schema: scripts/validate_steps.py
+source_hash: a1f4e2c06736
+steps:
+  - id: s1
+    label: "mélanger les ingrédients"
+    inputs:
+      - line: "1 c. à café de sésame"
+      - line: "1 c. à café de sauce soja foncée"
+      - line: "1 c. à café de vinaigre"
+      - line: "1 c. à café de mirin"
+      - line: "1 c. à café de miso blanc"
+    technique: melanger
+    duration: 2

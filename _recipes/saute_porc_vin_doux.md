@@ -46,6 +46,9 @@ ingredients:
 - 3 pincées de 4 épices
 - Sel et poivre
 
+ingredient_ids:
+  "3 pincées de 4 épices": [quatre-epices]
+
 country: "France"
 ---
 

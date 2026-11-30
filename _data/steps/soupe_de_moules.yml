@@ -1,0 +1,84 @@
+# Steps for _recipes/soupe_de_moules.md — schema: scripts/validate_steps.py
+source_hash: e49e054cb07b
+steps:
+  - id: s1
+    label: "faire ouvrir les moules"
+    detail: "vin blanc, ail, échalotes, persil"
+    inputs:
+      - line: "4 litres de moules de bouchot"
+      - { line: "1 bouteille de Pouilly-Fuissé", part: moules }
+      - line: "2 gousses d'ail haché"
+      - line: "3 échalotes"
+      - line: "50 g de persil"
+      - line: "100 g de beurre"
+    technique: cuire
+    duration: 10
+  - id: s2
+    label: "chauffer l'huile d'olive"
+    detail: "casserole de 8 à 10 litres"
+    inputs:
+      - line: "250 ml d'huile d'olive"
+    technique: chauffer
+    duration: 3
+  - id: s3
+    label: "ajouter les légumes, cuire"
+    detail: "5 min à feu doux"
+    inputs:
+      - s2
+      - line: "300 g d'oignons émincés"
+      - line: "300 g de poireaux coupés en julienne"
+      - line: "50 g de fenouil frais"
+    technique: revenir
+    duration: 5
+  - id: s4
+    label: "verser eau, vin, poisson"
+    detail: "avec le jus des moules et les herbes"
+    inputs:
+      - s3
+      - line: "3 litres d'eau"
+      - { line: "1 bouteille de Pouilly-Fuissé", part: bouillon }
+      - s1
+      - line: "4 kg de poisson de la Méditerranée"
+      - line: "1.5 kg de tomates mondées et coupées en morceaux"
+      - line: "1/2 feuille de laurier"
+      - line: "1 branche de thym"
+      - line: "Safran en pistil"
+      - line: "Sel"
+      - line: "Poivre"
+    technique: verser
+    duration: 5
+  - id: s5
+    label: "faire cuire"
+    detail: "40 min"
+    inputs: [s4]
+    technique: cuire
+    duration: 40
+  - id: s6
+    label: "passer au chinois fin"
+    detail: "en pressant fortement"
+    inputs: [s5]
+    technique: egoutter
+    duration: 10
+  - id: s7
+    label: "porter à ébullition"
+    detail: "dans une marmite"
+    inputs: [s6]
+    technique: bouillir
+    duration: 5
+  - id: s8
+    label: "ajouter moules et crème"
+    detail: "2 min de cuisson"
+    inputs:
+      - s7
+      - line: "250 ml de crème"
+    technique: cuire
+    duration: 2
+  - id: s9
+    label: "servir en soupière"
+    detail: "croûtons et fromage à part"
+    inputs:
+      - s8
+      - line: "Pain grillé"
+      - line: "Fromage râpé"
+    technique: servir
+    duration: 3

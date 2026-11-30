@@ -1,0 +1,42 @@
+# Steps for _recipes/sashimi_saumon_marine.md — schema: scripts/validate_steps.py
+source_hash: "8db34b0b921b"
+steps:
+  - id: s1
+    label: "couper en lanières de 1 cm"
+    inputs:
+      - line: "500 g de saumon cru très frais"
+    technique: couper
+    duration: 5
+  - id: s2
+    label: "mélanger la marinade"
+    detail: "jusqu'à dissolution du sucre"
+    inputs:
+      - line: "2 cm de gingembre frais, râpé"
+      - line: "1 gousse d'ail écrasée"
+      - line: "1 c. à c. de sucre de canne"
+      - line: "2 c. à s. de sauce soja japonaise"
+      - line: "125 ml de saké"
+      - { line: "4 ciboules (la partie verte seulement) finement hachées", part: moitié }
+    technique: melanger
+    duration: 4
+  - id: s3
+    label: "ajouter le saumon"
+    detail: "mélanger délicatement"
+    inputs: [s1, s2]
+    technique: melanger
+    duration: 3
+  - id: s4
+    label: "couvrir, mariner"
+    detail: "30 min au réfrigérateur"
+    inputs: [s3]
+    technique: mariner
+    duration: 30
+  - id: s5
+    label: "dresser en dôme"
+    detail: "sésame, ciboules restantes"
+    inputs:
+      - s4
+      - line: "2 c. à c. de graines de sésame grillées"
+      - { line: "4 ciboules (la partie verte seulement) finement hachées", part: reste }
+    technique: dresser
+    duration: 4

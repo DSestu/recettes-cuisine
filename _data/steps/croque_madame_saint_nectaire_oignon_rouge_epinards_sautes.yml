@@ -1,0 +1,77 @@
+# Steps for _recipes/croque_madame_saint_nectaire_oignon_rouge_epinards_sautes.md — schema: scripts/validate_steps.py
+source_hash: e14467417910
+steps:
+  - id: s1
+    label: "nettoyer, égoutter"
+    inputs:
+      - line: "300 g de pousses d'épinard"
+    technique: laver
+    duration: 2
+  - id: s2
+    label: "éplucher, émincer"
+    inputs:
+      - line: "1 oignon rouge"
+    technique: emincer
+    duration: 2
+  - id: s3
+    label: "laver, essorer"
+    inputs:
+      - line: "300 g de roquette"
+    technique: laver
+    duration: 2
+  - id: s4
+    label: "faire suer oignon et épinards"
+    detail: "saler légèrement, poivrer"
+    inputs:
+      - s2
+      - s1
+      - { line: "60 g de beurre demi-sel", part: moitié }
+      - line: "Sel et poivre"
+    technique: revenir
+    duration: 5
+  - id: s5
+    label: "assaisonner la roquette"
+    inputs:
+      - s3
+      - line: "2 c. à soupe de jus de citron"
+      - line: "2 c. à soupe d'huile de sésame torréfié"
+      - line: "1 c. à café bombée de graines de sésame blond"
+    technique: assaisonner
+    duration: 1
+  - id: s6
+    label: "retirer la croûte, détailler"
+    detail: "12 lamelles"
+    inputs:
+      - line: "400 g de saint-nectaire"
+    technique: couper
+    duration: 3
+  - id: s7
+    label: "garnir et refermer"
+    detail: "fromage, épinards, brioche"
+    inputs:
+      - line: "400 g de brioche tressée (8 tranches)"
+      - s6
+      - s4
+    technique: assembler
+    duration: 3
+  - id: s8
+    label: "dorer les sandwichs"
+    detail: "sur chaque face"
+    inputs:
+      - s7
+      - { line: "60 g de beurre demi-sel", part: reste }
+      - line: "Huile de tournesol"
+    technique: dorer
+    duration: 5
+  - id: s9
+    label: "pocher les œufs"
+    inputs:
+      - line: "4 œufs"
+    technique: pocher
+    duration: 3
+  - id: s10
+    label: "poser un œuf, servir"
+    detail: "avec la salade de roquette"
+    inputs: [s8, s9, s5]
+    technique: servir
+    duration: 1

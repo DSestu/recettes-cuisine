@@ -1,0 +1,51 @@
+# Steps for _recipes/punch.md — schema: scripts/validate_steps.py
+source_hash: "b1f7afbd4b30"
+steps:
+  - id: s1
+    label: "mélanger jus et rhum"
+    detail: "dans un grand récipient"
+    inputs:
+      - line: "1L de jus de banane"
+      - line: "1L de jus de goyave"
+      - line: "1L de jus d'ananas"
+      - line: "1L de jus d'orange"
+      - line: "1 fiole de jus de citron vert"
+      - line: "1L de rhum blanc"
+    technique: melanger
+    duration: 5
+  - id: s2
+    label: "ajouter graines et gousse"
+    detail: "gousse ouverte, entière au mélange"
+    inputs:
+      - s1
+      - line: "1 gousse de vanille"
+    technique: ajouter
+    duration: 3
+  - id: s3
+    label: "ajouter sucre et vanille"
+    detail: "jusqu'à dissolution du sucre"
+    inputs:
+      - s2
+      - line: "2 verres de sucre de canne"
+      - line: "4 cuillères à soupe de vanille liquide"
+    technique: melanger
+    duration: 4
+  - id: s4
+    label: "ajouter une pincée de poivre"
+    inputs:
+      - s3
+      - line: "Un peu de poivre"
+    technique: assaisonner
+    duration: 1
+  - id: s5
+    label: "laisser reposer au frais"
+    detail: "1 h minimum"
+    inputs: [s4]
+    technique: reposer
+    duration: 60
+  - id: s6
+    label: "servir bien frais"
+    detail: "avec des glaçons"
+    inputs: [s5]
+    technique: servir
+    duration: 2

@@ -1,0 +1,54 @@
+# Steps for _recipes/galette_creme_de_poireau_beaufort.md — schema: scripts/validate_steps.py
+source_hash: 51b20119915c
+steps:
+  - id: s1
+    label: "émincer"
+    inputs:
+      - line: "1 gros poireau"
+      - line: "250 g de champignons de Paris"
+    technique: emincer
+    duration: 8
+  - id: s2
+    label: "faire revenir"
+    detail: "10 min, saler, poivrer"
+    inputs:
+      - s1
+      - line: "30 g de beurre"
+      - line: "Sel et poivre"
+    technique: revenir
+    duration: 10
+  - id: s3
+    label: "mélanger fromage et beaufort"
+    inputs:
+      - line: "250 g de fromage frais à tartiner"
+      - line: "100 g de beaufort râpé"
+    technique: melanger
+    duration: 2
+  - id: s4
+    label: "ajouter poireau-champignons"
+    inputs: [s3, s2]
+    technique: ajouter
+    duration: 1
+  - id: s5
+    label: "garnir la galette"
+    detail: "2 c. de crème, creux au centre"
+    inputs:
+      - line: "4 galettes de sarrasin"
+      - s4
+    technique: assembler
+    duration: 2
+  - id: s6
+    label: "casser l'œuf, cuire"
+    detail: "jusqu'à blanc pris, + lamelles"
+    inputs:
+      - s5
+      - line: "4 œufs"
+      - line: "100 g de beaufort coupé en lamelles"
+    technique: cuire
+    active: true
+    duration: 5
+  - id: s7
+    label: "rabattre les côtés, servir"
+    inputs: [s6]
+    technique: servir
+    duration: 1

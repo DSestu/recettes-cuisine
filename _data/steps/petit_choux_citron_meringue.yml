@@ -1,0 +1,106 @@
+# Steps for _recipes/petit_choux_citron_meringue.md — schema: scripts/validate_steps.py
+source_hash: fb53879d8a9f
+steps:
+  - id: s0
+    label: "Préchauffer le four"
+    detail: "200 °C"
+    before: true
+    technique: prechauffer
+    duration: 10
+  - id: s1
+    label: "porter à ébullition"
+    detail: "avec 4 cl d'eau"
+    inputs:
+      - line: "8 cl de lait"
+      - line: "45 g de beurre"
+      - line: "Sel"
+    technique: bouillir
+    duration: 5
+  - id: s2
+    label: "ajouter la farine, mélanger"
+    detail: "hors du feu, jusqu'à homogène"
+    inputs:
+      - s1
+      - line: "60 g de farine"
+    technique: melanger
+    duration: 2
+  - id: s3
+    label: "dessécher la pâte"
+    detail: "3 min en remuant, jusqu'à boule"
+    inputs: [s2]
+    technique: cuire
+    active: true
+    duration: 3
+  - id: s4
+    label: "incorporer les œufs un à un"
+    inputs:
+      - s3
+      - { line: "2 œufs + 2 blancs d'œufs", part: "2 œufs" }
+    technique: incorporer
+    duration: 5
+  - id: s5
+    label: "dresser 8 choux"
+    detail: "poche 12-14 mm, 4 cm de diamètre"
+    inputs: [s4]
+    technique: dresser
+    duration: 6
+  - id: s6
+    label: "cuire sans ouvrir la porte"
+    detail: "15 à 20 min"
+    inputs: [s5]
+    technique: cuire-four
+    duration: 20
+  - id: s7
+    label: "laisser refroidir sur grille"
+    inputs: [s6]
+    technique: refroidir
+    duration: 15
+  - id: s8
+    label: "couper en 2, garnir de curd"
+    inputs:
+      - s7
+      - line: "100 g de lemon curd"
+    technique: assembler
+    duration: 6
+  - id: s9
+    label: "monter les blancs en neige"
+    detail: "ferme"
+    inputs:
+      - { line: "2 œufs + 2 blancs d'œufs", part: "2 blancs" }
+    technique: monter
+    duration: 5
+  - id: s10
+    label: "ajouter le sucre glace"
+    detail: "progressivement, meringue ferme"
+    inputs:
+      - s9
+      - line: "100 g de sucre glace"
+    technique: fouetter
+    duration: 5
+  - id: s11
+    label: "incorporer du jus de citron"
+    detail: "quelques gouttes"
+    inputs:
+      - s10
+      - { line: "½ citron bio", part: jus }
+    technique: incorporer
+    duration: 1
+  - id: s12
+    label: "dresser la meringue en rosace"
+    detail: "poche à douille cannelée"
+    inputs: [s8, s11]
+    technique: dresser
+    duration: 8
+  - id: s13
+    label: "dorer au chalumeau"
+    inputs: [s12]
+    technique: griller
+    duration: 3
+  - id: s14
+    label: "coiffer, parsemer de zeste"
+    detail: "zeste finement râpé"
+    inputs:
+      - s13
+      - { line: "½ citron bio", part: zeste }
+    technique: servir
+    duration: 3

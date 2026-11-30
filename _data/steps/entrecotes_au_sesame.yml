@@ -1,0 +1,59 @@
+# Steps for _recipes/entrecotes_au_sesame.md — schema: scripts/validate_steps.py
+source_hash: affc89bf0079
+steps:
+  - id: s1
+    label: "mixer grossièrement"
+    inputs:
+      - line: "2 c. à s. de graines de sésame grillées"
+    technique: mixer
+    duration: 2
+  - id: s2
+    label: "mélanger, verser sur la viande"
+    inputs:
+      - s1
+      - line: "2 c. à s. de sauce soja japonaise"
+      - line: "1 c. à s. de saké"
+      - line: "1 c. à c. de sucre"
+      - line: "2,5 cm de gingembre frais (15 g), râpé"
+      - line: "1 gousse d'ail écrasée"
+      - line: "4 entrecôtes (800 g)"
+    technique: melanger
+    duration: 5
+  - id: s3
+    label: "mariner au réfrigérateur"
+    detail: "30 min, à couvert"
+    inputs: [s2]
+    technique: mariner
+    duration: 30
+  - id: s4
+    label: "tremper dans l'eau glacée"
+    detail: "10 min, jusqu'à formation de boucles"
+    inputs:
+      - line: "3 ciboules coupées en fines lanières"
+    technique: tremper
+    duration: 10
+  - id: s5
+    label: "cuire les entrecôtes"
+    detail: "à votre convenance"
+    inputs:
+      - s3
+      - line: "1 c. à s. d'huile d'olive"
+    technique: saisir
+    duration: 10
+  - id: s6
+    label: "laisser reposer à couvert"
+    detail: "5 min"
+    inputs: [s5]
+    technique: reposer
+    duration: 5
+  - id: s7
+    label: "couper en tranches épaisses"
+    inputs: [s6]
+    technique: couper
+    duration: 2
+  - id: s8
+    label: "arroser de sauce, parsemer"
+    detail: "ciboules égouttées, riz nature en option"
+    inputs: [s7, s4]
+    technique: servir
+    duration: 2

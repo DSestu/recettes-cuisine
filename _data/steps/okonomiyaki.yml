@@ -1,0 +1,49 @@
+# Steps for _recipes/okonomiyaki.md — schema: scripts/validate_steps.py
+source_hash: 7cf4f32de82d
+steps:
+  - id: s1
+    label: "hacher grossièrement"
+    detail: "carrés de moins de 5 mm"
+    inputs:
+      - line: "25g de chou"
+    technique: hacher
+    duration: 3
+  - id: s2
+    label: "mélanger dashi, œuf, farine"
+    inputs:
+      - line: "15ml (1 c. à café) de Dashi"
+      - line: "3/2 c. à café d'œuf"
+      - line: "15g de farine à gâteau"
+    technique: melanger
+    duration: 2
+  - id: s3
+    label: "ajouter chou et garnitures"
+    detail: "bien mélanger"
+    inputs:
+      - s2
+      - s1
+      - line: "10g de crevettes"
+      - line: "1 c. à café de flocons de tempura"
+      - line: "1/2 c. à café de gingembre rouge"
+    technique: ajouter
+    duration: 2
+  - id: s4
+    label: "étaler en cercle dans l'huile"
+    inputs: [s3]
+    technique: etaler
+    duration: 2
+  - id: s5
+    label: "cuire couvert un côté"
+    detail: "feu moyen"
+    inputs: [s4]
+    technique: cuire
+    duration: 4
+  - id: s6
+    label: "retourner, cuire, garnir"
+    detail: "sauce et aonori"
+    inputs:
+      - s5
+      - line: "1 c. à café de sauce okonomiyaki"
+      - line: "Un peu d'Aonori (algue verte séchée)"
+    technique: cuire
+    duration: 4

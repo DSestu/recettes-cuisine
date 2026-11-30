@@ -1,0 +1,68 @@
+# Steps for _recipes/filet_mignon_sauce_chasseur.md — schema: scripts/validate_steps.py
+source_hash: 8f5ff9243219
+steps:
+  - id: s0
+    label: "Préchauffer le four"
+    detail: "180 °C"
+    before: true
+    technique: prechauffer
+    duration: 15
+  - id: s1
+    label: "peler, tailler en cubes"
+    inputs:
+      - line: "400 g de pommes de terre"
+    technique: eplucher
+    duration: 8
+  - id: s2
+    label: "couper en deux"
+    inputs:
+      - line: "400 g de choux de Bruxelles"
+    technique: couper
+    duration: 4
+  - id: s3
+    label: "cuire à la vapeur"
+    detail: "20 min, réserver"
+    inputs: [s1, s2]
+    technique: cuire-vapeur
+    duration: 20
+  - id: s4
+    label: "dorer sur tous côtés"
+    detail: "10 min"
+    inputs:
+      - line: "2 filets mignons de porc"
+      - line: "20 g de beurre"
+      - { line: "5 c. à soupe d'huile", qty: "2 c. à soupe" }
+    technique: dorer
+    duration: 10
+  - id: s5
+    label: "disposer dans un grand plat"
+    detail: "légumes, oignons, ail, bacon"
+    inputs:
+      - s4
+      - s3
+      - line: "100 g d'oignons grelot (conserve)"
+      - line: "4 gousses d'ail"
+      - line: "10 fines tranches de bacon"
+    technique: assembler
+    duration: 5
+  - id: s6
+    label: "saler, poivrer, huiler"
+    detail: "arroser du reste d'huile"
+    inputs:
+      - s5
+      - line: "Sel et poivre"
+      - { line: "5 c. à soupe d'huile", qty: "3 c. à soupe" }
+    technique: assaisonner
+    duration: 2
+  - id: s7
+    label: "enfourner"
+    detail: "15 à 20 min"
+    inputs: [s6]
+    technique: rotir
+    duration: 20
+  - id: s8
+    label: "trancher en médaillons, servir"
+    detail: "avec légumes et sauce"
+    inputs: [s7]
+    technique: servir
+    duration: 3

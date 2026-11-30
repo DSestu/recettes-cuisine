@@ -1,0 +1,50 @@
+# Steps for _recipes/poulet_masala.md — schema: scripts/validate_steps.py
+source_hash: 0157469edb1f
+steps:
+  - id: s1
+    label: "piler les graines"
+    detail: "mortier ou moulin à épices"
+    inputs:
+      - line: "2 c. à c. de graines de coriandre"
+      - line: "2 c. à c. de graines de cumin"
+      - line: "½ c. à c. de graines de cardamome"
+    technique: ecraser
+    duration: 5
+  - id: s2
+    label: "rôtir les épices à sec"
+    detail: "jusqu'à ce qu'elles embaument"
+    inputs:
+      - s1
+      - line: "½ c. à c. de piment en poudre"
+      - line: "½ c. à c. de poivre noir moulu"
+      - line: "¼ de c. à c. de cannelle"
+      - line: "¼ de c. à c. de clous de girofle moulus"
+    technique: griller
+    duration: 3
+  - id: s3
+    label: "ajouter eau et huile"
+    detail: "hors du feu"
+    inputs:
+      - s2
+      - line: "1 c. à s. d'huile végétale"
+      - line: "1 c. à s. d'eau"
+    technique: melanger
+    duration: 2
+  - id: s4
+    label: "entailler les pilons"
+    inputs:
+      - line: "8 pilons de poulet (1,2 kg)"
+    technique: couper
+    duration: 5
+  - id: s5
+    label: "frotter d'épices, mariner"
+    detail: "6 h au frais, couvert"
+    inputs: [s4, s3]
+    technique: mariner
+    duration: 360
+  - id: s6
+    label: "griller les pilons"
+    detail: "plaque en fonte chaude huilée"
+    inputs: [s5]
+    technique: griller
+    duration: 20

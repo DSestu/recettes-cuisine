@@ -1,0 +1,69 @@
+# Steps for _recipes/pounchkis.md — schema: scripts/validate_steps.py
+source_hash: ec02e295fbb4
+steps:
+  - id: s1
+    label: "délayer la levure"
+    detail: "laisser mousser 5–10 min"
+    inputs:
+      - line: "1/2 sachet de levure de boulanger déshydratée (5–6 g)"
+    technique: melanger
+    duration: 8
+  - id: s2
+    label: "tiédir lait, sucre, margarine"
+    detail: "jusqu'à dissolution"
+    inputs:
+      - line: "1/2 litre de lait, tiède (à ajouter progressivement; vous n'aurez peut‑être pas besoin de tout)"
+      - { line: "40 g de sucre semoule (pour sucrer le lait et/ou l'enrobage)", part: lait }
+      - line: "40 g de margarine (ou beurre)"
+    technique: chauffer
+    duration: 5
+  - id: s3
+    label: "former un puits, mélanger"
+    inputs:
+      - line: "330 g de farine"
+      - line: "1 pincée de sel"
+      - line: "2 jaunes d'œufs + 1 blanc"
+      - line: "25 g de sucre en poudre"
+      - s1
+    technique: melanger
+    duration: 3
+  - id: s4
+    label: "ajouter le lait, pétrir"
+    detail: "8–10 min, pâte lisse"
+    inputs: [s3, s2]
+    technique: petrir
+    duration: 12
+  - id: s5
+    label: "bouler, laisser lever"
+    detail: "1 h, endroit tiède"
+    inputs: [s4]
+    technique: lever
+    duration: 60
+  - id: s6
+    label: "dégazer, façonner, garnir"
+    detail: "disques de 3 à 5 cm, scellés"
+    inputs: [s5]
+    technique: faconner
+    duration: 15
+  - id: s7
+    label: "laisser détendre"
+    detail: "15 min, couvert"
+    inputs: [s6]
+    technique: reposer
+    duration: 15
+  - id: s8
+    label: "frire par petites fournées"
+    detail: "170–175 °C, 2–3 min par face"
+    inputs:
+      - s7
+      - line: "Huile de friture"
+    technique: frire
+    duration: 10
+  - id: s9
+    label: "égoutter, saupoudrer, servir"
+    detail: "encore tièdes"
+    inputs:
+      - s8
+      - { line: "40 g de sucre semoule (pour sucrer le lait et/ou l'enrobage)", part: enrobage }
+    technique: saupoudrer
+    duration: 3

@@ -36,7 +36,7 @@ ingredients:
 - 1 c. à soupe d'huile d'olive
 - 1 pincée d'ail en poudre
 - Sel
-- Pour le beurre parfumé&nbsp;: 30 g de ghee, 1 c. à soupe de paprika fumé
+- "Pour le beurre parfumé&nbsp;: 30 g de ghee, 1 c. à soupe de paprika fumé"
 
 country: "France"
 ---

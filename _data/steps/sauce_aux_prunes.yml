@@ -1,0 +1,11 @@
+# Steps for _components/sauce_aux_prunes.md — schema: scripts/validate_steps.py
+source_hash: fdfa2e10a2b8
+steps:
+  - id: s1
+    label: "mélanger tous les ingrédients"
+    inputs:
+      - line: "80 ml de sauce aux prunes"
+      - line: "2 c. à s. de sauce soja épaisse"
+      - line: "1 c. à c. d'huile de sésame"
+    technique: melanger
+    duration: 3

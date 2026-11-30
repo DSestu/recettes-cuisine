@@ -1,0 +1,81 @@
+# Steps for _recipes/tarte_amandine_aux_poires.md — schema: scripts/validate_steps.py
+source_hash: 0fbd78fdf0d5
+steps:
+  - id: s0
+    label: "Préchauffer le four"
+    detail: "180 °C"
+    before: true
+    technique: prechauffer
+    duration: 15
+  - id: s1
+    label: "mélanger beurre, sucre, jaunes"
+    detail: "puis farine et sel"
+    inputs:
+      - { line: "200 g de beurre", qty: "100 g" }
+      - { line: "180 g de sucre en poudre", qty: "90 g" }
+      - { line: "4 œufs", part: jaunes }
+      - line: "120 g de farine de blé"
+      - line: "sel"
+    technique: melanger
+    duration: 5
+  - id: s2
+    label: "étaler, foncer le moule"
+    inputs: [s1]
+    technique: etaler
+    duration: 10
+  - id: s3
+    label: "réserver au frais"
+    detail: "30 min"
+    inputs: [s2]
+    technique: refrigerer
+    duration: 30
+  - id: s4
+    label: "cuire le fond de tarte"
+    detail: "12 min"
+    inputs: [s3]
+    technique: cuire-four
+    duration: 12
+  - id: s5
+    label: "laisser refroidir"
+    inputs: [s4]
+    technique: refroidir
+    duration: 20
+  - id: s6
+    label: "malaxer la crème d'amande"
+    detail: "beurre, sucre, amandes, œufs"
+    inputs:
+      - { line: "200 g de beurre", qty: "100 g" }
+      - { line: "180 g de sucre en poudre", qty: "90 g" }
+      - line: "100 g de poudre d'amandes"
+      - { line: "4 œufs", part: entiers }
+    technique: melanger
+    duration: 5
+  - id: s7
+    label: "éplucher, citronner"
+    inputs:
+      - line: "5 poires"
+      - line: "1 citron"
+    technique: eplucher
+    duration: 8
+  - id: s8
+    label: "couper en lamelles"
+    detail: "en deux, sans le cœur"
+    inputs: [s7]
+    technique: couper
+    duration: 7
+  - id: s9
+    label: "étaler la crème d'amande"
+    inputs: [s5, s6]
+    technique: napper
+    duration: 3
+  - id: s10
+    label: "disposer les poires"
+    inputs: [s9, s8]
+    technique: assembler
+    duration: 5
+  - id: s11
+    label: "enfourner"
+    detail: "une bonne demi-heure"
+    inputs: [s10]
+    technique: cuire-four
+    duration: 30

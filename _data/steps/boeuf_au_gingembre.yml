@@ -1,0 +1,54 @@
+# Steps for _recipes/boeuf_au_gingembre.md — schema: scripts/validate_steps.py
+source_hash: 1ba3cb476af4
+steps:
+  - id: s1
+    label: "peler, détailler en bâtonnets"
+    inputs:
+      - line: "30 g de gingembre frais"
+    technique: couper
+    duration: 5
+  - id: s2
+    label: "faire revenir à feu vif"
+    detail: "brunir de toutes parts, réserver"
+    inputs:
+      - { line: "2 c. à s. d'huile végétale", part: moitié }
+      - line: "600 g de rumsteck détaillé en fines lamelles"
+    technique: revenir
+    duration: 5
+  - id: s3
+    label: "faire revenir"
+    detail: "jusqu'à ce que ça embaume"
+    inputs:
+      - s1
+      - line: "2 gousses d'ail pilées"
+      - { line: "2 c. à s. d'huile végétale", part: reste }
+    technique: revenir
+    duration: 3
+  - id: s4
+    label: "ajouter les haricots verts"
+    detail: "cuits mais croquants"
+    inputs:
+      - s3
+      - line: "120 g de haricots verts coupés en deux"
+    technique: sauter
+    duration: 5
+  - id: s5
+    label: "remettre le bœuf, mélanger"
+    detail: "sucre dissous, viande très chaude"
+    inputs:
+      - s2
+      - s4
+      - line: "8 oignons verts coupés en tronçons de 5 cm"
+      - line: "2 c. à c. de sucre de palme râpé ou sucre roux"
+      - line: "2 c. à c. de sauce d'huître"
+      - line: "1 c. à s. de sauce de poisson"
+      - line: "1 c. à s. de sauce soja"
+    technique: sauter
+    duration: 3
+  - id: s6
+    label: "incorporer le basilic, servir"
+    inputs:
+      - s5
+      - line: "1 poignée de basilic thaï"
+    technique: servir
+    duration: 2

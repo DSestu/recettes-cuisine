@@ -1,0 +1,37 @@
+# Steps for _recipes/cotelettes_agneau_tandoori.md — schema: scripts/validate_steps.py
+source_hash: "756491846363"
+steps:
+  - id: s1
+    label: "mixer en pâte homogène"
+    inputs:
+      - line: "250 ml de yaourt"
+      - line: "1 oignon (150 g) coupé en dés"
+      - line: "2 c. à s. de jus de citron"
+      - line: "1 c. à s. de gingembre frais coupé en dés"
+      - line: "3 gousses d'ail écrasées"
+      - line: "2 c. à c. de piment en poudre"
+      - line: "1 c. à c. de garam masala"
+      - line: "1 c. à c. de cumin moulu"
+    technique: mixer
+    duration: 5
+  - id: s2
+    label: "mélanger aux côtelettes"
+    inputs:
+      - s1
+      - line: "12 côtelettes d'agneau"
+    technique: melanger
+    duration: 3
+  - id: s3
+    label: "mariner une nuit"
+    detail: "au réfrigérateur"
+    inputs: [s2]
+    technique: mariner
+    duration: 720
+  - id: s4
+    label: "griller en plusieurs tournées"
+    detail: "plaque en fonte chaude huilée"
+    inputs:
+      - s3
+      - line: "1 c. à s. d'huile végétale"
+    technique: griller
+    duration: 20

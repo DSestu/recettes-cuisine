@@ -18,7 +18,7 @@ tags:
 - sauce soja
 - sauce huitre
 - xérès
-- oignons
+- oignon
 - huile d'arachide
 - pousses de soja
 - saute

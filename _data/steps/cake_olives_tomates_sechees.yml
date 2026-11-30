@@ -1,0 +1,62 @@
+# Steps for _recipes/cake_olives_tomates_sechees.md — schema: scripts/validate_steps.py
+source_hash: a3faa629c6e0
+steps:
+  - id: s0
+    label: "Préchauffer le four"
+    detail: "180 °C"
+    before: true
+    technique: prechauffer
+    duration: 15
+  - id: s1
+    label: "couper en petits morceaux"
+    inputs:
+      - line: "150 g de tomates séchées"
+      - line: "100 g de mozzarella"
+    technique: couper
+    duration: 4
+  - id: s2
+    label: "tailler en rondelles"
+    inputs:
+      - line: "100 g d'olives vertes dénoyautées"
+    technique: couper
+    duration: 3
+  - id: s3
+    label: "fouetter"
+    inputs:
+      - line: "3 œufs"
+      - line: "10 cl de lait"
+      - line: "8 cl d'huile d'olive"
+    technique: fouetter
+    duration: 3
+  - id: s4
+    label: "ajouter farine et levure"
+    detail: "pâte homogène"
+    inputs:
+      - s3
+      - line: "180 g de farine"
+      - line: "1 sachet de levure chimique"
+    technique: melanger
+    duration: 3
+  - id: s5
+    label: "incorporer le reste"
+    inputs:
+      - s4
+      - line: "50 g de parmesan râpé"
+      - s1
+      - s2
+      - line: "Quelques feuilles de basilic"
+      - line: "Origan"
+      - line: "Sel et poivre"
+    technique: incorporer
+    duration: 3
+  - id: s6
+    label: "verser en moule, cuire"
+    detail: "40 min, bien doré"
+    inputs: [s5]
+    technique: cuire-four
+    duration: 40
+  - id: s7
+    label: "laisser tiédir, servir"
+    inputs: [s6]
+    technique: servir
+    duration: 10

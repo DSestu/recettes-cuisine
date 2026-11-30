@@ -1,0 +1,49 @@
+# Steps for _components/creme_patissiere_pistache.md — schema: scripts/validate_steps.py
+source_hash: afaac4dd0930
+steps:
+  - id: s1
+    label: "porter à frémissement"
+    inputs:
+      - line: "25 cl de lait"
+    technique: chauffer
+    duration: 5
+  - id: s2
+    label: "fouetter jusqu'à blanchiment"
+    inputs:
+      - line: "3 jaunes d'œufs"
+      - line: "50 g de sucre"
+    technique: fouetter
+    duration: 3
+  - id: s3
+    label: "incorporer la Maïzena"
+    inputs:
+      - s2
+      - line: "20 g de Maïzena"
+    technique: incorporer
+    duration: 1
+  - id: s4
+    label: "verser le lait en fouettant"
+    inputs: [s3, s1]
+    technique: fouetter
+    duration: 2
+  - id: s5
+    label: "faire épaissir"
+    detail: "feu moyen, sans cesser de remuer"
+    inputs: [s4]
+    technique: cuire
+    active: true
+    duration: 5
+  - id: s6
+    label: "incorporer hors du feu"
+    inputs:
+      - s5
+      - line: "60 g de pâte de pistache"
+      - line: "25 g de beurre"
+    technique: incorporer
+    duration: 2
+  - id: s7
+    label: "filmer, réfrigérer"
+    detail: "refroidir complètement"
+    inputs: [s6]
+    technique: refrigerer
+    duration: 120

@@ -1,0 +1,52 @@
+# Steps for _recipes/tartinable_chevre_chorizo.md — schema: scripts/validate_steps.py
+source_hash: 83969289a67c
+steps:
+  - id: s0
+    label: "Préchauffer le four"
+    detail: "180 °C"
+    before: true
+    technique: prechauffer
+    duration: 10
+  - id: s1
+    label: "retirer la peau, couper"
+    inputs:
+      - line: "100 g de chorizo doux ou fort selon le goût"
+    technique: couper
+    duration: 3
+  - id: s2
+    label: "mixer en texture rillettes"
+    inputs:
+      - s1
+      - line: "200 g de chèvre frais"
+      - line: "1/2 cuillère à café de piment doux"
+      - line: "2 cuillères à soupe de purée de tomates"
+      - line: "1 pincée de sel"
+    technique: mixer
+    duration: 3
+  - id: s3
+    label: "couper en bandelettes"
+    inputs:
+      - line: "4 wraps de blé"
+    technique: couper
+    duration: 2
+  - id: s4
+    label: "badigeonner, parsemer"
+    detail: "huile, sésame, ciboulette"
+    inputs:
+      - s3
+      - line: "2 cuillères à soupe d'huile d'olive"
+      - line: "1 cuillère à soupe de sésame doré"
+      - line: "1 cuillère à soupe de ciboulette ciselée"
+    technique: napper
+    duration: 2
+  - id: s5
+    label: "enfourner"
+    detail: "10 min"
+    inputs: [s4]
+    technique: cuire-four
+    duration: 10
+  - id: s6
+    label: "servir avec les wraps"
+    inputs: [s2, s5]
+    technique: servir
+    duration: 1

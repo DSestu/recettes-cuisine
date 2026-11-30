@@ -1,0 +1,55 @@
+# Steps for _recipes/blancs_poulet_farcis_epinards_feta.md — schema: scripts/validate_steps.py
+source_hash: 65cefe108533
+steps:
+  - id: s1
+    label: "laver, couper grossièrement"
+    inputs:
+      - line: "500 g d'épinards"
+    technique: couper
+    duration: 5
+  - id: s2
+    label: "blanchir rapidement"
+    inputs: [s1]
+    technique: blanchir
+    duration: 3
+  - id: s3
+    label: "égoutter, laisser refroidir"
+    inputs: [s2]
+    technique: egoutter
+    duration: 10
+  - id: s4
+    label: "mélanger avec la feta"
+    inputs:
+      - s3
+      - line: "75 g de feta émiettée"
+    technique: melanger
+    duration: 2
+  - id: s5
+    label: "farcir, fermer aux piques"
+    inputs:
+      - line: "4 blancs de poulet"
+      - s4
+    technique: faconner
+    duration: 8
+  - id: s6
+    label: "faire dorer de toutes parts"
+    inputs:
+      - s5
+      - line: "1 c. à s. d'huile d'olive"
+    technique: dorer
+    duration: 10
+  - id: s7
+    label: "verser la sauce, frémir"
+    detail: "25 min à couvert"
+    inputs: [s6]
+    technique: mijoter
+    duration: 25
+  - id: s8
+    label: "ajouter crème et persil"
+    detail: "remettre la viande, sans bouillir"
+    inputs:
+      - s7
+      - line: "80 g de crème fraîche"
+      - line: "2 c. à s. de persil frais ciselé"
+    technique: ajouter
+    duration: 5

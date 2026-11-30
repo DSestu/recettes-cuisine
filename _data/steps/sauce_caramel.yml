@@ -1,0 +1,23 @@
+# Steps for _components/sauce_caramel.md — schema: scripts/validate_steps.py
+source_hash: bddf8f6ed0d2
+steps:
+  - id: s1
+    label: "faire fondre, caraméliser"
+    detail: "dans une poêle"
+    inputs:
+      - line: "100 gr sucre"
+    technique: carameliser
+    duration: 8
+  - id: s2
+    label: "déglacer à l'eau"
+    detail: "un demi verre"
+    inputs:
+      - s1
+      - line: "1/2 verre d'eau"
+    technique: deglacer
+    duration: 1
+  - id: s3
+    label: "mélanger jusqu'à homogène"
+    inputs: [s2]
+    technique: melanger
+    duration: 3

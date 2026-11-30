@@ -1,0 +1,24 @@
+# Steps for _recipes/champignons_sautes_au_piment.md — schema: scripts/validate_steps.py
+source_hash: 8a7a8be3c127
+steps:
+  - id: s1
+    label: "cuire à feu vif"
+    detail: "5 min en remuant souvent"
+    inputs:
+      - line: "80 ml d'huile d'olive"
+      - line: "50 g de beurre"
+      - line: "6 gousses d'ail écrasées"
+      - line: "2 petits piments rouges finement émincés"
+      - line: "1 kg de petits champignons de Paris nettoyés"
+    technique: sauter
+    duration: 5
+  - id: s2
+    label: "ajouter le reste, cuire"
+    detail: "1 à 2 min, servir aussitôt"
+    inputs:
+      - s1
+      - line: "1 c. à s. de jus de citron"
+      - line: "1 pincée de piment séché en poudre ou en paillettes"
+      - line: "Quelques feuilles de persil plat ciselées"
+    technique: sauter
+    duration: 2

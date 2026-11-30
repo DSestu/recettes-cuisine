@@ -1,0 +1,20 @@
+# Steps for _components/sauce_tonkatsu.md — schema: scripts/validate_steps.py
+source_hash: b7e82b98ec15
+steps:
+  - id: s1
+    label: "mélanger, porter à ébullition"
+    detail: "petite casserole"
+    inputs:
+      - line: "80 ml de sauce tomate"
+      - line: "2 c. à s. de sauce Worcestershire japonaise"
+      - line: "2 c. à s. de saké"
+      - line: "1 c. à c. de sauce soja japonaise"
+      - line: "1 c. à c. de moutarde japonaise"
+    technique: bouillir
+    duration: 5
+  - id: s2
+    label: "fouetter, laisser refroidir"
+    detail: "hors du feu"
+    inputs: [s1]
+    technique: refroidir
+    duration: 5

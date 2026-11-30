@@ -1,0 +1,68 @@
+# Steps for _recipes/poulet_makhani.md — schema: scripts/validate_steps.py
+source_hash: c218c13d5964
+steps:
+  - id: s1
+    label: "griller à sec"
+    detail: "jusqu'à noix de cajou dorées"
+    inputs:
+      - line: "150 g de noix de cajou crues non salées"
+      - line: "2 c. à c. de garam masala"
+      - line: "2 c. à c. de coriandre moulue"
+      - line: "½ c. à c. de piment moulu"
+    technique: griller
+    duration: 5
+  - id: s2
+    label: "mixer en pâte"
+    inputs:
+      - s1
+      - line: "3 gousses d'ail grossièrement hachées"
+      - line: "4 cm (20 g) de gingembre frais, râpé"
+      - line: "2 c. à s. de vinaigre blanc"
+      - line: "100 g de concentré de tomates"
+      - { line: "140 g de yaourt", part: moitié }
+    technique: mixer
+    duration: 3
+  - id: s3
+    label: "ajouter le poulet, mariner"
+    detail: "3 h au réfrigérateur ou une nuit"
+    inputs:
+      - s2
+      - { line: "140 g de yaourt", part: reste }
+      - line: "1 kg de cuisses de poulet désossées, coupées en deux"
+    technique: mariner
+    duration: 180
+  - id: s4
+    label: "faire revenir oignon, épices"
+    detail: "jusqu'à oignon légèrement doré"
+    inputs:
+      - line: "75 g de beurre"
+      - line: "1 gros oignon jaune (200 g) finement haché"
+      - line: "1 bâton de cannelle"
+      - line: "4 gousses de cardamome écrasées"
+    technique: revenir
+    duration: 8
+  - id: s5
+    label: "ajouter le poulet, cuire"
+    detail: "10 min en remuant"
+    inputs: [s4, s3]
+    technique: cuire
+    active: true
+    duration: 10
+  - id: s6
+    label: "mouiller et faire frémir"
+    detail: "à découvert, 45 min"
+    inputs:
+      - s5
+      - line: "1 c. à c. de paprika fort"
+      - line: "400 g de purée de tomates en conserve"
+      - line: "180 ml de bouillon de poulet"
+    technique: mijoter
+    duration: 45
+  - id: s7
+    label: "ajouter la crème, frémir"
+    detail: "cannelle et cardamome ôtées, 5 min"
+    inputs:
+      - s6
+      - line: "180 ml de crème liquide"
+    technique: mijoter
+    duration: 5

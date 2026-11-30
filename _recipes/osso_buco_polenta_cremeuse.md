@@ -16,7 +16,7 @@ tags:
 - gourmand
 - mediterranee
 - veau
-- oignons
+- oignon
 - ail
 - thym
 - laurier
@@ -43,7 +43,7 @@ ingredients:
 - 15 cl de vin blanc sec
 - 2 c. à soupe d'huile
 - Sel et poivre
-- Pour la polenta&nbsp;: 1,3 L d'eau, 300 g de polenta instantanée, 15 cl de crème liquide, 50 g de parmesan, sel et poivre
+- "Pour la polenta&nbsp;: 1,3 L d'eau, 300 g de polenta instantanée, 15 cl de crème liquide, 50 g de parmesan, sel et poivre"
 - Ingrédients supplémentaires pour la *Gremolata* — voir composant
 
 components:

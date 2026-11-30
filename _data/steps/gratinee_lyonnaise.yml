@@ -1,0 +1,100 @@
+# Steps for _recipes/gratinee_lyonnaise.md — schema: scripts/validate_steps.py
+source_hash: 2f7e4abe6854
+steps:
+  - id: s1
+    label: "émincer finement"
+    inputs:
+      - line: "600g d'oignons paille"
+    technique: emincer
+    duration: 6
+  - id: s2
+    label: "faire sauter, roussir"
+    detail: "bien colorer sans brûler"
+    inputs:
+      - s1
+      - line: "150g de beurre"
+    technique: sauter
+    duration: 10
+  - id: s3
+    label: "saupoudrer de farine"
+    detail: "cuire comme un roux"
+    inputs:
+      - s2
+      - line: "2 cuillères à soupe de farine"
+    technique: saupoudrer
+    duration: 3
+  - id: s4
+    label: "mettre dans 2,5 l d'eau"
+    detail: "en marmite"
+    inputs: [s3]
+    technique: ajouter
+    duration: 2
+  - id: s5
+    label: "saler, poivrer, bouquet garni"
+    inputs:
+      - s4
+      - line: "Sel"
+      - line: "Poivre du moulin"
+      - line: "1 petit bouquet garni"
+    technique: assaisonner
+    duration: 2
+  - id: s6
+    label: "cuire à petit feu"
+    detail: "30 min environ"
+    inputs: [s5]
+    technique: mijoter
+    duration: 30
+  - id: s7
+    label: "retirer le bouquet, passer"
+    detail: "tamis ou passe-légumes"
+    inputs: [s6]
+    technique: tamiser
+    duration: 5
+  - id: s8
+    label: "couper en lamelles, sécher"
+    detail: "fines lamelles, légèrement séchées"
+    inputs:
+      - line: "200g de pain (flûte)"
+    technique: couper
+    duration: 5
+  - id: s9
+    label: "alterner pain et gruyère"
+    detail: "dans une soupière allant au four"
+    inputs:
+      - s8
+      - { line: "250g de gruyère râpé", part: moitié }
+    technique: assembler
+    duration: 5
+  - id: s10
+    label: "verser le bouillon dessus"
+    detail: "après rectification de l'assaisonnement"
+    inputs: [s7, s9]
+    technique: verser
+    duration: 2
+  - id: s11
+    label: "masquer de gruyère"
+    inputs:
+      - s10
+      - { line: "250g de gruyère râpé", part: reste }
+    technique: saupoudrer
+    duration: 2
+  - id: s12
+    label: "gratiner"
+    detail: "four chaud, gruyère fondu et doré"
+    inputs: [s11]
+    technique: gratiner
+    duration: 15
+  - id: s13
+    label: "diluer jaunes et madère"
+    detail: "dans un bol"
+    inputs:
+      - line: "4 jaunes d'œufs"
+      - line: "1 petit verre de vieux madère"
+    technique: melanger
+    duration: 2
+  - id: s14
+    label: "verser, lier en remuant"
+    detail: "à la louche, pour servir"
+    inputs: [s12, s13]
+    technique: servir
+    duration: 2

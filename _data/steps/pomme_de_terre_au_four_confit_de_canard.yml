@@ -1,0 +1,68 @@
+# Steps for _recipes/pomme_de_terre_au_four_confit_de_canard.md — schema: scripts/validate_steps.py
+source_hash: de2695da3093
+steps:
+  - id: s0
+    label: "Préchauffer le four"
+    detail: "200 °C"
+    before: true
+    technique: prechauffer
+    duration: 15
+  - id: s1
+    label: "laver, sécher, piquer"
+    detail: "sur plaque avec papier sulfurisé"
+    inputs:
+      - line: "8 pommes de terre moyennes"
+    technique: laver
+    duration: 5
+  - id: s2
+    label: "enfourner"
+    detail: "1 h environ, bien tendres"
+    inputs: [s1]
+    technique: rotir
+    duration: 60
+  - id: s3
+    label: "réchauffer le confit"
+    detail: "à feu doux"
+    inputs:
+      - line: "4 cuisses de confit de canard"
+    technique: chauffer
+    duration: 10
+  - id: s4
+    label: "effilocher, faire colorer"
+    detail: "dans la graisse de canard"
+    inputs:
+      - s3
+      - { line: "Sel et poivre", part: poivre }
+    technique: dorer
+    duration: 8
+  - id: s5
+    label: "fendre, écraser la chair"
+    detail: "sans couper complètement"
+    inputs: [s2]
+    technique: ecraser
+    duration: 5
+  - id: s6
+    label: "garnir de confit"
+    inputs: [s5, s4]
+    technique: assembler
+    duration: 3
+  - id: s7
+    label: "assaisonner la roquette"
+    inputs:
+      - line: "80 g de roquette"
+      - line: "2 c. à soupe d'huile d'olive"
+      - { line: "Sel et poivre", part: sel }
+    technique: assaisonner
+    duration: 3
+  - id: s8
+    label: "ciseler"
+    inputs:
+      - line: "Quelques brins de persil frisé"
+    technique: ciseler
+    duration: 2
+  - id: s9
+    label: "parsemer de persil, servir"
+    detail: "avec la roquette"
+    inputs: [s6, s8, s7]
+    technique: servir
+    duration: 3

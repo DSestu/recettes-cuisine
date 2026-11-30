@@ -1,0 +1,88 @@
+# Steps for _recipes/soupe_savoyarde.md — schema: scripts/validate_steps.py
+source_hash: "df125c9e2731"
+steps:
+  - id: s1
+    label: "couper en dés menus"
+    detail: "lard sans couenne"
+    inputs:
+      - line: "50g de lard gras"
+    technique: couper
+    duration: 3
+  - id: s2
+    label: "faire fondre le lard"
+    inputs: [s1]
+    technique: fondre
+    duration: 3
+  - id: s3
+    label: "tailler en julienne"
+    detail: "poireaux, oignon, céleri"
+    inputs:
+      - line: "4 poireaux"
+      - line: "1 oignon"
+      - line: "1 branche de céleri"
+    technique: emincer
+    duration: 6
+  - id: s4
+    label: "couper en minces lames"
+    inputs:
+      - line: "2 pommes de terre moyennes"
+    technique: couper
+    duration: 3
+  - id: s5
+    label: "ajouter les légumes au lard"
+    inputs: [s2, s3, s4]
+    technique: ajouter
+    duration: 2
+  - id: s6
+    label: "étuver en remuant"
+    detail: "15 min"
+    inputs: [s5]
+    technique: cuire
+    duration: 15
+  - id: s7
+    label: "mouiller, saler légèrement"
+    inputs:
+      - s6
+      - line: "1 litre d'eau"
+      - line: "Sel"
+    technique: verser
+    duration: 2
+  - id: s8
+    label: "cuire"
+    detail: "35 min"
+    inputs: [s7]
+    technique: mijoter
+    duration: 35
+  - id: s9
+    label: "ajouter le lait, ébullition"
+    inputs:
+      - s8
+      - line: "0.5 litre de lait"
+    technique: bouillir
+    duration: 5
+  - id: s10
+    label: "diviser en petites tranches"
+    inputs:
+      - line: "100g de pain"
+    technique: couper
+    duration: 2
+  - id: s11
+    label: "saupoudrer de fromage râpé"
+    detail: "sur plaque à pâtisserie"
+    inputs:
+      - s10
+      - line: "Gruyère ou parmesan râpé"
+    technique: saupoudrer
+    duration: 1
+  - id: s12
+    label: "faire gratiner"
+    detail: "four chaud"
+    inputs: [s11]
+    technique: gratiner
+    duration: 5
+  - id: s13
+    label: "verser la soupe sur le pain"
+    detail: "pain en soupière, soupe bouillante"
+    inputs: [s9, s12]
+    technique: servir
+    duration: 2

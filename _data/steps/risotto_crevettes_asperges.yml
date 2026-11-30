@@ -1,0 +1,74 @@
+# Steps for _recipes/risotto_crevettes_asperges.md — schema: scripts/validate_steps.py
+source_hash: 181f556e2e8f
+steps:
+  - id: s1
+    label: "décortiquer, hacher"
+    detail: "filament noir ôté"
+    inputs:
+      - line: "500 g de grosses crevettes crues"
+    technique: eplucher
+    duration: 10
+  - id: s2
+    label: "porter à ébullition, frémir"
+    detail: "à couvert"
+    inputs:
+      - line: "750 ml de bouillon de poulet"
+      - line: "750 ml d'eau"
+    technique: chauffer
+    duration: 10
+  - id: s3
+    label: "faire revenir l'oignon"
+    inputs:
+      - line: "15 g de beurre"
+      - line: "1 c. à s. d'huile d'olive"
+      - line: "1 petit oignon jaune (80 g) finement haché"
+    technique: revenir
+    duration: 5
+  - id: s4
+    label: "enrober le riz"
+    inputs:
+      - s3
+      - line: "400 g de riz arborio"
+    technique: incorporer
+    duration: 2
+  - id: s5
+    label: "verser le xérès, évaporer"
+    inputs:
+      - s4
+      - line: "125 ml de xérès sec"
+    technique: deglacer
+    duration: 3
+  - id: s6
+    label: "ajouter le bouillon peu à peu"
+    detail: "35 min env., en remuant"
+    inputs: [s5, s2]
+    technique: cuire
+    active: true
+    duration: 35
+  - id: s7
+    label: "cuire les asperges"
+    detail: "eau ou vapeur, puis égoutter"
+    inputs:
+      - line: "500 g d'asperges grossièrement hachées"
+      - line: "15 g de beurre supplémentaire"
+      - line: "2 c. à c. d'huile d'olive supplémentaire"
+      - line: "2 gousses d'ail écrasées"
+    technique: cuire-vapeur
+    duration: 10
+  - id: s8
+    label: "ajouter asperges et crevettes"
+    detail: "avec le parmesan, jusqu'à fondu"
+    inputs:
+      - s6
+      - s7
+      - s1
+      - line: "25 g de parmesan grossièrement râpé"
+    technique: ajouter
+    duration: 3
+  - id: s9
+    label: "ajouter le basilic"
+    inputs:
+      - s8
+      - line: "1 poignée de basilic grossièrement haché"
+    technique: ajouter
+    duration: 1

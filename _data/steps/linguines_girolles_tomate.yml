@@ -1,0 +1,73 @@
+# Steps for _recipes/linguines_girolles_tomate.md — schema: scripts/validate_steps.py
+source_hash: 77f9590c6393
+steps:
+  - id: s1
+    label: "écraser l'ail, couper l'oignon"
+    inputs:
+      - line: "1 gousse d'ail"
+      - line: "1 oignon jaune"
+    technique: couper
+    duration: 4
+  - id: s2
+    label: "faire colorer dans l'huile"
+    inputs:
+      - line: "1 c. à soupe d'huile d'olive"
+      - s1
+    technique: revenir
+    duration: 5
+  - id: s3
+    label: "ajouter les girolles, dorer"
+    inputs:
+      - s2
+      - line: "300 g de girolles"
+    technique: dorer
+    duration: 5
+  - id: s4
+    label: "ajouter les tomates, mijoter"
+    detail: "15 min à couvert, feu réduit"
+    inputs:
+      - s3
+      - line: "400 g de tomates concassées"
+      - line: "Sel et poivre"
+    technique: mijoter
+    duration: 15
+  - id: s5
+    label: "cuire les lentilles"
+    detail: "20 min, départ eau froide"
+    inputs:
+      - line: "250 g de lentilles vertes"
+      - line: "1 bouquet garni"
+    technique: cuire
+    duration: 20
+  - id: s6
+    label: "égoutter, ajouter à la sauce"
+    inputs: [s4, s5]
+    technique: egoutter
+    duration: 2
+  - id: s7
+    label: "cuire les pâtes"
+    detail: "grand volume d'eau salée"
+    inputs:
+      - line: "300 g de linguines"
+    technique: bouillir
+    duration: 10
+  - id: s8
+    label: "mélanger pâtes et sauce"
+    inputs: [s6, s7]
+    technique: melanger
+    duration: 2
+  - id: s9
+    label: "ciseler le persil"
+    inputs:
+      - line: "1 bouquet de persil"
+    technique: ciseler
+    duration: 2
+  - id: s10
+    label: "servir, parsemer"
+    detail: "emmental râpé et persil"
+    inputs:
+      - s8
+      - line: "70 g d'emmental râpé"
+      - s9
+    technique: servir
+    duration: 3

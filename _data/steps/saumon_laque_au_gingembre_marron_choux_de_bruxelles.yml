@@ -1,0 +1,75 @@
+# Steps for _recipes/saumon_laque_au_gingembre_marron_choux_de_bruxelles.md — schema: scripts/validate_steps.py
+source_hash: 70b3640884c4
+steps:
+  - id: s0
+    label: "Préchauffer le four"
+    detail: "200 °C"
+    before: true
+    technique: prechauffer
+    duration: 15
+  - id: s1
+    label: "rincer, éponger les pavés"
+    inputs:
+      - line: "4 pavés de saumon"
+    technique: laver
+    duration: 3
+  - id: s2
+    label: "napper de marinade, reposer"
+    detail: "1 h au frais, retourner à mi-temps"
+    inputs: [s1]
+    technique: mariner
+    duration: 60
+  - id: s3
+    label: "cuire au four, puis gril"
+    detail: "12 min, puis quelques min de gril"
+    inputs: [s2]
+    technique: cuire-four
+    duration: 15
+  - id: s4
+    label: "éplucher, émincer"
+    inputs:
+      - line: "1 oignon"
+    technique: emincer
+    duration: 3
+  - id: s5
+    label: "nettoyer, couper en deux"
+    inputs:
+      - line: "500 g de choux de Bruxelles"
+    technique: couper
+    duration: 5
+  - id: s6
+    label: "faire suer l'oignon"
+    inputs:
+      - s4
+      - line: "2 c. à soupe d'huile d'olive"
+    technique: revenir
+    duration: 5
+  - id: s7
+    label: "ajouter choux et marrons"
+    inputs:
+      - s6
+      - s5
+      - line: "400 g de marrons cuits en bocal"
+    technique: sauter
+    duration: 5
+  - id: s8
+    label: "arroser de miel et de soja"
+    detail: "poivrer, 8 min à feu moyen"
+    inputs:
+      - s7
+      - line: "Miel liquide"
+      - line: "Sauce soja"
+      - line: "Poivre"
+    technique: sauter
+    duration: 8
+  - id: s9
+    label: "ciseler le basilic thaï"
+    inputs:
+      - line: "1/2 botte de basilic thaï"
+    technique: ciseler
+    duration: 2
+  - id: s10
+    label: "parsemer de basilic, servir"
+    inputs: [s3, s8, s9]
+    technique: servir
+    duration: 2

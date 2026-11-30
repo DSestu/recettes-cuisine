@@ -1,0 +1,74 @@
+# Steps for _recipes/canard_laque.md — schema: scripts/validate_steps.py
+source_hash: 3abd700eff15
+steps:
+  - id: s0
+    label: "Préchauffer le four"
+    detail: "240 °C"
+    before: true
+    technique: prechauffer
+    duration: 15
+  - id: s1
+    label: "nettoyer, ébouillanter"
+    detail: "30 s, puis essuyer"
+    inputs:
+      - line: "1 canard de 2 kg"
+    technique: blanchir
+    duration: 10
+  - id: s2
+    label: "mélanger la marinade"
+    inputs:
+      - line: "80 ml d'eau"
+      - line: "1 c. à s. de mélasse"
+      - line: "1 c. à c. de vinaigre de riz"
+      - line: "1 c. à s. de xérès sec"
+      - line: "1 c. à c. de cinq-épices"
+    technique: melanger
+    duration: 3
+  - id: s3
+    label: "badigeonner, garnir la cavité"
+    detail: "gingembre, badiane"
+    inputs:
+      - s1
+      - s2
+      - line: "4 cm de gingembre frais coupé en lamelles épaisses"
+      - line: "2 étoiles de badiane"
+    technique: napper
+    duration: 5
+  - id: s4
+    label: "rôtir poitrine vers le bas"
+    detail: "10 min à 240 °C"
+    inputs: [s3]
+    technique: rotir
+    duration: 10
+  - id: s5
+    label: "rôtir en arrosant"
+    detail: "30 min à 180 °C"
+    inputs: [s4]
+    technique: rotir
+    duration: 30
+  - id: s6
+    label: "croustiller la peau"
+    detail: "10 min à 240 °C"
+    inputs: [s5]
+    technique: rotir
+    duration: 10
+  - id: s7
+    label: "ôter la peau, trancher"
+    inputs: [s6]
+    technique: couper
+    duration: 5
+  - id: s8
+    label: "épépiner, couper en bâtonnets"
+    inputs:
+      - line: "1 petit concombre"
+    technique: couper
+    duration: 5
+  - id: s9
+    label: "servir avec crêpes, sauce"
+    inputs:
+      - s7
+      - s8
+      - line: "5 oignons nouveaux coupés en lamelles de 5 cm"
+      - line: "20 crêpes chinoises pour canard laqué"
+    technique: servir
+    duration: 3

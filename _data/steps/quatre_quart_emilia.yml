@@ -1,0 +1,45 @@
+# Steps for _recipes/quatre_quart_emilia.md — schema: scripts/validate_steps.py
+source_hash: 1031cf2876fa
+steps:
+  - id: s1
+    label: "mélanger jaunes, sucre, huile"
+    inputs:
+      - { line: "4 œufs", part: jaunes }
+      - line: "150 g de sucre"
+      - line: "8 cuillères à soupe d'huile"
+    technique: melanger
+    duration: 3
+  - id: s2
+    label: "ajouter la farine tamisée"
+    inputs:
+      - s1
+      - line: "200 g de farine"
+    technique: tamiser
+    duration: 3
+  - id: s3
+    label: "ajouter vanille, levure, sel"
+    inputs:
+      - s2
+      - line: "2 sachets de sucre vanillé"
+      - line: "1/2 sachet de levure chimique"
+      - line: "1 pincée de sel"
+    technique: incorporer
+    duration: 2
+  - id: s4
+    label: "monter en neige ferme"
+    inputs:
+      - { line: "4 œufs", part: blancs }
+    technique: monter
+    duration: 5
+  - id: s5
+    label: "incorporer délicatement"
+    detail: "ajouter les fruits au choix"
+    inputs: [s3, s4]
+    technique: incorporer
+    duration: 3
+  - id: s6
+    label: "cuire au four"
+    detail: "30-40 min à 180 °C"
+    inputs: [s5]
+    technique: cuire-four
+    duration: 40

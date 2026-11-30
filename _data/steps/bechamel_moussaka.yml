@@ -1,0 +1,26 @@
+# Steps for _components/bechamel_moussaka.md — schema: scripts/validate_steps.py
+source_hash: ea9985634bc3
+steps:
+  - id: s1
+    label: "faire fondre le beurre"
+    inputs:
+      - line: "75 g de beurre"
+    technique: fondre
+    duration: 3
+  - id: s2
+    label: "ajouter la farine, cuire"
+    detail: "jusqu'à bulles"
+    inputs:
+      - s1
+      - line: "50 g de farine"
+    technique: cuire
+    active: true
+    duration: 3
+  - id: s3
+    label: "incorporer le lait"
+    detail: "jusqu'à ébullition et épaississement"
+    inputs:
+      - s2
+      - line: "500 ml de lait"
+    technique: incorporer
+    duration: 8

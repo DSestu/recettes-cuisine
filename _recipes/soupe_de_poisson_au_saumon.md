@@ -15,7 +15,7 @@ tags:
 - saumon
 - poireaux
 - carottes
-- pomme de terre
+- pommes de terre
 - citron
 - creme
 - bouillon

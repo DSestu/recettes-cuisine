@@ -1,0 +1,41 @@
+# Steps for _recipes/ailes_de_poulet_marinees.md — schema: scripts/validate_steps.py
+source_hash: 036fb5ac92e6
+steps:
+  - id: s1
+    label: "désosser, façonner les ailes"
+    detail: "en baguettes de tambour"
+    inputs:
+      - line: "12 ailes de poulet (1,5 kg)"
+    technique: couper
+    duration: 25
+  - id: s2
+    label: "mélanger avec la marinade"
+    inputs:
+      - s1
+      - line: "60 ml de sauce soja"
+      - line: "2 gousses d'ail écrasées"
+      - line: "2 c. à c. de gingembre frais râpé"
+      - line: "1 c. à s. de sucre brun"
+      - line: "1 c. à s. de xérès"
+      - line: "1 c. à s. d'huile d'arachide"
+      - line: "2 c. à s. de miel"
+    technique: melanger
+    duration: 5
+  - id: s3
+    label: "mariner au réfrigérateur"
+    detail: "3 h min."
+    inputs: [s2]
+    technique: mariner
+    duration: 180
+  - id: s4
+    label: "cuire à couvert"
+    detail: "10 min, sans égoutter"
+    inputs: [s3]
+    technique: cuire
+    duration: 10
+  - id: s5
+    label: "cuire à découvert, dorer"
+    detail: "5 min en remuant"
+    inputs: [s4]
+    technique: dorer
+    duration: 5

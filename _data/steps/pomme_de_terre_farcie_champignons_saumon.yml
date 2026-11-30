@@ -1,0 +1,99 @@
+# Steps for _recipes/pomme_de_terre_farcie_champignons_saumon.md — schema: scripts/validate_steps.py
+source_hash: fc0e75c32eed
+steps:
+  - id: s0
+    label: "Préchauffer le four"
+    detail: "200 °C"
+    before: true
+    technique: prechauffer
+    duration: 10
+  - id: s1
+    label: "laver, piquer à la fourchette"
+    inputs:
+      - line: "4 grosses pommes de terre"
+    technique: laver
+    duration: 3
+  - id: s2
+    label: "enfourner"
+    detail: "1 h, plaque et papier sulfurisé"
+    inputs: [s1]
+    technique: rotir
+    duration: 60
+  - id: s3
+    label: "nettoyer, couper grossièrement"
+    inputs:
+      - line: "300 g de champignons de Paris"
+    technique: couper
+    duration: 3
+  - id: s4
+    label: "éplucher, émincer"
+    inputs:
+      - line: "1 oignon"
+    technique: emincer
+    duration: 2
+  - id: s5
+    label: "tailler en fines lamelles"
+    inputs:
+      - line: "150 g de saumon fumé"
+    technique: couper
+    duration: 3
+  - id: s6
+    label: "faire revenir à feu vif"
+    detail: "quelques minutes, saler, poivrer"
+    inputs:
+      - s4
+      - s3
+      - line: "1 c. à soupe d'huile d'olive"
+      - line: "Sel et poivre"
+    technique: revenir
+    duration: 5
+  - id: s7
+    label: "refroidir, ajouter le saumon"
+    inputs: [s6, s5]
+    technique: refroidir
+    duration: 5
+  - id: s8
+    label: "couper en 2, prélever la chair"
+    detail: "garder une bordure"
+    inputs: [s2]
+    technique: couper
+    duration: 5
+  - id: s9
+    label: "écraser la chair"
+    detail: "crème, ciboulette et parmesan"
+    inputs:
+      - s8
+      - line: "15 cl de crème fraîche épaisse"
+      - { line: "Quelques brins de ciboulette", part: moitié }
+      - { line: "100 g de parmesan râpé", qty: "50 g" }
+    technique: ecraser
+    duration: 3
+  - id: s10
+    label: "garnir les coques"
+    inputs: [s9]
+    technique: assembler
+    duration: 3
+  - id: s11
+    label: "répartir la poêlée, parmesan"
+    inputs:
+      - s10
+      - s7
+      - { line: "100 g de parmesan râpé", qty: "50 g" }
+    technique: assembler
+    duration: 2
+  - id: s12
+    label: "enfourner jusqu'à coloration"
+    detail: "15 min"
+    inputs: [s11]
+    technique: gratiner
+    duration: 15
+  - id: s13
+    label: "décorer, servir"
+    detail: "aneth, ciboulette, baies roses"
+    inputs:
+      - s12
+      - line: "Quelques brins d'aneth"
+      - { line: "Quelques brins de ciboulette", part: reste }
+      - line: "1 c. à café de baies roses"
+    technique: servir
+    duration: 2

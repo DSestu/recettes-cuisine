@@ -1,0 +1,38 @@
+# Steps for _recipes/salade_de_sashimi_au_thon_sauce_au_miso.md — schema: scripts/validate_steps.py
+source_hash: dd27347af251
+steps:
+  - id: s1
+    label: "couper en dés"
+    detail: "2 cm"
+    inputs:
+      - line: "350 g de thon cru très frais"
+    technique: couper
+    duration: 5
+  - id: s2
+    label: "mariner au vinaigre"
+    detail: "15 min"
+    inputs:
+      - s1
+      - line: "2 c. à s. de vinaigre de riz pour sushis"
+    technique: mariner
+    duration: 15
+  - id: s3
+    label: "égoutter, essuyer"
+    detail: "papier absorbant"
+    inputs: [s2]
+    technique: egoutter
+    duration: 3
+  - id: s4
+    label: "mélanger à la sauce au miso"
+    detail: "délicatement"
+    inputs: [s3]
+    technique: melanger
+    duration: 2
+  - id: s5
+    label: "répartir, parsemer de ciboules"
+    detail: "wasabi ou moutarde japonaise en option"
+    inputs:
+      - s4
+      - line: "4 ciboules (le vert seulement) hachées"
+    technique: dresser
+    duration: 3

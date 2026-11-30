@@ -1,0 +1,62 @@
+# Steps for _recipes/curry_vert_de_porc_ail_marine.md — schema: scripts/validate_steps.py
+source_hash: 427c7cff61ee
+steps:
+  - id: s1
+    label: "mixer en pâte"
+    detail: "avec la moitié du kaffir"
+    inputs:
+      - line: "7 cm de gingembre frais, haché"
+      - line: "3 gousses d'ail en quartiers"
+      - line: "1 oignon jaune haché"
+      - line: "1 c. à c. de curcuma moulu"
+      - line: "2 c. à s. de pâte de curry verte"
+      - { line: "10 feuilles de citron kaffir ciselées", part: moitié }
+    technique: mixer
+    duration: 5
+  - id: s2
+    label: "mariner le porc"
+    detail: "30 min au réfrigérateur"
+    inputs:
+      - s1
+      - line: "750 g de filet de porc en cubes"
+    technique: mariner
+    duration: 30
+  - id: s3
+    label: "faire revenir"
+    detail: "viande avec sa marinade"
+    inputs:
+      - line: "60 ml d'huile d'arachide"
+      - s2
+    technique: revenir
+    duration: 8
+  - id: s4
+    label: "mélanger tamarin, eau, poisson"
+    inputs:
+      - line: "1 c. à s. de concentré de tamarin"
+      - line: "250 ml d'eau bouillante"
+      - line: "2 c. à s. de sauce de poisson"
+    technique: melanger
+    duration: 2
+  - id: s5
+    label: "verser, cuire sans couvrir"
+    detail: "10 min"
+    inputs: [s3, s4]
+    technique: cuire
+    duration: 10
+  - id: s6
+    label: "ajouter ail mariné, sucre"
+    detail: "frémir 5 min, sauce épaissie"
+    inputs:
+      - s5
+      - line: "2 bulbes d'ail mariné égouttés et grossièrement hachés"
+      - line: "2 c. à c. de sucre de palme râpé ou sucre roux"
+    technique: mijoter
+    duration: 5
+  - id: s7
+    label: "saupoudrer de kaffir, servir"
+    detail: "avec du riz jasmin"
+    inputs:
+      - s6
+      - { line: "10 feuilles de citron kaffir ciselées", part: reste }
+    technique: servir
+    duration: 2

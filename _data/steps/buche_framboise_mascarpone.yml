@@ -1,0 +1,108 @@
+# Steps for _recipes/buche_framboise_mascarpone.md — schema: scripts/validate_steps.py
+source_hash: e2063c7e5674
+steps:
+  - id: s0
+    label: "Préchauffer le four"
+    detail: "200 °C"
+    before: true
+    technique: prechauffer
+    duration: 15
+  - id: s1
+    label: "fouetter jusqu'à blanchiment"
+    inputs:
+      - { line: "4 œufs", part: jaunes }
+      - { line: "110 g de sucre" }
+      - { line: "2 sachets de sucre vanillé" }
+    technique: fouetter
+    duration: 4
+  - id: s2
+    label: "ajouter farine et levure"
+    detail: "tamisées"
+    inputs:
+      - s1
+      - line: "140 g de farine"
+      - line: "6 g de levure chimique"
+    technique: ajouter
+    duration: 3
+  - id: s3
+    label: "monter en neige ferme"
+    inputs:
+      - { line: "4 œufs", part: blancs }
+    technique: monter
+    duration: 5
+  - id: s4
+    label: "incorporer les blancs"
+    inputs: [s2, s3]
+    technique: incorporer
+    duration: 2
+  - id: s5
+    label: "étaler sur la plaque"
+    detail: "papier sulfurisé"
+    inputs: [s4]
+    technique: etaler
+    duration: 3
+  - id: s6
+    label: "cuire"
+    detail: "10 min, 200 °C"
+    inputs: [s5]
+    technique: cuire-four
+    duration: 10
+  - id: s7
+    label: "mixer en coulis"
+    detail: "garder des framboises entières"
+    inputs:
+      - { line: "framboises fraîches ou surgelées", part: coulis }
+    technique: mixer
+    duration: 3
+  - id: s8
+    label: "mélanger en crème lisse"
+    inputs:
+      - line: "225 g de mascarpone"
+      - { line: "77 g de sucre glace", qty: "50 g" }
+      - { line: "vanille liquide" }
+    technique: melanger
+    duration: 4
+  - id: s9
+    label: "diluer le sirop de rhum"
+    detail: "3 fois son volume d'eau"
+    inputs:
+      - line: "sirop de rhum"
+    technique: melanger
+    duration: 2
+  - id: s10
+    label: "démouler, badigeonner"
+    detail: "sur torchon humide"
+    inputs: [s6, s9]
+    technique: assembler
+    duration: 4
+  - id: s11
+    label: "étaler crème et framboises"
+    inputs:
+      - s10
+      - s8
+      - s7
+      - { line: "framboises fraîches ou surgelées", part: entières }
+    technique: assembler
+    duration: 5
+  - id: s12
+    label: "rouler en bûche"
+    inputs: [s11]
+    technique: faconner
+    duration: 4
+  - id: s13
+    label: "réserver au frais"
+    inputs: [s12]
+    technique: refrigerer
+    duration: 60
+  - id: s14
+    label: "préparer le glaçage vanille"
+    inputs:
+      - { line: "77 g de sucre glace", qty: "27 g" }
+      - { line: "7 ml d'extrait de vanille" }
+    technique: melanger
+    duration: 3
+  - id: s15
+    label: "napper, servir"
+    inputs: [s13, s14]
+    technique: napper
+    duration: 3

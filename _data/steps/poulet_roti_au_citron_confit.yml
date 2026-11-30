@@ -1,0 +1,85 @@
+# Steps for _recipes/poulet_roti_au_citron_confit.md — schema: scripts/validate_steps.py
+source_hash: 0cf8b22f5e6f
+steps:
+  - id: s0
+    label: "Préchauffer le four"
+    detail: "180 °C"
+    before: true
+    technique: prechauffer
+    duration: 15
+  - id: s1
+    label: "mélanger la marinade"
+    detail: "avec la moitié de l'huile"
+    inputs:
+      - line: "60 g de zeste de citron confit finement haché"
+      - line: "6 gousses d'ail écrasées"
+      - line: "1 1/2 c. à c. de gingembre moulu"
+      - line: "1 c. à c. de cumin moulu"
+      - line: "1 c. à c. de paprika doux"
+      - line: "1 c. à c. de piment séché"
+      - line: "1/2 c. à c. de curcuma moulu"
+      - { line: "2 c. à s. d'huile d'olive", part: moitié }
+      - line: "2,5 kg de cuisses de poulet désossées"
+    technique: melanger
+    duration: 5
+  - id: s2
+    label: "couvrir, laisser mariner"
+    detail: "3 h ou une nuit au frais"
+    inputs: [s1]
+    technique: mariner
+    duration: 180
+  - id: s3
+    label: "mélanger safran et eau"
+    inputs:
+      - line: "1/4 de c. à c. de filaments de safran"
+      - line: "250 ml d'eau bouillante"
+    technique: melanger
+    duration: 2
+  - id: s4
+    label: "dorer le poulet par lots"
+    detail: "doré des 2 côtés"
+    inputs:
+      - s2
+      - { line: "2 c. à s. d'huile d'olive", part: reste }
+    technique: dorer
+    duration: 15
+  - id: s5
+    label: "faire dorer les oignons"
+    detail: "5 min dans la même poêle"
+    inputs:
+      - line: "4 oignons (600 g) émincés"
+    technique: dorer
+    duration: 5
+  - id: s6
+    label: "ajouter l'eau au safran"
+    detail: "porter à ébullition"
+    inputs: [s5, s3]
+    technique: bouillir
+    duration: 5
+  - id: s7
+    label: "verser en plat, poser poulet"
+    inputs: [s6, s4]
+    technique: assembler
+    duration: 3
+  - id: s8
+    label: "enfourner"
+    detail: "20 min"
+    inputs: [s7]
+    technique: cuire-four
+    duration: 20
+  - id: s9
+    label: "ajouter zeste et olives, rôtir"
+    detail: "25 min, jusqu'à cuisson"
+    inputs:
+      - s8
+      - line: "4 larges bandes de zeste de citron confit supplémentaires"
+      - line: "155 g d'olives vertes égouttées"
+    technique: rotir
+    duration: 25
+  - id: s10
+    label: "parsemer de coriandre, servir"
+    inputs:
+      - s9
+      - line: "1 grosse botte de coriandre effeuillée"
+    technique: servir
+    duration: 2

@@ -1,0 +1,95 @@
+# Steps for _recipes/blanquette_de_veau.md — schema: scripts/validate_steps.py
+source_hash: 6e1cbdf9a289
+steps:
+  - id: s1
+    label: "peler, ciseler"
+    inputs:
+      - line: "1 oignon"
+    technique: ciseler
+    duration: 3
+  - id: s2
+    label: "effiler, émincer"
+    inputs:
+      - line: "1 branche de céleri"
+    technique: emincer
+    duration: 3
+  - id: s3
+    label: "éplucher, couper en morceaux"
+    inputs:
+      - line: "2 carottes"
+    technique: couper
+    duration: 5
+  - id: s4
+    label: "cuire à petits frémissements"
+    detail: "1 h, couvert d'eau, écumer"
+    inputs:
+      - line: "1,2 kg de morceaux de veau"
+      - s1
+      - s2
+      - s3
+      - line: "3 clous de girofle"
+      - line: "1 feuille de laurier"
+      - { line: "Sel et poivre", part: sel }
+    technique: mijoter
+    duration: 65
+  - id: s5
+    label: "filtrer le bouillon"
+    inputs: [s4]
+    technique: egoutter
+    duration: 3
+  - id: s6
+    label: "préparer un roux blanc"
+    inputs:
+      - { line: "85 g de beurre mou", qty: "70 g" }
+      - line: "70 g de farine"
+    technique: melanger
+    duration: 3
+  - id: s7
+    label: "verser le bouillon, épaissir"
+    detail: "porter à ébullition en remuant"
+    inputs: [s5, s6]
+    technique: bouillir
+    active: true
+    duration: 5
+  - id: s8
+    label: "ajouter la crème, cuire"
+    detail: "jusqu'à sauce crémeuse"
+    inputs:
+      - s7
+      - line: "20 cl de crème entière épaisse"
+    technique: cuire
+    duration: 10
+  - id: s9
+    label: "remettre viande et légumes"
+    inputs: [s8]
+    technique: melanger
+    duration: 2
+  - id: s10
+    label: "couper en 2"
+    inputs:
+      - line: "250 g de champignons de Paris"
+    technique: couper
+    duration: 3
+  - id: s11
+    label: "porter à ébullition"
+    detail: "+ 1 c. à s. d'eau"
+    inputs:
+      - { line: "85 g de beurre mou", qty: "15 g" }
+      - line: "½ citron (jus)"
+    technique: bouillir
+    duration: 3
+  - id: s12
+    label: "cuire les champignons"
+    detail: "5 à 10 min, feu moyen"
+    inputs: [s10, s11]
+    technique: cuire
+    duration: 10
+  - id: s13
+    label: "ajouter, poivrer, parsemer"
+    inputs:
+      - s9
+      - s12
+      - { line: "Sel et poivre", part: poivre }
+      - line: "1 c. à soupe de ciboulette ciselée (facultatif)"
+    technique: servir
+    duration: 2

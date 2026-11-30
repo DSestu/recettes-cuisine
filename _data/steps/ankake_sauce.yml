@@ -1,0 +1,42 @@
+# Steps for _components/ankake_sauce.md — schema: scripts/validate_steps.py
+source_hash: 618c3bac65b9
+steps:
+  - id: s1
+    label: "séparer dans la longueur"
+    detail: "à la main"
+    inputs:
+      - line: "10g de shimeji"
+    technique: separer
+    duration: 2
+  - id: s2
+    label: "râper"
+    inputs:
+      - line: "3g de gingembre"
+    technique: raper
+    duration: 2
+  - id: s3
+    label: "mélanger, porter à ébullition"
+    detail: "dashi, soja claire, mirin, saké"
+    inputs:
+      - line: "50ml de dashi"
+      - s2
+    technique: bouillir
+    duration: 3
+  - id: s4
+    label: "ajouter les shimeji"
+    inputs: [s3, s1]
+    technique: ajouter
+    duration: 1
+  - id: s5
+    label: "mijoter à couvert"
+    detail: "jusqu'à cuisson des shimeji"
+    inputs: [s4]
+    technique: mijoter
+    duration: 5
+  - id: s6
+    label: "lier, épaissir"
+    detail: "fécule + eau, en remuant"
+    inputs: [s5]
+    technique: cuire
+    active: true
+    duration: 3

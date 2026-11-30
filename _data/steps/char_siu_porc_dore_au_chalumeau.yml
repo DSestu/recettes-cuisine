@@ -1,0 +1,38 @@
+# Steps for _components/char_siu_porc_dore_au_chalumeau.md — schema: scripts/validate_steps.py
+source_hash: 760451d6138a
+steps:
+  - id: s1
+    label: "râper"
+    inputs:
+      - line: "2 g d'ail frais"
+    technique: raper
+    duration: 2
+  - id: s2
+    label: "mélanger dans le cuiseur"
+    inputs:
+      - s1
+      - line: "2 c. à s. de sucre"
+      - line: "2 c. à s. de saké"
+      - line: "2 c. à s. de sauce soja"
+      - line: "2,5 g de mayonnaise"
+    technique: melanger
+    duration: 3
+  - id: s3
+    label: "piquer, déposer côté gras"
+    detail: "couper en deux si gros"
+    inputs:
+      - s2
+      - line: "160 g de poitrine de porc en bloc"
+    technique: assembler
+    duration: 5
+  - id: s4
+    label: "cuire au cuiseur à riz"
+    detail: "retourner à mi-cuisson"
+    inputs: [s3]
+    technique: cuire
+    duration: 60
+  - id: s5
+    label: "dorer au chalumeau, couper"
+    inputs: [s4]
+    technique: griller
+    duration: 5

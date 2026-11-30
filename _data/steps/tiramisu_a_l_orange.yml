@@ -1,0 +1,94 @@
+# Steps for _recipes/tiramisu_a_l_orange.md — schema: scripts/validate_steps.py
+source_hash: "41404da3e46d"
+steps:
+  - id: s1
+    label: "laver, râper le zeste"
+    detail: "1 orange"
+    inputs:
+      - { line: "3 grosses oranges à jus bio", part: zeste }
+    technique: raper
+    duration: 3
+  - id: s2
+    label: "presser les 2 oranges"
+    inputs:
+      - { line: "3 grosses oranges à jus bio", part: jus }
+    technique: couper
+    duration: 4
+  - id: s3
+    label: "ajouter le Cointreau"
+    detail: "réserver"
+    inputs:
+      - s2
+      - line: "2 c. à soupe de Cointreau (facultatif)"
+    technique: ajouter
+    duration: 1
+  - id: s4
+    label: "monter les blancs en neige"
+    detail: "avec la pincée de sel"
+    inputs:
+      - { line: "2 gros œufs", part: blancs }
+      - line: "1 pincée de sel"
+    technique: monter
+    duration: 5
+  - id: s5
+    label: "ajouter le sucre glace"
+    detail: "battre jusqu'à fermeté"
+    inputs:
+      - s4
+      - line: "25 g de sucre glace"
+    technique: monter
+    duration: 3
+  - id: s6
+    label: "fouetter jusqu'à blanchiment"
+    detail: "jaunes, sucre, zeste, batteur"
+    inputs:
+      - { line: "2 gros œufs", part: jaunes }
+      - line: "70 g de sucre en poudre"
+      - s1
+    technique: fouetter
+    duration: 4
+  - id: s7
+    label: "ajouter le mascarpone"
+    detail: "fouetter au moins 2 min"
+    inputs:
+      - s6
+      - line: "500 g de mascarpone"
+    technique: fouetter
+    duration: 3
+  - id: s8
+    label: "incorporer les blancs"
+    detail: "délicatement, à la spatule"
+    inputs: [s7, s5]
+    technique: incorporer
+    duration: 2
+  - id: s9
+    label: "tremper, alterner les couches"
+    detail: "2 couches biscuits/crème, finir par la crème"
+    inputs:
+      - s3
+      - line: "25 à 30 biscuits à la cuillère"
+      - s8
+    technique: assembler
+    duration: 10
+  - id: s10
+    label: "réfrigérer"
+    detail: "24 h"
+    inputs: [s9]
+    technique: refrigerer
+    duration: 1440
+  - id: s11
+    label: "peler à vif, lever suprêmes"
+    detail: "recouper en petits morceaux"
+    inputs:
+      - { line: "3 grosses oranges à jus bio", part: suprêmes }
+    technique: couper
+    duration: 8
+  - id: s12
+    label: "cacao, orange, servir"
+    detail: "cacao à la passoire"
+    inputs:
+      - s10
+      - line: "1 c. à café de cacao"
+      - s11
+    technique: servir
+    duration: 3

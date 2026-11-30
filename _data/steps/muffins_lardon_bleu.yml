@@ -1,0 +1,73 @@
+# Steps for _recipes/muffins_lardon_bleu.md — schema: scripts/validate_steps.py
+source_hash: c8bff97e64dc
+steps:
+  - id: s0
+    label: "Préchauffer le four"
+    detail: "180 °C"
+    before: true
+    technique: prechauffer
+    duration: 10
+  - id: s1
+    label: "blanchir les lardons"
+    detail: "30 s à l'eau bouillante"
+    inputs:
+      - line: "100 g de lardons"
+    technique: blanchir
+    duration: 3
+  - id: s2
+    label: "égoutter, refroidir"
+    inputs: [s1]
+    technique: refroidir
+    duration: 5
+  - id: s3
+    label: "ciseler les aiguilles"
+    inputs:
+      - line: "1 branchette de romarin"
+    technique: ciseler
+    duration: 1
+  - id: s4
+    label: "couper en petits morceaux"
+    inputs:
+      - line: "100 g de fromage bleu"
+    technique: couper
+    duration: 2
+  - id: s5
+    label: "assembler farine et levure"
+    inputs:
+      - line: "180 g de farine"
+      - line: "1 sachet de levure chimique"
+    technique: melanger
+    duration: 1
+  - id: s6
+    label: "battre les œufs"
+    detail: "lait, beurre fondu, sel, poivre"
+    inputs:
+      - line: "3 œufs"
+      - line: "10 cl de lait"
+      - line: "50 g de beurre fondu"
+      - line: "Sel et poivre"
+    technique: fouetter
+    duration: 3
+  - id: s7
+    label: "incorporer aux œufs la farine"
+    detail: "jusqu'à consistance homogène"
+    inputs: [s5, s6]
+    technique: incorporer
+    duration: 2
+  - id: s8
+    label: "ajouter lardons, bleu, romarin"
+    inputs: [s7, s2, s4, s3]
+    technique: ajouter
+    duration: 2
+  - id: s9
+    label: "répartir dans les moules"
+    detail: "graissés, aux trois-quarts"
+    inputs: [s8]
+    technique: verser
+    duration: 3
+  - id: s10
+    label: "enfourner"
+    detail: "20 à 25 min"
+    inputs: [s9]
+    technique: cuire-four
+    duration: 20

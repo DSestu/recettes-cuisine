@@ -15,7 +15,7 @@ tags:
 - choux de bruxelles
 - pommes de terre
 - ail
-- oignons
+- oignon
 - champignons
 - chasseur
 - four

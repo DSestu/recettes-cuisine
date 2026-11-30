@@ -1,0 +1,97 @@
+# Steps for _recipes/pates_sauce_tomate.md — schema: scripts/validate_steps.py
+source_hash: 0d4222231b68
+steps:
+  - id: s0
+    label: "Faire chauffer la poêle"
+    before: true
+    technique: chauffer
+    duration: 5
+  - id: s00
+    label: "Chauffer l'eau des pâtes"
+    detail: "eau salée"
+    before: true
+    technique: bouillir
+    duration: 10
+  - id: s1
+    label: "couper très finement"
+    detail: "1 oignon et demi"
+    inputs:
+      - line: "1 gros oignon et demi"
+    technique: emincer
+    duration: 5
+  - id: s2
+    label: "caraméliser à couvert"
+    detail: "beurre et huile, saler"
+    inputs:
+      - s1
+      - line: "Beurre"
+      - line: "Huile d'olive"
+      - line: "Sel"
+    technique: carameliser
+    duration: 20
+  - id: s3
+    label: "hacher plus finement"
+    inputs:
+      - line: "350 g de boeuf haché"
+    technique: hacher
+    duration: 3
+  - id: s4
+    label: "ajouter le bœuf, mélanger"
+    detail: "poivrer, sauce huître"
+    inputs:
+      - s2
+      - s3
+      - line: "Poivre"
+    technique: incorporer
+    duration: 2
+  - id: s5
+    label: "cuire à couvert, évaporer"
+    detail: "puis sans couvercle"
+    inputs: [s4]
+    technique: cuire
+    active: true
+    duration: 10
+  - id: s6
+    label: "faire cuire les pâtes"
+    inputs:
+      - line: "300g de Pâtes"
+    technique: bouillir
+    duration: 10
+  - id: s7
+    label: "enrouler, ciseler"
+    inputs:
+      - line: "Basilic"
+    technique: ciseler
+    duration: 3
+  - id: s8
+    label: "ajouter jus de pâtes, réduire"
+    detail: "2 louches, fond de veau"
+    inputs:
+      - s5
+      - line: "Poudre de fond de veau"
+    technique: reduire
+    duration: 5
+  - id: s9
+    label: "ajouter coulis, basilic"
+    detail: "et sucre selon l'acidité"
+    inputs:
+      - s8
+      - line: "200 cl de purée de tomates sans concentré, nature"
+      - s7
+      - line: "Sucre"
+    technique: incorporer
+    duration: 2
+  - id: s10
+    label: "réduire à feu plus doux"
+    detail: "rectifier le sel"
+    inputs: [s9]
+    technique: reduire
+    duration: 10
+  - id: s11
+    label: "mélanger aux pâtes, parmesan"
+    inputs:
+      - s10
+      - s6
+      - line: "Parmesan"
+    technique: melanger
+    duration: 2

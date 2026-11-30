@@ -1,0 +1,36 @@
+# Steps for _recipes/aumonieres_de_poisson.md — schema: scripts/validate_steps.py
+source_hash: bd3a4e38250d
+steps:
+  - id: s1
+    label: "mixer en pâte"
+    inputs:
+      - line: "500 g de filets de poisson blanc coupés en morceaux"
+    technique: mixer
+    duration: 3
+  - id: s2
+    label: "mélanger"
+    inputs:
+      - s1
+      - line: "4 ciboules émincées"
+      - line: "1 c. à c. de gingembre frais râpé"
+      - line: "1 gousse d'ail écrasée"
+      - line: "3 c. à c. de sauce barbecue chinoise"
+    technique: melanger
+    duration: 4
+  - id: s3
+    label: "garnir et fermer en paquet"
+    detail: "bordure badigeonnée d'œuf"
+    inputs:
+      - s2
+      - line: "24 carrés de pâte pour pâtés impériaux"
+      - line: "1 œuf légèrement battu"
+    technique: faconner
+    duration: 25
+  - id: s4
+    label: "frire par petites quantités"
+    detail: "huile pas trop chaude, égoutter"
+    inputs:
+      - s3
+      - line: "Huile végétale pour friture"
+    technique: frire
+    duration: 15

@@ -1,0 +1,80 @@
+# Steps for _recipes/pappardelles_champignons_bleu_comte_poulet.md — schema: scripts/validate_steps.py
+source_hash: "779068698605"
+steps:
+  - id: s0
+    label: "Préchauffer le four en grill"
+    before: true
+    technique: prechauffer
+    duration: 3
+  - id: s1
+    label: "cuire les blancs de poulet"
+    detail: "5 à 6 min par face, bien dorés"
+    inputs:
+      - line: "4 blancs de poulet"
+      - line: "40 g de beurre"
+    technique: dorer
+    duration: 10
+  - id: s2
+    label: "ciseler, nettoyer, couper"
+    detail: "échalote ciselée, champignons en quatre"
+    inputs:
+      - line: "1 échalote"
+      - line: "200 g de champignons de Paris bruns"
+    technique: couper
+    duration: 5
+  - id: s3
+    label: "faire revenir dans la poêle"
+    detail: "5 min, en remuant"
+    inputs: [s2]
+    technique: revenir
+    duration: 5
+  - id: s4
+    label: "ajouter crème et bleu"
+    detail: "feu doux, jusqu'à épaississement"
+    inputs:
+      - s3
+      - line: "20 cl de crème fraîche"
+      - line: "100 g de bleu"
+      - line: "Sel et poivre"
+    technique: reduire
+    duration: 6
+  - id: s5
+    label: "cuire les pappardelles"
+    detail: "environ 10 min, eau frémissante"
+    inputs:
+      - line: "250 g de pappardelles"
+    technique: bouillir
+    duration: 10
+  - id: s6
+    label: "égoutter, mélanger à la sauce"
+    inputs: [s4, s5]
+    technique: melanger
+    duration: 2
+  - id: s7
+    label: "trancher le poulet"
+    inputs: [s1]
+    technique: couper
+    duration: 2
+  - id: s8
+    label: "dresser, couvrir de comté"
+    detail: "poulet, pâtes autour, comté râpé"
+    inputs:
+      - s7
+      - s6
+      - line: "70 g de comté râpé"
+    technique: assembler
+    duration: 3
+  - id: s9
+    label: "gratiner au grill"
+    detail: "3 min"
+    inputs: [s8]
+    technique: gratiner
+    duration: 3
+  - id: s10
+    label: "parsemer de ciboulette, servir"
+    detail: "ciboulette ciselée"
+    inputs:
+      - s9
+      - line: "6 brins de ciboulette"
+    technique: servir
+    duration: 2

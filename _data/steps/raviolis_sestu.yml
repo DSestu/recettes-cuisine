@@ -1,0 +1,65 @@
+# Steps for _recipes/raviolis_sestu.md — schema: scripts/validate_steps.py
+source_hash: d7deb17d0233
+steps:
+  - id: s1
+    label: "préparer la pâte à raviolis"
+    detail: "farine, œufs, huile (composant)"
+    inputs:
+      - line: "1,5 kg de farine"
+      - line: "15 œufs"
+      - line: "300 g d'huile d'olive"
+    technique: petrir
+    duration: 20
+  - id: s2
+    label: "filmer, réserver au frais"
+    detail: "1 h"
+    inputs: [s1]
+    technique: refrigerer
+    duration: 60
+  - id: s3
+    label: "cuire les pommes de terre"
+    inputs:
+      - line: "1,5 kg de pommes de terre"
+    technique: bouillir
+    duration: 20
+  - id: s4
+    label: "écraser"
+    inputs: [s3]
+    technique: ecraser
+    duration: 5
+  - id: s5
+    label: "faire revenir"
+    detail: "oignons et échalotes"
+    inputs:
+      - line: "200 g d'oignons et échalotes"
+    technique: revenir
+    duration: 8
+  - id: s6
+    label: "mélanger la farce"
+    detail: "saler, poivrer"
+    inputs:
+      - s4
+      - s5
+      - line: "1 kg de ricotta"
+      - line: "parmesan râpé"
+      - line: "3 œufs"
+      - line: "noix de muscade"
+    technique: melanger
+    duration: 5
+  - id: s7
+    label: "étaler la pâte finement"
+    inputs: [s2]
+    technique: etaler
+    duration: 15
+  - id: s8
+    label: "garnir, refermer en raviolis"
+    detail: "noisettes de farce, chasser l'air"
+    inputs: [s7, s6]
+    technique: faconner
+    duration: 60
+  - id: s9
+    label: "cuire à l'eau bouillante"
+    detail: "salée, jusqu'à remontée en surface"
+    inputs: [s8]
+    technique: bouillir
+    duration: 5

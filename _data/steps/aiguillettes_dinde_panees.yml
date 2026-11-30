@@ -1,0 +1,62 @@
+# Steps for _recipes/aiguillettes_dinde_panees.md — schema: scripts/validate_steps.py
+source_hash: 8fb4473beaf2
+steps:
+  - id: s1
+    label: "écraser, mélanger la panure"
+    inputs:
+      - line: "50 g de corn-flakes"
+      - line: "150 g de chapelure"
+      - line: "50 g de parmesan"
+    technique: ecraser
+    duration: 4
+  - id: s2
+    label: "battre"
+    inputs:
+      - line: "2 œufs"
+    technique: fouetter
+    duration: 2
+  - id: s3
+    label: "verser la farine"
+    inputs:
+      - line: "100 g de farine"
+    technique: verser
+    duration: 1
+  - id: s4
+    label: "couper en aiguillettes"
+    detail: "épaisses"
+    inputs:
+      - line: "900 g de blancs de dinde"
+    technique: couper
+    duration: 5
+  - id: s5
+    label: "fariner, paner (2 fois)"
+    detail: "farine, œufs, panure"
+    inputs: [s4, s3, s2, s1]
+    technique: fariner
+    duration: 8
+  - id: s6
+    label: "frire par fournées"
+    detail: "180 °C, 3 à 4 min"
+    inputs:
+      - s5
+      - line: "Huile de friture"
+    technique: frire
+    duration: 12
+  - id: s7
+    label: "saler, poivrer"
+    inputs:
+      - s6
+      - line: "Sel et poivre"
+    technique: assaisonner
+    duration: 1
+  - id: s8
+    label: "trancher les citrons"
+    inputs:
+      - line: "2 citrons"
+    technique: couper
+    duration: 2
+  - id: s9
+    label: "servir avec la sauce"
+    inputs: [s7, s8]
+    technique: servir
+    duration: 2

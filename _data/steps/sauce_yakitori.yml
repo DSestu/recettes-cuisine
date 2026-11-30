@@ -1,0 +1,20 @@
+# Steps for _components/sauce_yakitori.md — schema: scripts/validate_steps.py
+source_hash: "ba4c89f5a5ef"
+steps:
+  - id: s1
+    label: "mélanger"
+    inputs:
+      - line: "4 cas de sucre"
+      - line: "12 cas de sauce soja"
+      - line: "100g de gingembre"
+      - line: "4 cas d'eau"
+    technique: melanger
+    duration: 6
+  - id: s2
+    label: "ajouter le miel"
+    detail: "à part"
+    inputs:
+      - s1
+      - line: "miel (à part)"
+    technique: ajouter
+    duration: 3

@@ -1,0 +1,52 @@
+# Steps for _recipes/mousse_au_citron_broquet.md — schema: scripts/validate_steps.py
+source_hash: f16564f1cfb7
+steps:
+  - id: s1
+    label: "presser, prélever le zeste"
+    inputs:
+      - line: "3 ou 4 beaux citrons (zeste et jus)"
+    technique: raper
+    duration: 8
+  - id: s2
+    label: "fouetter, ajouter l'eau"
+    detail: "doucement"
+    inputs:
+      - line: "130 g de sucre"
+      - line: "1 sachet de sucre vanillé"
+      - line: "30 g de Maïzena"
+      - line: "200 mL d'eau"
+    technique: fouetter
+    duration: 3
+  - id: s3
+    label: "chauffer, épaissir"
+    detail: "feu doux, en remuant"
+    inputs:
+      - s2
+      - s1
+      - line: "4 jaunes d'œufs"
+    technique: cuire
+    active: true
+    duration: 8
+  - id: s4
+    label: "laisser refroidir"
+    inputs: [s3]
+    technique: refroidir
+    duration: 45
+  - id: s5
+    label: "monter en neige"
+    inputs:
+      - line: "4 blancs d'œufs"
+      - line: "1 cuillère à café de sucre (pour les blancs en neige)"
+    technique: monter
+    duration: 5
+  - id: s6
+    label: "incorporer les blancs"
+    inputs: [s4, s5]
+    technique: incorporer
+    duration: 3
+  - id: s7
+    label: "verser en coupes, au frais"
+    detail: "jusqu'à la dégustation"
+    inputs: [s6]
+    technique: refrigerer
+    duration: 75

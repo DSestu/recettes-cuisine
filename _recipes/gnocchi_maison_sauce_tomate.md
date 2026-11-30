@@ -12,7 +12,7 @@ tags:
 - plat principal
 - sestu
 - gnocchi
-- pomme de terre
+- pommes de terre
 - beurre
 - oeufs
 - gruyere

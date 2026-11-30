@@ -1,0 +1,30 @@
+# Steps for _components/sauce_au_foie_gras.md — schema: scripts/validate_steps.py
+source_hash: bdeb862d1958
+steps:
+  - id: s1
+    label: "couper en petits dés"
+    inputs:
+      - line: "150 g de foie gras"
+    technique: couper
+    duration: 3
+  - id: s2
+    label: "fondre dans le bouillon"
+    detail: "feu moyen, en fouettant"
+    inputs:
+      - line: "150 ml de bouillon de volaille"
+      - s1
+    technique: fondre
+    duration: 5
+  - id: s3
+    label: "mixer jusqu'à lisse"
+    inputs: [s2]
+    technique: mixer
+    duration: 3
+  - id: s4
+    label: "ajouter la crème, réduire"
+    detail: "feu doux, sauce onctueuse"
+    inputs:
+      - s3
+      - line: "450 ml de crème fraîche"
+    technique: reduire
+    duration: 10

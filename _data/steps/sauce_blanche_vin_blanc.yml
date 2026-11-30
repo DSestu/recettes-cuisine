@@ -1,0 +1,33 @@
+# Steps for _components/sauce_blanche_vin_blanc.md — schema: scripts/validate_steps.py
+source_hash: b3dcc8051ee9
+steps:
+  - id: s1
+    label: "faire fondre le beurre"
+    inputs:
+      - line: "60 g de beurre"
+    technique: fondre
+    duration: 2
+  - id: s2
+    label: "saupoudrer de farine"
+    detail: "en remuant sans cesse"
+    inputs:
+      - s1
+      - line: "2 c. à s. de farine"
+    technique: saupoudrer
+    duration: 2
+  - id: s3
+    label: "verser bouillon et vin"
+    detail: "hors du feu, petit à petit, en remuant"
+    inputs:
+      - s2
+      - line: "250 ml de bouillon de volaille"
+      - line: "250 ml de vin blanc sec"
+    technique: verser
+    duration: 3
+  - id: s4
+    label: "faire épaissir"
+    detail: "feu moyen, jusqu'à ébullition"
+    inputs: [s3]
+    technique: cuire
+    active: true
+    duration: 8

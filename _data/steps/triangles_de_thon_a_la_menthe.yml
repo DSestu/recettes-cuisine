@@ -1,0 +1,75 @@
+# Steps for _recipes/triangles_de_thon_a_la_menthe.md — schema: scripts/validate_steps.py
+source_hash: 4a2ef7be84af
+steps:
+  - id: s0
+    label: "Préchauffer le four"
+    detail: "200 °C"
+    before: true
+    technique: prechauffer
+    duration: 10
+  - id: s00
+    label: "Huiler, chemiser 2 plaques"
+    detail: "papier sulfurisé"
+    before: true
+    technique: beurrer
+    duration: 3
+  - id: s1
+    label: "faire revenir oignon, anchois"
+    detail: "5 min, en remuant"
+    inputs:
+      - line: "1 c. à s. d'huile d'olive"
+      - line: "1 oignon jaune (150 g) finement haché"
+      - line: "4 filets d'anchois égouttés, finement hachés"
+    technique: revenir
+    duration: 5
+  - id: s2
+    label: "ajouter thon, œuf, herbes"
+    detail: "cumin, 30 s en remuant"
+    inputs:
+      - s1
+      - line: "2 c. à c. de cumin moulu"
+      - line: "425 g de thon au naturel en conserve, émietté"
+      - line: "1 oeuf légèrement battu"
+      - line: "1 petite botte de persil plat ciselée"
+      - line: "1/2 botte de menthe ciselée"
+    technique: incorporer
+    duration: 2
+  - id: s3
+    label: "assaisonner, laisser refroidir"
+    inputs: [s2]
+    technique: refroidir
+    duration: 10
+  - id: s4
+    label: "beurrer, superposer 3 feuilles"
+    inputs:
+      - line: "12 feuilles de pâte filo"
+      - { line: "90 g de beurre fondu", part: feuilles }
+    technique: assembler
+    duration: 8
+  - id: s5
+    label: "couper en 5 bandes"
+    detail: "dans la largeur"
+    inputs: [s4]
+    technique: couper
+    duration: 3
+  - id: s6
+    label: "garnir, plier en triangles"
+    detail: "20 chaussons"
+    inputs: [s5, s3]
+    technique: faconner
+    duration: 12
+  - id: s7
+    label: "badigeonner, saupoudrer"
+    detail: "beurre restant, graines de pavot"
+    inputs:
+      - s6
+      - { line: "90 g de beurre fondu", part: dessus }
+      - line: "2 c. à c. de graines de pavot"
+    technique: saupoudrer
+    duration: 3
+  - id: s8
+    label: "cuire les chaussons"
+    detail: "environ 20 min"
+    inputs: [s7]
+    technique: cuire-four
+    duration: 20

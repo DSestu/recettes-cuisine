@@ -1,0 +1,65 @@
+# Steps for _recipes/gateau_de_riz.md — schema: scripts/validate_steps.py
+source_hash: a1976c69f668
+steps:
+  - id: s1
+    label: "blanchir, égoutter"
+    detail: "3-4 min à l'eau bouillante"
+    inputs:
+      - line: "200 g de riz rond (*)"
+    technique: blanchir
+    duration: 5
+  - id: s2
+    label: "cuire dans le lait sucré"
+    detail: "feu doux, 15-20 min"
+    inputs:
+      - s1
+      - line: "1l de lait"
+      - line: "120 g de sucre roux"
+      - line: "1 gousse de vanille"
+    technique: cuire
+    active: true
+    duration: 22
+  - id: s3
+    label: "laisser tiédir"
+    inputs: [s2]
+    technique: refroidir
+    duration: 20
+  - id: s4
+    label: "fouetter œufs, rhum, beurre"
+    detail: "beurre fondu"
+    inputs:
+      - line: "3 œufs"
+      - line: "30 ml de rhum (**)"
+      - { line: "30 g de beurre + un peu pour le moule", part: fondu }
+    technique: fouetter
+    duration: 5
+  - id: s5
+    label: "mélanger jusqu'à homogène"
+    inputs: [s3, s4]
+    technique: melanger
+    duration: 3
+  - id: s6
+    label: "verser dans le moule beurré"
+    inputs:
+      - s5
+      - { line: "30 g de beurre + un peu pour le moule", part: moule }
+    technique: verser
+    duration: 3
+  - id: s7
+    label: "enfourner"
+    detail: "30 min à 180 °C"
+    inputs: [s6]
+    technique: cuire-four
+    duration: 30
+  - id: s8
+    label: "attendre, démouler"
+    detail: "5 min de repos"
+    inputs: [s7]
+    technique: reposer
+    duration: 5
+  - id: s9
+    label: "laisser refroidir"
+    detail: "à déguster frais"
+    inputs: [s8]
+    technique: refroidir
+    duration: 60

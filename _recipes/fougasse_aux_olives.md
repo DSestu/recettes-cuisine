@@ -27,7 +27,7 @@ ingredients:
 - 2 c. à soupe d'huile d'olive
 - 2 pincées de sucre
 - Sel
-- Pour la garniture : 100 g d'olives noires dénoyautées
+- "Pour la garniture : 100 g d'olives noires dénoyautées"
 - 100 g de tomates confites à l'huile
 - 2 c. à soupe d'huile d'olive
 - 1 c. à soupe d'herbes de Provence

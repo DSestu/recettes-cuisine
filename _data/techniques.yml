@@ -1,0 +1,82 @@
+# Cooking techniques referenced by `_data/steps/<slug>.yml` (`technique:`).
+# id: ASCII verb, hyphenated when several words. label: French, as shown to the cook.
+# active: default for steps using it — true when it needs the cook's hands, false when it
+# runs on its own (oven, rest, marinade); a step may override it.
+# equipment: what it ties up, for the planner (oven, hob, mixer…).
+# Validate with: uv run python scripts/validate_steps.py
+
+# --- préparer ----------------------------------------------------------------
+- { id: eplucher, label: "éplucher", active: true, equipment: [] }
+- { id: laver, label: "laver", active: true, equipment: [] }
+- { id: couper, label: "couper", active: true, equipment: [couteau, planche] }
+- { id: emincer, label: "émincer", active: true, equipment: [couteau, planche] }
+- { id: hacher, label: "hacher", active: true, equipment: [couteau, planche] }
+- { id: ciseler, label: "ciseler", active: true, equipment: [couteau, planche] }
+- { id: raper, label: "râper", active: true, equipment: [rape] }
+- { id: emietter, label: "émietter", active: true, equipment: [] }
+- { id: separer, label: "séparer", active: true, equipment: [] }
+- { id: tamiser, label: "tamiser", active: true, equipment: [tamis] }
+- { id: peser, label: "peser", active: true, equipment: [balance] }
+- { id: egoutter, label: "égoutter", active: true, equipment: [passoire] }
+- { id: tremper, label: "tremper", active: true, equipment: [] }
+- { id: fariner, label: "fariner", active: true, equipment: [] }
+
+# --- mélanger, travailler ----------------------------------------------------
+- { id: melanger, label: "mélanger", active: true, equipment: [saladier] }
+- { id: ajouter, label: "ajouter", active: true, equipment: [] }
+- { id: incorporer, label: "incorporer", active: true, equipment: [] }
+- { id: fouetter, label: "fouetter", active: true, equipment: [fouet] }
+- { id: monter, label: "monter (en neige, en chantilly)", active: true, equipment: [fouet] }
+- { id: emulsionner, label: "émulsionner", active: true, equipment: [fouet] }
+- { id: mixer, label: "mixer", active: true, equipment: [mixeur] }
+- { id: ecraser, label: "écraser", active: true, equipment: [presse-puree] }
+- { id: presser, label: "presser", active: true, equipment: [] }
+- { id: petrir, label: "pétrir", active: true, equipment: [] }
+- { id: etaler, label: "étaler", active: true, equipment: [rouleau] }
+- { id: faconner, label: "façonner", active: true, equipment: [] }
+- { id: diviser, label: "diviser", active: true, equipment: [] }
+- { id: assaisonner, label: "assaisonner", active: true, equipment: [] }
+
+# --- attendre ----------------------------------------------------------------
+- { id: dessaler, label: "dessaler", active: false, equipment: [saladier] }
+- { id: mariner, label: "mariner", active: false, equipment: [saladier] }
+- { id: reposer, label: "reposer", active: false, equipment: [] }
+- { id: lever, label: "laisser lever", active: false, equipment: [] }
+- { id: refrigerer, label: "réfrigérer", active: false, equipment: [refrigerateur] }
+- { id: congeler, label: "congeler", active: false, equipment: [congelateur] }
+- { id: refroidir, label: "refroidir", active: false, equipment: [] }
+
+# --- cuire -------------------------------------------------------------------
+- { id: prechauffer, label: "préchauffer", active: false, equipment: [four] }
+- { id: chauffer, label: "chauffer", active: false, equipment: [plaque] }
+- { id: fondre, label: "faire fondre", active: true, equipment: [plaque] }
+- { id: bouillir, label: "faire bouillir", active: false, equipment: [plaque, casserole] }
+- { id: blanchir, label: "blanchir", active: false, equipment: [plaque, casserole] }
+- { id: pocher, label: "pocher", active: false, equipment: [plaque, casserole] }
+- { id: cuire-vapeur, label: "cuire à la vapeur", active: false, equipment: [plaque, cuit-vapeur] }
+- { id: saisir, label: "saisir", active: true, equipment: [plaque, poele] }
+- { id: revenir, label: "faire revenir", active: true, equipment: [plaque, poele] }
+- { id: dorer, label: "faire dorer", active: true, equipment: [plaque, poele] }
+- { id: sauter, label: "faire sauter", active: true, equipment: [plaque, wok] }
+- { id: frire, label: "frire", active: true, equipment: [plaque, sauteuse] }
+- { id: griller, label: "griller", active: true, equipment: [grill] }
+- { id: carameliser, label: "caraméliser", active: true, equipment: [plaque, casserole] }
+- { id: deglacer, label: "déglacer", active: true, equipment: [plaque] }
+- { id: flamber, label: "flamber", active: true, equipment: [plaque] }
+- { id: reduire, label: "réduire", active: false, equipment: [plaque, casserole] }
+- { id: mijoter, label: "mijoter", active: false, equipment: [plaque, cocotte] }
+- { id: braiser, label: "braiser", active: false, equipment: [cocotte, four] }
+- { id: cuire, label: "cuire", active: false, equipment: [plaque] }
+- { id: cuire-four, label: "cuire au four", active: false, equipment: [four] }
+- { id: rotir, label: "rôtir", active: false, equipment: [four] }
+- { id: gratiner, label: "gratiner", active: false, equipment: [four] }
+
+# --- assembler, servir -------------------------------------------------------
+- { id: beurrer, label: "beurrer", active: true, equipment: [moule] }
+- { id: verser, label: "verser", active: true, equipment: [] }
+- { id: assembler, label: "assembler", active: true, equipment: [] }
+- { id: napper, label: "napper", active: true, equipment: [] }
+- { id: filmer, label: "filmer", active: true, equipment: [] }
+- { id: saupoudrer, label: "saupoudrer", active: true, equipment: [] }
+- { id: dresser, label: "dresser", active: true, equipment: [] }
+- { id: servir, label: "servir", active: true, equipment: [] }

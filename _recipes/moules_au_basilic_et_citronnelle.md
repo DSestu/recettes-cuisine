@@ -12,7 +12,7 @@ tags:
 - plat principal
 - moules
 - huile d'arachide
-- oignons
+- oignon
 - ail
 - citronnelle
 - piment

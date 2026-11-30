@@ -1,0 +1,102 @@
+# Steps for _recipes/pad_thai.md — schema: scripts/validate_steps.py
+source_hash: 2f98ce44f3cd
+steps:
+  - id: s1
+    label: "laisser tremper"
+    detail: "30 min"
+    inputs:
+      - line: "40 g de pulpe de tamarin"
+      - line: "125 ml d'eau bouillante"
+    technique: tremper
+    active: false
+    duration: 30
+  - id: s2
+    label: "passer au tamis en pressant"
+    inputs: [s1]
+    technique: tamiser
+    duration: 5
+  - id: s3
+    label: "mélanger la sauce"
+    inputs:
+      - line: "2 c. à s. de sucre de palme râpé ou sucre roux"
+      - line: "80 ml de sauce au piment douce"
+      - line: "80 ml de sauce de poisson"
+    technique: melanger
+    duration: 2
+  - id: s4
+    label: "ajouter l'eau de tamarin"
+    inputs: [s3, s2]
+    technique: ajouter
+    duration: 1
+  - id: s5
+    label: "faire ramollir, égoutter"
+    inputs:
+      - line: "375 g de nouilles de riz fraîches"
+    technique: tremper
+    active: false
+    duration: 5
+  - id: s6
+    label: "décortiquer, garder la queue"
+    inputs:
+      - line: "12 crevettes moyennes crues"
+    technique: eplucher
+    duration: 8
+  - id: s7
+    label: "piler en pâte épaisse"
+    inputs:
+      - line: "2 gousses d'ail pilées"
+      - line: "2 c. à s. de radis blanc salé, émincé"
+      - line: "2 c. à s. de crevettes séchées"
+      - line: "1 c. à s. de gingembre frais, râpé"
+      - line: "2 piments rouges frais, épépinés et émincés"
+    technique: mixer
+    duration: 5
+  - id: s8
+    label: "faire revenir"
+    detail: "jusqu'à ce qu'il embaume"
+    inputs:
+      - s7
+      - line: "1 c. à c. d'huile végétale"
+    technique: revenir
+    duration: 2
+  - id: s9
+    label: "ajouter le porc, brunir"
+    inputs:
+      - s8
+      - line: "250 g de porc haché"
+    technique: saisir
+    duration: 5
+  - id: s10
+    label: "cuire les crevettes"
+    detail: "jusqu'à changer de couleur"
+    inputs: [s9, s6]
+    technique: sauter
+    duration: 3
+  - id: s11
+    label: "verser les œufs en remuant"
+    inputs:
+      - s10
+      - line: "3 œufs légèrement battus"
+    technique: ajouter
+    duration: 2
+  - id: s12
+    label: "incorporer, bien mélanger"
+    inputs:
+      - s11
+      - s5
+      - s4
+      - line: "160 g de germes de soja"
+      - { line: "4 tiges d'oignon vert émincées", part: moitié }
+    technique: sauter
+    duration: 3
+  - id: s13
+    label: "garnir hors du feu, servir"
+    detail: "cacahuètes concassées"
+    inputs:
+      - s12
+      - { line: "4 tiges d'oignon vert émincées", part: reste }
+      - line: "1 poignée de coriandre"
+      - line: "35 g de cacahuètes rôties"
+      - line: "1 citron vert coupé en quatre"
+    technique: servir
+    duration: 3

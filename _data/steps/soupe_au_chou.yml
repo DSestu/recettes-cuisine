@@ -1,0 +1,79 @@
+# Steps for _recipes/soupe_au_chou.md — schema: scripts/validate_steps.py
+source_hash: "a324dd056235"
+steps:
+  - id: s1
+    label: "faire frémir le lard"
+    detail: "10 min en écumant"
+    inputs:
+      - line: "3 litres d'eau"
+      - line: "400 g de lard demi-sel"
+    technique: mijoter
+    duration: 15
+  - id: s2
+    label: "éplucher, laver, couper en 4"
+    inputs:
+      - line: "1 beau chou vert"
+    technique: couper
+    duration: 8
+  - id: s3
+    label: "blanchir, retirer"
+    detail: "5 min"
+    inputs: [s2]
+    technique: blanchir
+    duration: 5
+  - id: s4
+    label: "éplucher, couper en morceaux"
+    detail: "carottes, navets, poireaux"
+    inputs:
+      - line: "3 carottes"
+      - line: "2 navets"
+      - line: "2 poireaux"
+    technique: couper
+    duration: 10
+  - id: s5
+    label: "piquer l'oignon de girofle"
+    inputs:
+      - line: "1 gros oignon"
+      - line: "1 clou de girofle"
+    technique: eplucher
+    duration: 4
+  - id: s6
+    label: "ajouter les légumes"
+    detail: "chou, carottes, navets, poireaux, oignon"
+    inputs:
+      - s1
+      - s3
+      - s4
+      - s5
+      - line: "1 cuillère à soupe de saindoux"
+    technique: ajouter
+    duration: 3
+  - id: s7
+    label: "éplucher, couper en quatre"
+    inputs:
+      - line: "5 pommes de terre (bintje)"
+    technique: couper
+    duration: 5
+  - id: s8
+    label: "relancer l'ébullition, couvrir"
+    detail: "petits bouillonnements"
+    inputs:
+      - s6
+      - line: "Gros sel"
+      - line: "Poivre blanc en grains"
+    technique: mijoter
+    duration: 25
+  - id: s9
+    label: "ajouter les pommes de terre"
+    detail: "20 min avant la fin de cuisson"
+    inputs: [s8, s7]
+    technique: mijoter
+    duration: 20
+  - id: s10
+    label: "servir sur le pain de campagne"
+    detail: "tranches au fond des assiettes"
+    inputs:
+      - s9
+      - line: "6 tranches de pain de campagne"
+    technique: dresser
+    duration: 3

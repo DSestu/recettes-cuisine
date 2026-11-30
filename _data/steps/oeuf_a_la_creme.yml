@@ -1,0 +1,83 @@
+# Steps for _recipes/oeuf_a_la_creme.md — schema: scripts/validate_steps.py
+source_hash: 4ccfb159c418
+steps:
+  - id: s0
+    label: "Faire chauffer l'eau"
+    detail: "grande casserole, légère ébullition"
+    before: true
+    technique: chauffer
+    duration: 6
+  - id: s1
+    label: "mélanger, réserver au frais"
+    detail: "jusqu'au moment de servir"
+    inputs:
+      - line: "500 g de yaourt grec"
+      - line: "Sel"
+      - line: "1 pincée d'ail en poudre"
+    technique: melanger
+    duration: 2
+  - id: s2
+    label: "pocher les œufs"
+    detail: "3-4 min, vinaigre, tourbillon"
+    inputs:
+      - line: "4 œufs"
+      - line: "2 c. à soupe de vinaigre d'alcool"
+    technique: pocher
+    duration: 10
+  - id: s3
+    label: "plonger dans l'eau froide"
+    detail: "pour arrêter la cuisson"
+    inputs: [s2]
+    technique: refroidir
+    duration: 2
+  - id: s4
+    label: "faire fondre le ghee"
+    detail: "feu doux"
+    inputs:
+      - { line: "Pour le beurre parfumé&nbsp;: 30 g de ghee, 1 c. à soupe de paprika fumé", part: ghee }
+    technique: fondre
+    duration: 3
+  - id: s5
+    label: "ajouter le paprika, infuser"
+    detail: "hors du feu, 10 min"
+    inputs:
+      - s4
+      - { line: "Pour le beurre parfumé&nbsp;: 30 g de ghee, 1 c. à soupe de paprika fumé", part: paprika }
+    technique: reposer
+    duration: 10
+  - id: s6
+    label: "griller le pain"
+    inputs:
+      - line: "4 tranches de pain"
+    technique: griller
+    duration: 4
+  - id: s7
+    label: "dresser yaourt et œufs"
+    detail: "œufs pochés sur le yaourt"
+    inputs: [s1, s3]
+    technique: dresser
+    duration: 3
+  - id: s8
+    label: "arroser de beurre au paprika"
+    detail: "encore chaud"
+    inputs: [s7, s5]
+    technique: napper
+    duration: 1
+  - id: s9
+    label: "za'atar, menthe, zeste"
+    inputs:
+      - s8
+      - line: "1 c. à soupe de za'atar"
+      - line: "2 brins de menthe"
+      - line: "½ citron bio"
+    technique: saupoudrer
+    duration: 2
+  - id: s10
+    label: "filet d'huile d'olive, servir"
+    detail: "avec le pain grillé"
+    inputs:
+      - s9
+      - line: "1 c. à soupe d'huile d'olive"
+      - s6
+    technique: servir
+    duration: 1

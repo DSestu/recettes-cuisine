@@ -1,0 +1,50 @@
+# Steps for _recipes/patates_douces_aux_haricots_rouges.md — schema: scripts/validate_steps.py
+source_hash: 049d4ad11b33
+steps:
+  - id: s1
+    label: "cuire à l'eau, égoutter"
+    detail: "eau bouillante"
+    inputs:
+      - line: "500 g de patates douces taillées en dés de 2 cm de côté"
+    technique: bouillir
+    duration: 15
+  - id: s2
+    label: "faire dorer"
+    detail: "5 min, poêle chaude huilée"
+    inputs:
+      - s1
+      - line: "2 c. à s. d'huile d'olive"
+    technique: dorer
+    duration: 5
+  - id: s3
+    label: "ajouter l'oignon et l'ail"
+    detail: "revenir encore 5 min"
+    inputs:
+      - s2
+      - line: "1 gros oignon haché"
+      - line: "2 gousses d'ail émincées"
+    technique: revenir
+    duration: 5
+  - id: s4
+    label: "ajouter cumin, haricots, lime"
+    detail: "jus et zeste de citron vert"
+    inputs:
+      - s3
+      - line: "1 c. à c. de cumin moulu"
+      - line: "450 g de haricots rouges en conserve, égouttés"
+      - line: "2 c. à s. de jus de citron vert"
+      - line: "1 c. à c. de zeste de citron vert râpé"
+    technique: ajouter
+    duration: 2
+  - id: s5
+    label: "réchauffer à feu doux"
+    inputs: [s4]
+    technique: cuire
+    duration: 8
+  - id: s6
+    label: "ajouter la coriandre, servir"
+    inputs:
+      - s5
+      - line: "2 c. à s. de coriandre hachée"
+    technique: servir
+    duration: 1

@@ -1,0 +1,47 @@
+# Steps for _recipes/poulet_tandoori.md — schema: scripts/validate_steps.py
+source_hash: 64e34f4ad9ea
+steps:
+  - id: s0
+    label: "Préchauffer le four"
+    detail: "180 °C"
+    before: true
+    technique: prechauffer
+    duration: 15
+  - id: s1
+    label: "mélanger la marinade"
+    inputs:
+      - line: "150 g de pâte tandoori"
+      - line: "280 g de yaourt"
+      - line: "2 gousses d'ail écrasées"
+      - line: "2 cm (10 g) de gingembre frais, grossièrement haché"
+    technique: melanger
+    duration: 5
+  - id: s2
+    label: "enduire le poulet de marinade"
+    detail: "avec les mains"
+    inputs:
+      - s1
+      - line: "1 poulet de 1,6 kg environ"
+    technique: mariner
+    active: true
+    duration: 5
+  - id: s3
+    label: "mariner au réfrigérateur"
+    detail: "toute une nuit"
+    inputs: [s2]
+    technique: mariner
+    duration: 720
+  - id: s4
+    label: "replier les ailes, brider"
+    detail: "pattes attachées à la ficelle"
+    inputs: [s3]
+    technique: faconner
+    duration: 5
+  - id: s5
+    label: "rôtir sur grille huilée"
+    detail: "1 h 30, vin dans le plat"
+    inputs:
+      - s4
+      - line: "250 ml de Green Ginger Wine"
+    technique: rotir
+    duration: 90

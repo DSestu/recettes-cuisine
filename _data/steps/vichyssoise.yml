@@ -1,0 +1,85 @@
+# Steps for _recipes/vichyssoise.md — schema: scripts/validate_steps.py
+source_hash: c1cbe42e30fd
+steps:
+  - id: s1
+    label: "ouvrir, laver, émincer"
+    detail: "partie blanche seulement"
+    inputs:
+      - line: "1 kg de poireaux"
+    technique: emincer
+    duration: 12
+  - id: s2
+    label: "éplucher, laver, couper en dés"
+    inputs:
+      - line: "500 g de pommes de terre (bintje)"
+    technique: couper
+    duration: 8
+  - id: s3
+    label: "faire fondre les poireaux"
+    detail: "au beurre, feu doux"
+    inputs:
+      - line: "80 g de beurre"
+      - s1
+    technique: revenir
+    duration: 8
+  - id: s4
+    label: "ajouter les pommes de terre"
+    inputs: [s3, s2]
+    technique: incorporer
+    duration: 2
+  - id: s5
+    label: "verser l'eau, aromates"
+    detail: "thym, persil, sel, poivre"
+    inputs:
+      - s4
+      - line: "2 litres d'eau"
+      - line: "1 brin de thym"
+      - line: "1 brin de persil"
+      - line: "Sel"
+      - line: "Poivre"
+    technique: ajouter
+    duration: 3
+  - id: s6
+    label: "cuire à petits frémissements"
+    detail: "35 min environ"
+    inputs: [s5]
+    technique: mijoter
+    duration: 38
+  - id: s7
+    label: "égoutter, ôter les herbes"
+    detail: "garder un peu d'eau de cuisson"
+    inputs: [s6]
+    technique: egoutter
+    duration: 3
+  - id: s8
+    label: "mixer en purée"
+    inputs: [s7]
+    technique: mixer
+    duration: 5
+  - id: s9
+    label: "ajouter la crème, ébullition"
+    detail: "avec une louche d'eau, en fouettant"
+    inputs:
+      - s8
+      - line: "3 dl de crème liquide"
+    technique: chauffer
+    active: true
+    duration: 8
+  - id: s10
+    label: "refroidir, réfrigérer"
+    detail: "2 h"
+    inputs: [s9]
+    technique: refrigerer
+    duration: 120
+  - id: s11
+    label: "hacher la ciboulette"
+    inputs:
+      - line: "10 brins de ciboulette"
+    technique: hacher
+    duration: 2
+  - id: s12
+    label: "servir en tasses, ciboulette"
+    detail: "rectifier l'assaisonnement"
+    inputs: [s10, s11]
+    technique: servir
+    duration: 3

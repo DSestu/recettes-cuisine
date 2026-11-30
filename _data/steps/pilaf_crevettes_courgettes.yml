@@ -1,0 +1,59 @@
+# Steps for _recipes/pilaf_crevettes_courgettes.md — schema: scripts/validate_steps.py
+source_hash: 626e0dda96b5
+steps:
+  - id: s1
+    label: "décortiquer les crevettes"
+    detail: "queues intactes, au frais"
+    inputs:
+      - line: "20 crevettes moyennes, crues (1 kg)"
+    technique: eplucher
+    duration: 15
+  - id: s2
+    label: "revenir oignon, ail, piment"
+    detail: "dans beurre et huile chauds"
+    inputs:
+      - line: "60 g de beurre"
+      - line: "1 c. à s. d'huile d'olive"
+      - line: "1 oignon blanc (150 g), finement haché"
+      - line: "2 gousses d'ail finement hachées"
+      - line: "1 petit piment rouge frais finement haché"
+    technique: revenir
+    duration: 7
+  - id: s3
+    label: "ajouter riz, zeste, vin"
+    detail: "jusqu'à absorption"
+    inputs:
+      - s2
+      - line: "300 g de riz blanc long grain"
+      - line: "1 c. à c. de zeste de citron finement râpé"
+      - line: "60 ml de vin blanc sec"
+    technique: cuire
+    duration: 5
+  - id: s4
+    label: "incorporer le fumet, cuire"
+    detail: "ébullition, 10 min à couvert"
+    inputs:
+      - s3
+      - line: "375 ml de fumet de poisson chaud"
+    technique: cuire
+    duration: 15
+  - id: s5
+    label: "ajouter courgettes, crevettes"
+    detail: "couvrir, cuire 5 min"
+    inputs:
+      - s4
+      - line: "3 courgettes (360 g), grossièrement râpées"
+      - s1
+    technique: cuire
+    duration: 5
+  - id: s6
+    label: "laisser reposer"
+    detail: "5 min, à couvert"
+    inputs: [s5]
+    technique: reposer
+    duration: 5
+  - id: s7
+    label: "servir arrosé de sauce"
+    inputs: [s6]
+    technique: servir
+    duration: 2

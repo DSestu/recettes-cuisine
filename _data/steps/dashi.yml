@@ -1,0 +1,36 @@
+# Steps for _components/dashi.md — schema: scripts/validate_steps.py
+source_hash: e078e849e2bf
+steps:
+  - id: s1
+    label: "tremper le konbu"
+    detail: "eau froide, 30 min min."
+    inputs:
+      - line: "1L d'eau filtrée"
+      - line: "10g de Konbu, algue séchée (~1% du poids de l'eau)"
+    technique: tremper
+    duration: 30
+  - id: s2
+    label: "chauffer à frémissement"
+    detail: "feu doux, sans bouillir"
+    inputs: [s1]
+    technique: chauffer
+    duration: 10
+  - id: s3
+    label: "retirer le konbu, hors du feu"
+    inputs: [s2]
+    technique: egoutter
+    duration: 1
+  - id: s4
+    label: "ajouter la bonite"
+    detail: "jusqu'à ce qu'elle coule"
+    inputs:
+      - s3
+      - line: "20g de Katsuo bushi, flocons de bonite séchée (~2% du poids de l'eau)"
+    technique: ajouter
+    duration: 5
+  - id: s5
+    label: "filtrer sans presser"
+    detail: "très lentement, au tamis"
+    inputs: [s4]
+    technique: egoutter
+    duration: 5

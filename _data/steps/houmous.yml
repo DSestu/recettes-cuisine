@@ -1,0 +1,34 @@
+# Steps for _recipes/houmous.md — schema: scripts/validate_steps.py
+source_hash: da35645c4d37
+steps:
+  - id: s1
+    label: "porter à ébullition"
+    detail: "environ 10 min, à découvert"
+    inputs:
+      - line: "500 ml d'eau"
+      - line: "600 g de pois chiches en conserve, rincés et égouttés"
+    technique: bouillir
+    duration: 15
+  - id: s2
+    label: "égoutter"
+    detail: "réserver 250 ml de liquide"
+    inputs: [s1]
+    technique: egoutter
+    duration: 2
+  - id: s3
+    label: "mixer en pâte lisse"
+    inputs:
+      - s2
+      - line: "60 ml de jus de citron"
+      - line: "60 ml d'huile d'olive"
+      - line: "80 g de tahini"
+      - line: "3 gousses d'ail écrasées"
+    technique: mixer
+    duration: 5
+  - id: s4
+    label: "arroser d'huile, servir"
+    inputs:
+      - s3
+      - line: "1 c. à s. d'huile d'olive supplémentaire"
+    technique: servir
+    duration: 1

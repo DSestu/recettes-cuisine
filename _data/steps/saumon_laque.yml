@@ -1,0 +1,36 @@
+# Steps for _recipes/saumon_laque.md — schema: scripts/validate_steps.py
+source_hash: 6197ad089093
+steps:
+  - id: s1
+    label: "chauffer les 2 huiles"
+    inputs:
+      - line: "1 c. à s. d'huile végétale"
+      - line: "1 c. à s. d'huile de sésame"
+    technique: chauffer
+    duration: 2
+  - id: s2
+    label: "cuire côté peau, retourner"
+    detail: "3 min puis 2 à 3 min, au chaud"
+    inputs:
+      - s1
+      - line: "4 filets de saumon (700 g)"
+    technique: saisir
+    duration: 6
+  - id: s3
+    label: "faire réduire la sauce"
+    detail: "2 min, légèrement épaissie"
+    inputs:
+      - line: "40 g de beurre"
+      - line: "60 ml de saké"
+      - line: "1 1/2 c. à s. de sauce soja japonaise"
+      - line: "1 c. à s. de mirin"
+      - line: "2 c. à c. de sucre"
+      - line: "5 mm de gingembre frais (2 g), râpé"
+    technique: reduire
+    active: true
+    duration: 5
+  - id: s4
+    label: "napper de sauce, servir"
+    inputs: [s2, s3]
+    technique: servir
+    duration: 3

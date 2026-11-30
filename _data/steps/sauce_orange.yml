@@ -1,0 +1,43 @@
+# Steps for _components/sauce_orange.md — schema: scripts/validate_steps.py
+source_hash: "3bf4c2848510"
+steps:
+  - id: s1
+    label: "peler, hacher échalote et ail"
+    inputs:
+      - line: "1 échalote"
+      - line: "2 gousses d'ail"
+    technique: hacher
+    duration: 4
+  - id: s2
+    label: "zester, presser les oranges"
+    detail: "2 oranges zestées, 3 pressées"
+    inputs:
+      - line: "3 oranges"
+    technique: raper
+    duration: 8
+  - id: s3
+    label: "fouetter le tout"
+    detail: "jus, zeste, ail, échalote…"
+    inputs:
+      - s2
+      - s1
+      - line: "20 cl de fond de veau"
+      - line: "3 c. à soupe de sauce soja"
+      - line: "2 c. à soupe de sucre roux"
+      - line: "2 c. à soupe de vinaigre balsamique"
+    technique: fouetter
+    duration: 3
+  - id: s4
+    label: "réduire à frémissements"
+    detail: "environ 10 min"
+    inputs: [s3]
+    technique: reduire
+    duration: 10
+  - id: s5
+    label: "ajouter paprika, saler"
+    inputs:
+      - s4
+      - line: "1 c. à soupe de paprika fumé"
+      - line: "Sel"
+    technique: assaisonner
+    duration: 2

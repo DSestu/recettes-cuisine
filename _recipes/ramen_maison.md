@@ -69,6 +69,8 @@ components:
 - Dashi
 
 country: "Japon"
+ingredient_ids:
+  "2 g de gingembre râpé ou en pâte": [gingembre]
 ---
 
 Ramen maison pour 2 personnes : nouilles fraîches à l'eau alcaline, char siu de poitrine de porc au cuiseur à riz puis doré au chalumeau, soupe soja-mirin et garnitures (chou, pousses de soja, ail).

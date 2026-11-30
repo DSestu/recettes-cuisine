@@ -1,0 +1,54 @@
+# Steps for _recipes/chouquettes.md — schema: scripts/validate_steps.py
+source_hash: 5cd2645e33d8
+steps:
+  - id: s0
+    label: "Préchauffer le four"
+    detail: "210 °C (th. 7)"
+    before: true
+    technique: prechauffer
+    duration: 10
+  - id: s1
+    label: "porter à ébullition"
+    inputs:
+      - line: "25 cl d'eau"
+      - line: "100 g de beurre doux"
+    technique: bouillir
+    duration: 4
+  - id: s2
+    label: "ajouter la farine hors du feu"
+    detail: "jusqu'à ce que la pâte se décolle"
+    inputs:
+      - s1
+      - line: "150 g de farine"
+      - line: "1/2 cuillerée à café de sel"
+      - line: "1/2 cuillerée à café de levure chimique"
+    technique: melanger
+    duration: 2
+  - id: s3
+    label: "laisser refroidir"
+    detail: "quelques instants"
+    inputs: [s2]
+    technique: refroidir
+    duration: 3
+  - id: s4
+    label: "ajouter sucre et œufs un à un"
+    detail: "fouetter énergiquement"
+    inputs:
+      - s3
+      - line: "1 cuillère à soupe rase de sucre semoule"
+      - line: "1 sachet de sucre vanillé"
+      - line: "3 œufs"
+    technique: fouetter
+    duration: 8
+  - id: s5
+    label: "déposer sur plaque"
+    detail: "cuillerées à café espacées"
+    inputs: [s4]
+    technique: dresser
+    duration: 4
+  - id: s6
+    label: "cuire"
+    detail: "15 à 20 min, 210 °C"
+    inputs: [s5]
+    technique: cuire-four
+    duration: 15

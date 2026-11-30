@@ -15,7 +15,7 @@ tags:
 - curry
 - pate de curry verte
 - huile d'arachide
-- oignons
+- oignon
 - citron kaffir
 - carottes
 - aubergines

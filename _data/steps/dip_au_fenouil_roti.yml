@@ -1,0 +1,51 @@
+# Steps for _recipes/dip_au_fenouil_roti.md — schema: scripts/validate_steps.py
+source_hash: a65ed5521f2a
+steps:
+  - id: s0
+    label: "Préchauffer le four"
+    detail: "200 °C"
+    before: true
+    technique: prechauffer
+    duration: 10
+  - id: s1
+    label: "couper en deux, ôter le cœur"
+    detail: "garder 2 c. à c. de feuilles"
+    inputs:
+      - line: "4 petits bulbes de fenouil (520 g)"
+    technique: couper
+    duration: 5
+  - id: s2
+    label: "mélanger ail et huile"
+    inputs:
+      - s1
+      - line: "2 gousses d'ail non pelées"
+      - line: "1 c. à s. d'huile d'olive"
+    technique: melanger
+    duration: 2
+  - id: s3
+    label: "enfourner"
+    detail: "30 min"
+    inputs: [s2]
+    technique: rotir
+    duration: 30
+  - id: s4
+    label: "laisser refroidir, peler l'ail"
+    inputs: [s3]
+    technique: refroidir
+    duration: 10
+  - id: s5
+    label: "mixer avec la crème fraîche"
+    detail: "consistance lisse"
+    inputs:
+      - s4
+      - line: "250 ml de crème fraîche"
+    technique: mixer
+    duration: 3
+  - id: s6
+    label: "ajouter le citron, servir"
+    detail: "parsemé des feuilles réservées"
+    inputs:
+      - s5
+      - line: "Quelques gouttes de jus de citron"
+    technique: servir
+    duration: 2

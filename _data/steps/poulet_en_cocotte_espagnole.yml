@@ -1,0 +1,63 @@
+# Steps for _recipes/poulet_en_cocotte_espagnole.md — schema: scripts/validate_steps.py
+source_hash: 578d39c47232
+steps:
+  - id: s0
+    label: "Préchauffer le four"
+    detail: "180 °C"
+    before: true
+    technique: prechauffer
+    duration: 10
+  - id: s1
+    label: "dorer le poulet"
+    detail: "par petites quantités"
+    inputs:
+      - line: "1 c. à s. d'huile d'olive"
+      - line: "4 pilons de poulet (600 g)"
+      - line: "4 hauts de cuisse de poulet (750 g)"
+    technique: dorer
+    duration: 12
+  - id: s2
+    label: "faire revenir l'oignon"
+    detail: "dans la même cocotte"
+    inputs:
+      - line: "1 gros oignon (200 g) finement haché"
+    technique: revenir
+    duration: 5
+  - id: s3
+    label: "assembler dans la cocotte"
+    detail: "poulet, légumes, bouillon, vin, aromates"
+    inputs:
+      - s1
+      - s2
+      - line: "4 pommes de terre (750 g) coupées en quatre"
+      - line: "80 g de pignons de pin grillés"
+      - line: "80 g d'amandes mondées"
+      - line: "750 ml de bouillon de poulet"
+      - line: "250 ml de vin blanc sec"
+      - line: "80 ml de jus de citron"
+      - line: "4 gousses d'ail écrasées"
+      - line: "2 c. à s. de feuilles de thym frais"
+      - { line: "1 botte de persil plat hachée", part: moitié }
+    technique: ajouter
+    duration: 5
+  - id: s4
+    label: "couvrir, cuire au four"
+    detail: "ébullition, puis 1 h"
+    inputs: [s3]
+    technique: braiser
+    duration: 60
+  - id: s5
+    label: "cuire les haricots verts"
+    detail: "eau ou vapeur, égoutter"
+    inputs:
+      - line: "500 g de jeunes haricots verts parés"
+    technique: cuire-vapeur
+    duration: 10
+  - id: s6
+    label: "servir, parsemer de persil"
+    inputs:
+      - s4
+      - s5
+      - { line: "1 botte de persil plat hachée", part: reste }
+    technique: servir
+    duration: 3

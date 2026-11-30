@@ -1,0 +1,70 @@
+# Steps for _recipes/beignets_de_chorizo.md — schema: scripts/validate_steps.py
+source_hash: 51e9d139b9d3
+steps:
+  - id: s1
+    label: "faire revenir chorizo, piments"
+    inputs:
+      - { line: "60 ml d'huile d'olive", part: "2 c. à c." }
+      - line: "1 chorizo coupé en petits morceaux"
+      - line: "2 piments doux rouges émincés très finement"
+    technique: revenir
+    duration: 6
+  - id: s2
+    label: "égoutter sur papier absorbant"
+    inputs: [s1]
+    technique: egoutter
+    duration: 2
+  - id: s3
+    label: "fouetter la pâte"
+    detail: "huile versée progressivement"
+    inputs:
+      - line: "150 g de farine"
+      - line: "55 g de fécule de maïs"
+      - line: "½ c. à c. de levure chimique"
+      - { line: "60 ml d'huile d'olive", part: reste }
+      - line: "3 gousses d'ail écrasées"
+      - { line: "3 œufs, blancs et jaunes séparés", part: jaunes }
+      - line: "180 ml de bière"
+    technique: fouetter
+    duration: 5
+  - id: s4
+    label: "couvrir, laisser reposer"
+    detail: "30 min, température ambiante"
+    inputs: [s3]
+    technique: reposer
+    duration: 30
+  - id: s5
+    label: "monter les blancs en neige"
+    detail: "ferme"
+    inputs:
+      - { line: "3 œufs, blancs et jaunes séparés", part: blancs }
+    technique: monter
+    duration: 5
+  - id: s6
+    label: "incorporer chorizo et fromage"
+    inputs:
+      - s4
+      - s2
+      - line: "75 g de manchego râpé"
+      - line: "Quelques brins de persil ciselés"
+    technique: incorporer
+    duration: 3
+  - id: s7
+    label: "ajouter les blancs"
+    detail: "délicatement"
+    inputs: [s6, s5]
+    technique: incorporer
+    duration: 3
+  - id: s8
+    label: "frire les beignets"
+    detail: "par cuillerées, jusqu'à dorés"
+    inputs:
+      - s7
+      - line: "Huile végétale"
+    technique: frire
+    duration: 15
+  - id: s9
+    label: "égoutter, servir rapidement"
+    inputs: [s8]
+    technique: servir
+    duration: 2

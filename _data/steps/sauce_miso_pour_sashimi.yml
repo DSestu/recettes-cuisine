@@ -1,0 +1,31 @@
+# Steps for _components/sauce_miso_pour_sashimi.md — schema: scripts/validate_steps.py
+source_hash: "ce7917edb737"
+steps:
+  - id: s1
+    label: "chauffer à feu doux"
+    detail: "sans bouillir, jusqu'à sucre dissous"
+    inputs:
+      - line: "2 c. à s. de miso blanc"
+      - line: "1 c. à s. de mirin"
+      - line: "1 c. à s. de saké"
+      - line: "1 c. à s. de sucre"
+    technique: chauffer
+    active: true
+    duration: 5
+  - id: s2
+    label: "retirer du feu, refroidir"
+    detail: "10 min"
+    inputs: [s1]
+    technique: refroidir
+    duration: 10
+  - id: s3
+    label: "ajouter les assaisonnements"
+    inputs: [s2]
+    technique: ajouter
+    duration: 2
+  - id: s4
+    label: "couvrir, réfrigérer"
+    detail: "jusqu'au moment de servir"
+    inputs: [s3]
+    technique: refrigerer
+    duration: 30

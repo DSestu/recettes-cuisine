@@ -1,0 +1,82 @@
+# Steps for _recipes/tiramisu_aux_framboises.md — schema: scripts/validate_steps.py
+source_hash: 3187cc0f89f0
+steps:
+  - id: s1
+    label: "écraser les framboises"
+    detail: "garder quelques entières, sucrer"
+    inputs:
+      - { line: "250 g de framboises (fraîches ou surgelées, décongelées et égouttées)", part: écrasées }
+      - { line: "80 g de sucre en poudre (à répartir)", qty: "20 g" }
+    technique: ecraser
+    duration: 4
+  - id: s2
+    label: "fouetter jusqu'à mousseux"
+    inputs:
+      - { line: "3 œufs (blancs et jaunes séparés)", part: jaunes }
+      - { line: "80 g de sucre en poudre (à répartir)", qty: "50 g" }
+    technique: fouetter
+    duration: 4
+  - id: s3
+    label: "incorporer le mascarpone"
+    detail: "crème lisse, sans grumeaux"
+    inputs:
+      - s2
+      - line: "200 g de mascarpone"
+    technique: fouetter
+    duration: 3
+  - id: s4
+    label: "monter les blancs en neige"
+    detail: "bien ferme, + 10 g de sucre"
+    inputs:
+      - { line: "3 œufs (blancs et jaunes séparés)", part: blancs }
+      - { line: "80 g de sucre en poudre (à répartir)", qty: "10 g" }
+    technique: monter
+    duration: 5
+  - id: s5
+    label: "incorporer les blancs"
+    detail: "mouvements enveloppants"
+    inputs: [s3, s4]
+    technique: incorporer
+    duration: 3
+  - id: s6
+    label: "concasser les pistaches"
+    inputs:
+      - line: "50 g de pistaches natures, décortiquées (concassées)"
+    technique: hacher
+    duration: 3
+  - id: s7
+    label: "émietter ½ des spéculoos"
+    detail: "au fond des verres"
+    inputs:
+      - { line: "16 spéculoos", part: moitié }
+    technique: emietter
+    duration: 3
+  - id: s8
+    label: "framboises, puis crème"
+    detail: "une couche de chaque"
+    inputs: [s7, s1, s5]
+    technique: assembler
+    duration: 4
+  - id: s9
+    label: "recommencer avec le reste"
+    detail: "spéculoos, framboises, crème"
+    inputs:
+      - s8
+      - { line: "16 spéculoos", part: reste }
+    technique: assembler
+    duration: 5
+  - id: s10
+    label: "décorer"
+    detail: "framboises entières, pistaches"
+    inputs:
+      - s9
+      - { line: "250 g de framboises (fraîches ou surgelées, décongelées et égouttées)", part: entières }
+      - s6
+    technique: dresser
+    duration: 3
+  - id: s11
+    label: "réfrigérer"
+    detail: "2 h min., idéalement 4 h"
+    inputs: [s10]
+    technique: refrigerer
+    duration: 120

@@ -1,0 +1,95 @@
+# Steps for _recipes/nouilles_chiang_mai.md — schema: scripts/validate_steps.py
+source_hash: a68b199c7a2a
+steps:
+  - id: s1
+    label: "frire 100 g de nouilles"
+    detail: "en plusieurs tournées, croustillantes"
+    inputs:
+      - line: "huile végétale pour la friture"
+      - { line: "500 g de nouilles fraîches aux œufs", qty: "100 g" }
+    technique: frire
+    duration: 6
+  - id: s2
+    label: "frire l'oignon"
+    detail: "même huile, doré et croustillant"
+    inputs:
+      - line: "1 oignon jaune émincé"
+    technique: frire
+    duration: 5
+  - id: s3
+    label: "réunir dans un saladier"
+    inputs:
+      - s1
+      - s2
+      - line: "2 oignons verts émincés"
+      - line: "1 poignée de feuilles de coriandre entières"
+    technique: assembler
+    duration: 2
+  - id: s4
+    label: "chauffer curry, ail, curcuma"
+    detail: "jusqu'à ce que ça embaume"
+    inputs:
+      - line: "75 g de pâte de curry rouge"
+      - line: "2 gousses d'ail pilées"
+      - line: "1 pincée de curcuma moulu"
+    technique: revenir
+    duration: 3
+  - id: s5
+    label: "verser eau et lait de coco"
+    detail: "frémir 2 min en remuant"
+    inputs:
+      - s4
+      - line: "500 ml d'eau"
+      - line: "400 ml de lait de coco"
+    technique: cuire
+    active: true
+    duration: 4
+  - id: s6
+    label: "cuire le poulet émincé"
+    detail: "5 min en remuant"
+    inputs:
+      - s5
+      - line: "500 g de blanc de poulet émincé"
+    technique: cuire
+    active: true
+    duration: 5
+  - id: s7
+    label: "incorporer les assaisonnements"
+    detail: "jusqu'à dissolution du sucre"
+    inputs:
+      - s6
+      - line: "60 ml de sauce de poisson"
+      - line: "1 c. à s. de sauce soja"
+      - line: "2 c. à s. de sucre de palme râpé ou sucre roux"
+      - line: "2 c. à c. de jus de citron vert"
+    technique: incorporer
+    duration: 3
+  - id: s8
+    label: "ajouter la coriandre ciselée"
+    inputs:
+      - s7
+      - line: "2 c. à s. de feuilles de coriandre ciselées"
+    technique: ajouter
+    duration: 1
+  - id: s9
+    label: "assouplir à l'eau bouillante"
+    detail: "séparer à la fourchette, égoutter"
+    inputs:
+      - { line: "500 g de nouilles fraîches aux œufs", qty: "400 g" }
+    technique: tremper
+    duration: 2
+  - id: s10
+    label: "répartir dans 4 bols"
+    detail: "avec le poulet et son liquide"
+    inputs: [s9, s8]
+    technique: dresser
+    duration: 3
+  - id: s11
+    label: "garnir, servir aussitôt"
+    detail: "nouilles frites, oignon frit, piment"
+    inputs:
+      - s10
+      - s3
+      - line: "1 piment rouge frais épépiné et émincé"
+    technique: servir
+    duration: 2

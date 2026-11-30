@@ -1,0 +1,83 @@
+# Steps for _recipes/avoines_facon_risotto_courge_bleu_noix.md — schema: scripts/validate_steps.py
+source_hash: 0f8c5de81164
+steps:
+  - id: s1
+    label: "peler, couper en cubes"
+    inputs:
+      - line: "1 courge butternut"
+    technique: couper
+    duration: 10
+  - id: s2
+    label: "cuire à l'eau bouillante"
+    detail: "15 min, eau salée"
+    inputs: [s1]
+    technique: bouillir
+    duration: 15
+  - id: s3
+    label: "égoutter, réduire en purée"
+    inputs: [s2]
+    technique: mixer
+    duration: 5
+  - id: s4
+    label: "peler, émincer finement"
+    inputs:
+      - line: "1 oignon"
+      - line: "1 gousse d'ail"
+    technique: emincer
+    duration: 5
+  - id: s5
+    label: "faire revenir sans coloration"
+    inputs:
+      - s4
+      - line: "1 c. à soupe d'huile d'olive"
+    technique: revenir
+    duration: 5
+  - id: s6
+    label: "ajouter les avoines, dorer"
+    detail: "1 min en remuant"
+    inputs:
+      - s5
+      - line: "400 g d'avoines Alpina"
+    technique: dorer
+    duration: 1
+  - id: s7
+    label: "déglacer, laisser réduire"
+    inputs:
+      - s6
+      - line: "30 cl de vin blanc sec"
+    technique: deglacer
+    duration: 5
+  - id: s8
+    label: "verser le bouillon chaud"
+    detail: "louche par louche, jusqu à crémeux"
+    inputs:
+      - s7
+      - line: "1 L de bouillon"
+    technique: cuire
+    active: true
+    duration: 20
+  - id: s9
+    label: "incorporer purée et fourme"
+    detail: "saler, poivrer"
+    inputs:
+      - s8
+      - s3
+      - { line: "100 g de fourme de Montbrison (+ 20 g pour le service)", part: cuisson }
+      - line: "Sel et poivre"
+    technique: incorporer
+    duration: 3
+  - id: s10
+    label: "concasser, griller à sec"
+    inputs:
+      - line: "40 g de noix"
+    technique: griller
+    duration: 5
+  - id: s11
+    label: "parsemer de noix, servir"
+    detail: "avec dés de fourme"
+    inputs:
+      - s9
+      - s10
+      - { line: "100 g de fourme de Montbrison (+ 20 g pour le service)", part: service }
+    technique: servir
+    duration: 3

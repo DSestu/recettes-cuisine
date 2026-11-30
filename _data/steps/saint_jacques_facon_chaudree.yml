@@ -1,0 +1,88 @@
+# Steps for _recipes/saint_jacques_facon_chaudree.md — schema: scripts/validate_steps.py
+source_hash: ce187b17150e
+steps:
+  - id: s1
+    label: "peler, couper en cubes"
+    detail: "pommes de terre et carotte"
+    inputs:
+      - line: "400 g de pommes de terre"
+      - line: "1 carotte"
+    technique: couper
+    duration: 8
+  - id: s2
+    label: "peler, émincer l'oignon"
+    inputs:
+      - line: "1 oignon"
+    technique: emincer
+    duration: 3
+  - id: s3
+    label: "couper céleri et poireau"
+    detail: "en fines tranches"
+    inputs:
+      - line: "1 petite branche de céleri"
+      - line: "1/2 blanc de poireau"
+    technique: couper
+    duration: 4
+  - id: s4
+    label: "couper le poisson en morceaux"
+    inputs:
+      - line: "200 g de filet de poisson blanc"
+    technique: couper
+    duration: 3
+  - id: s5
+    label: "porter vin, eau, laurier"
+    detail: "35 cl d'eau, frémissement"
+    inputs:
+      - line: "20 cl de vin blanc sec"
+      - line: "1 feuille de laurier"
+    technique: chauffer
+    duration: 5
+  - id: s6
+    label: "pocher crevettes et poisson"
+    detail: "réserver, garder le jus"
+    inputs:
+      - s5
+      - s4
+      - line: "4 crevettes"
+    technique: pocher
+    duration: 5
+  - id: s7
+    label: "beurre, cuire l.oignon"
+    detail: "5 min, feu moyen"
+    inputs:
+      - line: "1 noix de beurre"
+      - s2
+    technique: revenir
+    duration: 5
+  - id: s8
+    label: "ajouter légumes et jus, cuire"
+    detail: "25 min environ, salé"
+    inputs:
+      - s7
+      - s1
+      - s3
+      - s6
+      - line: "Sel"
+    technique: mijoter
+    duration: 25
+  - id: s9
+    label: "épaissir à la fécule"
+    detail: "délayée à l'eau froide, remuer"
+    inputs:
+      - s8
+      - line: "1 c. à soupe rase de fécule de maïs"
+    technique: cuire
+    active: true
+    duration: 3
+  - id: s10
+    label: "ajouter le reste, servir"
+    detail: "Saint-Jacques juste cuites"
+    inputs:
+      - s9
+      - line: "12 noix de Saint-Jacques de la baie de Saint-Brieuc"
+      - line: "15 cl de lait"
+      - line: "15 cl de crème fraîche"
+      - line: "2 branches de persil"
+      - line: "Poivre"
+    technique: servir
+    duration: 5

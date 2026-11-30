@@ -1,0 +1,46 @@
+# Steps for _recipes/ailes_de_poulet_sautees.md — schema: scripts/validate_steps.py
+source_hash: cdc359f92d58
+steps:
+  - id: s1
+    label: "couper les ailes en deux"
+    detail: "sans la pointe"
+    inputs:
+      - line: "1 kg d'ailes de poulet"
+    technique: couper
+    duration: 8
+  - id: s2
+    label: "mélanger, mariner"
+    detail: "3 h min. au réfrigérateur"
+    inputs:
+      - s1
+      - line: "3 gousses d'ail écrasées"
+      - line: "1 c. à s. de gingembre frais râpé"
+      - line: "2 c. à s. de sauce hoisin"
+      - line: "2 c. à s. de xérès"
+      - line: "2 c. à s. de miel"
+    technique: mariner
+    duration: 180
+  - id: s3
+    label: "faire sauter à couvert"
+    detail: "10 min, sans égoutter"
+    inputs:
+      - s2
+      - line: "1 c. à s. d'huile d'arachide"
+    technique: sauter
+    duration: 10
+  - id: s4
+    label: "faire revenir sans couvercle"
+    detail: "10 min, jusqu'à belle coloration"
+    inputs: [s3]
+    technique: revenir
+    duration: 10
+  - id: s5
+    label: "ajouter les légumes, sauter"
+    detail: "jusqu'à bok choy juste tendre"
+    inputs:
+      - s4
+      - line: "230 g de pousses de bambou égouttées, en tranches"
+      - line: "6 ciboules hachées grossièrement"
+      - line: "300 g de bok choy coupé grossièrement"
+    technique: sauter
+    duration: 5

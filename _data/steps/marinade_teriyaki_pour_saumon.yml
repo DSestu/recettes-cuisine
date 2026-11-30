@@ -1,0 +1,19 @@
+# Steps for _recipes/marinade_teriyaki_pour_saumon.md — schema: scripts/validate_steps.py
+source_hash: 1241d3aa4596
+steps:
+  - id: s1
+    label: "mélanger les ingrédients"
+    detail: "jusqu'à dissolution du sucre"
+    inputs:
+      - line: "160 ml de sauce soja japonaise"
+      - line: "160 ml de mirin"
+      - line: "2 c. à s. de saké"
+      - line: "1 c. à s. de sucre"
+    technique: melanger
+    duration: 5
+  - id: s2
+    label: "faire bouillir, mijoter"
+    detail: "5 min, après usage en marinade"
+    inputs: [s1]
+    technique: mijoter
+    duration: 5

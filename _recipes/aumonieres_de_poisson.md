@@ -31,6 +31,8 @@ ingredients:
 - Huile végétale pour friture
 
 country: "Chine"
+ingredient_ids:
+  "24 carrés de pâte pour pâtés impériaux": [pate a pates imperiaux]
 ---
 
 Pour 24 aumônières.

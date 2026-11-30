@@ -1,0 +1,97 @@
+# Steps for _recipes/petit_choux_pistache.md — schema: scripts/validate_steps.py
+source_hash: 34b6fad6b167
+steps:
+  - id: s0
+    label: "Préchauffer le four"
+    detail: "180 °C"
+    before: true
+    technique: prechauffer
+    duration: 15
+  - id: s1
+    label: "porter à ébullition"
+    detail: "10 cl d'eau, beurre, sucre, sel"
+    inputs:
+      - line: "50 g de beurre"
+      - line: "1 pincée de sucre"
+      - line: "Sel"
+    technique: bouillir
+    duration: 5
+  - id: s2
+    label: "ajouter la farine, mélanger"
+    detail: "d'un seul coup, vivement"
+    inputs:
+      - s1
+      - line: "65 g de farine"
+    technique: melanger
+    duration: 2
+  - id: s3
+    label: "dessécher la pâte"
+    detail: "feu doux, jusqu'à boule décollée"
+    inputs: [s2]
+    technique: cuire
+    active: true
+    duration: 3
+  - id: s4
+    label: "laisser tiédir"
+    inputs: [s3]
+    technique: refroidir
+    duration: 5
+  - id: s5
+    label: "incorporer les œufs"
+    detail: "un par un, pâte lisse et brillante"
+    inputs:
+      - s4
+      - line: "2 œufs"
+    technique: incorporer
+    duration: 5
+  - id: s6
+    label: "dresser 12 petits choux"
+    detail: "plaque, papier cuisson"
+    inputs: [s5]
+    technique: dresser
+    duration: 8
+  - id: s7
+    label: "cuire 25 min"
+    detail: "180 °C"
+    inputs: [s6]
+    technique: cuire-four
+    duration: 25
+  - id: s8
+    label: "refroidir sur une grille"
+    inputs: [s7]
+    technique: refroidir
+    duration: 30
+  - id: s9
+    label: "mélanger pistache et crème"
+    detail: "nappage souple"
+    inputs:
+      - line: "30 g de pâte de pistache (pour le nappage)"
+      - line: "2 c. à soupe de crème liquide"
+    technique: melanger
+    duration: 3
+  - id: s10
+    label: "percer, garnir de crème"
+    detail: "crème pâtissière pistache, douille fine"
+    inputs: [s8]
+    technique: assembler
+    duration: 10
+  - id: s11
+    label: "déposer le nappage"
+    detail: "1 cuillerée par chou"
+    inputs: [s10, s9]
+    technique: napper
+    duration: 5
+  - id: s12
+    label: "parsemer de pistaches"
+    detail: "aussitôt"
+    inputs:
+      - s11
+      - line: "30 g de pistaches non salées concassées"
+    technique: saupoudrer
+    duration: 2
+  - id: s13
+    label: "réfrigérer"
+    detail: "2 h min."
+    inputs: [s12]
+    technique: refrigerer
+    duration: 120

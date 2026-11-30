@@ -1,0 +1,22 @@
+# Steps for _components/marinade_satay.md — schema: scripts/validate_steps.py
+source_hash: 316f87255518
+steps:
+  - id: s1
+    label: "mélanger tous les ingrédients"
+    inputs:
+      - line: "¼ de c. à c. de cinq-épices"
+      - line: "½ c. à c. de sambal oelek"
+      - line: "1 c. à c. de poudre de curry doux"
+      - line: "60 ml de sauce satay"
+      - line: "1 c. à s. de sauce soja"
+      - line: "1 c. à s. de xérès sec"
+      - line: "1 c. à c. de fécule de maïs"
+      - line: "1 c. à c. de sucre"
+    technique: melanger
+    duration: 3
+  - id: s2
+    label: "mariner crevettes ou viande"
+    detail: "3 h min., couvert, au frais"
+    inputs: [s1]
+    technique: mariner
+    duration: 180

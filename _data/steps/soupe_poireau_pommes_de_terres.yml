@@ -1,0 +1,54 @@
+# Steps for _recipes/soupe_poireau_pommes_de_terres.md — schema: scripts/validate_steps.py
+source_hash: cd2f64db5aa2
+steps:
+  - id: s0
+    label: "Faire bouillir de l'eau salée"
+    detail: "1,5 litre"
+    inputs:
+      - { line: "Sel, poivre", part: sel }
+    before: true
+    technique: bouillir
+    duration: 10
+  - id: s1
+    label: "éplucher, laver"
+    inputs:
+      - line: "500 g de pommes de terre"
+    technique: eplucher
+    duration: 4
+  - id: s2
+    label: "laver, couper les poireaux"
+    detail: "tronçons de 1 cm, aux ciseaux"
+    inputs:
+      - line: "4 poireaux moyens"
+    technique: couper
+    duration: 6
+  - id: s3
+    label: "faire revenir au beurre"
+    detail: "jusqu'à ce qu'ils rendent leur eau"
+    inputs:
+      - s2
+      - line: "30 g de beurre"
+    technique: revenir
+    duration: 7
+  - id: s4
+    label: "ajouter eau et pommes de terre"
+    detail: "eau bouillante, cuire 20 min"
+    inputs: [s3, s1]
+    technique: mijoter
+    duration: 20
+  - id: s5
+    label: "poivrer, ajouter la crème"
+    detail: "5 min avant de servir, remuer"
+    inputs:
+      - s4
+      - { line: "Sel, poivre", part: poivre }
+      - line: "10 cl de crème fraîche"
+      - line: "Facultatif, 2 paquets de couennes cuites"
+    technique: cuire
+    duration: 5
+  - id: s6
+    label: "verser en soupière, servir"
+    detail: "bien chaud"
+    inputs: [s5]
+    technique: servir
+    duration: 2

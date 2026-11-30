@@ -1,0 +1,46 @@
+# Steps for _recipes/travers_de_porc_moutarde_miel_pommes.md — schema: scripts/validate_steps.py
+source_hash: 52aee7348a3d
+steps:
+  - id: s0
+    label: "Préchauffer le four"
+    detail: "160 °C"
+    before: true
+    technique: prechauffer
+    duration: 15
+  - id: s1
+    label: "badigeonner de marinade"
+    detail: "au frais 30 min min."
+    inputs:
+      - line: "800 g de travers de porc"
+    technique: mariner
+    duration: 35
+  - id: s2
+    label: "nettoyer, couper en quartiers"
+    detail: "ôter le trognon"
+    inputs:
+      - line: "5 pommes type Golden"
+    technique: couper
+    duration: 8
+  - id: s3
+    label: "couper en deux"
+    detail: "dans l'épaisseur"
+    inputs:
+      - line: "1 tête d'ail"
+    technique: couper
+    duration: 2
+  - id: s4
+    label: "disposer dans un plat"
+    detail: "viande, pommes, ail"
+    inputs: [s1, s2, s3]
+    technique: assembler
+    duration: 3
+  - id: s5
+    label: "arroser d'huile, enfourner"
+    detail: "1 h 30, pommes retirées à mi-cuisson"
+    inputs:
+      - s4
+      - line: "Huile d'olive (pour arroser)"
+      - line: "Sel"
+      - line: "Poivre"
+    technique: cuire-four
+    duration: 90

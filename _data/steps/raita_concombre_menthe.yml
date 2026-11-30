@@ -1,0 +1,12 @@
+# Steps for _components/raita_concombre_menthe.md — schema: scripts/validate_steps.py
+source_hash: ab509e897d18
+steps:
+  - id: s1
+    label: "mélanger, assaisonner"
+    inputs:
+      - line: "280 g de yaourt"
+      - line: "1 petit concombre (130 g) épépiné et haché"
+      - line: "1 c. à s. de menthe hachée"
+      - line: "1 pincée de cumin moulu"
+    technique: melanger
+    duration: 8

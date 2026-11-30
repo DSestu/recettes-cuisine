@@ -1,0 +1,28 @@
+# Steps for _components/pates_fraiches_raviolis.md — schema: scripts/validate_steps.py
+source_hash: bd5fa24eda99
+steps:
+  - id: s1
+    label: "mélanger"
+    inputs:
+      - line: "100 g de farine"
+      - line: "1 œuf"
+      - line: "20 g d'huile d'olive"
+    technique: melanger
+    duration: 3
+  - id: s2
+    label: "pétrir, ajuster l'humidité"
+    detail: "eau tiède salée si trop sèche"
+    inputs: [s1]
+    technique: petrir
+    duration: 8
+  - id: s3
+    label: "filmer"
+    inputs: [s2]
+    technique: filmer
+    duration: 1
+  - id: s4
+    label: "réfrigérer"
+    detail: "1 h"
+    inputs: [s3]
+    technique: refrigerer
+    duration: 60

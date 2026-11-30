@@ -1,0 +1,12 @@
+# Steps for _components/sauce_pimentee_au_dashi_et_shichimi.md — schema: scripts/validate_steps.py
+source_hash: dcecc7f81904
+steps:
+  - id: s1
+    label: "mélanger les ingrédients"
+    inputs:
+      - line: "60 ml de sauce soja japonaise"
+      - line: "1 c. à c. de dashi en granulés"
+      - line: "1/4 de c. à c. de sept-épices japonais (shichimi togarashi)"
+      - line: "2 cm de gingembre frais (10 g), finement râpé"
+    technique: melanger
+    duration: 5

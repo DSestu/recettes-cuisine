@@ -1,0 +1,66 @@
+# Steps for _recipes/tajine_poulet_dattes_miel.md — schema: scripts/validate_steps.py
+source_hash: 7f7b3c2c70f5
+steps:
+  - id: s1
+    label: "couper en aiguillettes"
+    detail: "3 cm"
+    inputs:
+      - line: "1 kg de blancs de poulet"
+    technique: couper
+    duration: 5
+  - id: s2
+    label: "faire colorer le poulet"
+    detail: "puis égoutter sur papier absorbant"
+    inputs:
+      - s1
+      - { line: "2 c. à s. d'huile d'olive", qty: "1 c. à s." }
+    technique: dorer
+    duration: 8
+  - id: s3
+    label: "faire revenir oignons, épices"
+    detail: "jusqu'à ce que les oignons fondent"
+    inputs:
+      - { line: "2 c. à s. d'huile d'olive", qty: "1 c. à s." }
+      - line: "2 oignons jaunes (300 g) en tranches fines"
+      - line: "4 gousses d'ail écrasées"
+      - line: "1 c. à c. de graines de cumin"
+      - line: "1 c. à c. de coriandre moulue"
+      - line: "1 c. à c. de gingembre moulu"
+      - line: "1 c. à c. de curcuma moulu"
+      - line: "1 c. à c. de cannelle"
+      - line: "1/2 c. à c. de piment en poudre"
+      - line: "1/4 de c. à c. de noix de muscade râpée"
+    technique: revenir
+    duration: 12
+  - id: s4
+    label: "remettre viande, mouiller"
+    detail: "couvert, mijoter 1 h"
+    inputs:
+      - s3
+      - s2
+      - line: "375 ml de bouillon de volaille"
+      - line: "250 ml d'eau"
+    technique: mijoter
+    duration: 60
+  - id: s5
+    label: "cuire sans couvercle"
+    detail: "30 min, feu doux, sauce épaissie"
+    inputs: [s4]
+    technique: reduire
+    duration: 30
+  - id: s6
+    label: "ajouter dattes, miel, amandes"
+    inputs:
+      - s5
+      - line: "70 g de dattes dénoyautées et coupées en deux"
+      - line: "90 g de miel"
+      - line: "80 g d'amandes effilées grillées"
+    technique: ajouter
+    duration: 3
+  - id: s7
+    label: "parsemer de coriandre, servir"
+    inputs:
+      - s6
+      - line: "1 c. à s. de coriandre ciselée"
+    technique: servir
+    duration: 1

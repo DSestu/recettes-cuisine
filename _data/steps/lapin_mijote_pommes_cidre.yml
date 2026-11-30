@@ -1,0 +1,63 @@
+# Steps for _recipes/lapin_mijote_pommes_cidre.md — schema: scripts/validate_steps.py
+source_hash: "9d8fa26e68d2"
+steps:
+  - id: s1
+    label: "éplucher, émincer en rondelles"
+    inputs:
+      - line: "2 oignons roses"
+    technique: emincer
+    duration: 3
+  - id: s2
+    label: "faire revenir les oignons"
+    detail: "5 min, feu moyen"
+    inputs:
+      - s1
+      - line: "2 c. à soupe d'huile d'olive"
+    technique: revenir
+    duration: 5
+  - id: s3
+    label: "faire dorer le lapin"
+    detail: "sur toutes les faces"
+    inputs:
+      - s2
+      - line: "3 cuisses de lapin"
+      - line: "3 râbles de lapin"
+    technique: dorer
+    duration: 8
+  - id: s4
+    label: "verser cidre, thym, romarin"
+    inputs:
+      - s3
+      - line: "75 cl de cidre brut"
+      - line: "1 petit verre de calvados (facultatif)"
+      - line: "Quelques branches de thym"
+      - line: "Quelques branches de romarin"
+      - line: "Sel et poivre"
+    technique: verser
+    duration: 3
+  - id: s5
+    label: "laver les pommes"
+    inputs:
+      - line: "6 pommes"
+    technique: laver
+    duration: 2
+  - id: s6
+    label: "cuire à couvert"
+    detail: "40 min, pommes ajoutées après 10 min"
+    inputs: [s4, s5]
+    technique: mijoter
+    duration: 40
+  - id: s7
+    label: "ajouter la crème, réduire"
+    detail: "lapin et pommes réservés au chaud"
+    inputs:
+      - s6
+      - line: "4 c. à soupe de crème fraîche"
+    technique: reduire
+    duration: 8
+  - id: s8
+    label: "remettre le lapin, servir"
+    detail: "avec les pommes fondantes"
+    inputs: [s7]
+    technique: servir
+    duration: 2

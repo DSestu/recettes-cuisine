@@ -1,0 +1,41 @@
+# Steps for _components/sauce_chili_aigre_douce.md — schema: scripts/validate_steps.py
+source_hash: 1732b026f552
+steps:
+  - id: s1
+    label: "peler, épépiner, hacher"
+    inputs:
+      - line: "2 petits piments rouges"
+    technique: hacher
+    duration: 5
+  - id: s2
+    label: "peler, presser"
+    inputs:
+      - line: "1 gousse d'ail"
+    technique: eplucher
+    duration: 2
+  - id: s3
+    label: "assembler, faire frémir"
+    detail: "5 min en fouettant"
+    inputs:
+      - s1
+      - s2
+      - line: "70 g de sucre"
+      - line: "4 c. à soupe de vinaigre de riz"
+      - line: "2 c. à soupe de sauce soja"
+      - line: "Sauce chili aigre-douce"
+    technique: cuire
+    active: true
+    duration: 6
+  - id: s4
+    label: "ajouter la fécule délayée"
+    detail: "1 min de cuisson"
+    inputs:
+      - s3
+      - line: "1 c. à café de fécule de maïs"
+    technique: incorporer
+    duration: 2
+  - id: s5
+    label: "laisser refroidir"
+    inputs: [s4]
+    technique: refroidir
+    duration: 10

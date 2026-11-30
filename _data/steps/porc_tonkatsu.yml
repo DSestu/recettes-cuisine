@@ -1,0 +1,67 @@
+# Steps for _recipes/porc_tonkatsu.md — schema: scripts/validate_steps.py
+source_hash: d087ecf2d6f3
+steps:
+  - id: s1
+    label: "tremper, égoutter"
+    detail: "5 min, eau glacée"
+    inputs:
+      - line: "300 g de chou blanc coupé en fines lanières"
+    technique: tremper
+    duration: 5
+  - id: s2
+    label: "aplatir les escalopes"
+    detail: "maillet à viande"
+    inputs:
+      - line: "4 escalopes de porc (600 g)"
+    technique: faconner
+    duration: 4
+  - id: s3
+    label: "fariner"
+    inputs:
+      - s2
+      - line: "35 g de farine"
+    technique: fariner
+    duration: 2
+  - id: s4
+    label: "mélanger œufs et eau"
+    inputs:
+      - line: "2 œufs légèrement battus"
+      - line: "2 c. à c. d'eau"
+    technique: melanger
+    duration: 2
+  - id: s5
+    label: "tremper dans l'œuf, paner"
+    inputs:
+      - s3
+      - s4
+      - line: "100 g de chapelure japonaise (panko)"
+    technique: faconner
+    duration: 5
+  - id: s6
+    label: "frire le porc"
+    detail: "5 min, en retournant"
+    inputs:
+      - s5
+      - line: "huile pour friture"
+    technique: frire
+    duration: 8
+  - id: s7
+    label: "égoutter, couper en biais"
+    detail: "morceaux de 2 cm"
+    inputs: [s6]
+    technique: couper
+    duration: 3
+  - id: s8
+    label: "dresser le porc sur le chou"
+    inputs: [s1, s7]
+    technique: dresser
+    duration: 2
+  - id: s9
+    label: "servir avec citron et moutarde"
+    detail: "et sauce tonkatsu"
+    inputs:
+      - s8
+      - line: "1 citron (140 g) coupé en quartiers"
+      - line: "3 c. à c. de moutarde japonaise (wagarashi)"
+    technique: servir
+    duration: 1

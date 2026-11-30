@@ -1,0 +1,34 @@
+# Steps for _recipes/cotes_de_boeuf_braisees.md — schema: scripts/validate_steps.py
+source_hash: 40712b5a1cca
+steps:
+  - id: s1
+    label: "couper en morceaux"
+    inputs:
+      - line: "2 kg de carrés de côtes de bœuf"
+    technique: couper
+    duration: 10
+  - id: s2
+    label: "mélanger la sauce"
+    inputs:
+      - line: "190 g de sauce hoisin"
+      - line: "60 ml de sauce soja à teneur réduite en sel"
+      - line: "60 ml de mirin"
+      - line: "2 lanières de zeste d'orange de 3 cm"
+      - line: "90 g de miel"
+      - line: "5 cm de gingembre frais (25 g), râpé"
+      - line: "3 gousses d'ail écrasées"
+      - line: "1 long piment rouge frais, émincé"
+      - line: "2 c. à c. d'huile de sésame"
+    technique: melanger
+    duration: 10
+  - id: s3
+    label: "mijoter au mijoteur"
+    detail: "8 h à basse température"
+    inputs: [s1, s2]
+    technique: mijoter
+    duration: 480
+  - id: s4
+    label: "découper, napper, servir"
+    inputs: [s3]
+    technique: servir
+    duration: 5

@@ -1,0 +1,52 @@
+# Steps for _recipes/sandwichs_glaces_petits_beurre_amandes.md — schema: scripts/validate_steps.py
+source_hash: ed9b2508f367
+steps:
+  - id: s1
+    label: "fouetter jusqu'à lisse"
+    inputs:
+      - line: "250 g de mascarpone"
+      - line: "25 cl de crème fleurette entière"
+      - line: "60 g de sucre glace"
+      - line: "1 sachet de sucre vanillé"
+      - line: "1 c. à soupe de miel"
+    technique: fouetter
+    duration: 5
+  - id: s2
+    label: "mettre au réfrigérateur"
+    detail: "1 h"
+    inputs: [s1]
+    technique: refrigerer
+    duration: 60
+  - id: s3
+    label: "turbiner en sorbetière"
+    detail: "30 min env., glace crémeuse"
+    inputs: [s2]
+    technique: congeler
+    duration: 30
+  - id: s4
+    label: "dorer les amandes à sec"
+    detail: "quelques minutes, puis refroidir"
+    inputs:
+      - line: "80 g d'amandes effilées"
+    technique: dorer
+    duration: 5
+  - id: s5
+    label: "garnir de glace, refermer"
+    detail: "8 biscuits garnis, 8 dessus, côtés lissés"
+    inputs:
+      - s3
+      - line: "16 biscuits petits-beurre"
+    technique: assembler
+    duration: 5
+  - id: s6
+    label: "rouler dans les amandes"
+    detail: "côtés des sandwichs"
+    inputs: [s5, s4]
+    technique: faconner
+    duration: 5
+  - id: s7
+    label: "réserver au congélateur"
+    detail: "jusqu'au moment de servir"
+    inputs: [s6]
+    technique: congeler
+    duration: 2

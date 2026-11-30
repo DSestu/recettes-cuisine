@@ -1,0 +1,106 @@
+# Steps for _recipes/joue_de_boeuf_au_cidre.md — schema: scripts/validate_steps.py
+source_hash: e7a54664439a
+steps:
+  - id: s1
+    label: "peler, hacher"
+    inputs:
+      - line: "3 oignons"
+    technique: hacher
+    duration: 5
+  - id: s2
+    label: "peler, hacher"
+    inputs:
+      - line: "3 gousses d'ail"
+    technique: hacher
+    duration: 3
+  - id: s3
+    label: "fariner"
+    inputs:
+      - line: "1,5 kg de joues de bœuf coupées en morceaux"
+      - line: "2 c. à soupe de farine"
+    technique: fariner
+    duration: 3
+  - id: s4
+    label: "dorer en cocotte"
+    detail: "10 min"
+    inputs:
+      - s3
+      - line: "20 g de beurre"
+      - line: "2 c. à soupe d'huile"
+    technique: dorer
+    duration: 10
+  - id: s5
+    label: "ajouter les oignons"
+    detail: "10 min en remuant"
+    inputs: [s4, s1]
+    technique: revenir
+    duration: 10
+  - id: s6
+    label: "incorporer, faire frémir"
+    inputs:
+      - s5
+      - s2
+      - line: "1 c. à soupe de gingembre râpé"
+      - line: "2 c. à soupe de concentré de tomate"
+      - line: "50 cl de bouillon de bœuf"
+      - line: "75 cl de cidre brut"
+      - line: "Sel"
+      - line: "1 c. à café de poivre concassé"
+    technique: incorporer
+    duration: 5
+  - id: s7
+    label: "mijoter à couvert"
+    detail: "3 h"
+    inputs:
+      - s6
+      - line: "1 bouquet garni"
+    technique: mijoter
+    duration: 180
+  - id: s8
+    label: "peler, couper les épaisses"
+    inputs:
+      - { line: "Pour l'accompagnement&nbsp;: 1 kg de pommes de terre à purée, 2 bottes de carottes fanes, 50 g de beurre, 15 cl de lait tiède, 4 c. à soupe d'huile d'olive", part: carottes }
+    technique: eplucher
+    duration: 10
+  - id: s9
+    label: "précuire"
+    detail: "10 min, eau salée ou vapeur"
+    inputs: [s8]
+    technique: blanchir
+    duration: 10
+  - id: s10
+    label: "arroser d'huile, rôtir"
+    detail: "30 min à 180 °C"
+    inputs:
+      - s9
+      - { line: "Pour l'accompagnement&nbsp;: 1 kg de pommes de terre à purée, 2 bottes de carottes fanes, 50 g de beurre, 15 cl de lait tiède, 4 c. à soupe d'huile d'olive", part: huile d'olive }
+    technique: rotir
+    duration: 30
+  - id: s11
+    label: "cuire à l'eau salée"
+    detail: "30 min, départ à froid"
+    inputs:
+      - { line: "Pour l'accompagnement&nbsp;: 1 kg de pommes de terre à purée, 2 bottes de carottes fanes, 50 g de beurre, 15 cl de lait tiède, 4 c. à soupe d'huile d'olive", part: pommes de terre }
+    technique: bouillir
+    duration: 30
+  - id: s12
+    label: "peler, écraser en purée"
+    detail: "lait puis beurre"
+    inputs:
+      - s11
+      - { line: "Pour l'accompagnement&nbsp;: 1 kg de pommes de terre à purée, 2 bottes de carottes fanes, 50 g de beurre, 15 cl de lait tiède, 4 c. à soupe d'huile d'olive", part: lait }
+      - { line: "Pour l'accompagnement&nbsp;: 1 kg de pommes de terre à purée, 2 bottes de carottes fanes, 50 g de beurre, 15 cl de lait tiède, 4 c. à soupe d'huile d'olive", part: beurre }
+    technique: ecraser
+    duration: 10
+  - id: s13
+    label: "ciseler"
+    inputs:
+      - line: "½ botte de persil"
+    technique: ciseler
+    duration: 3
+  - id: s14
+    label: "ajouter le persil, servir"
+    detail: "avec carottes et purée"
+    inputs: [s7, s13, s10, s12]
+    technique: servir
+    duration: 3

@@ -1,0 +1,57 @@
+# Steps for _recipes/falafels.md — schema: scripts/validate_steps.py
+source_hash: fa87984ace42
+steps:
+  - id: s1
+    label: "tremper, égoutter"
+    detail: "1 nuit, eau froide"
+    inputs:
+      - line: "400 g de pois chiches secs"
+    technique: tremper
+    duration: 720
+  - id: s2
+    label: "mélanger, mixer en pâte"
+    detail: "en 2 fois, presque lisse"
+    inputs:
+      - s1
+      - line: "1 oignon jaune (150 g) grossièrement haché"
+      - line: "2 gousses d'ail coupées en quatre"
+      - line: "1 botte de persil plat, grossièrement haché"
+      - line: "2 c. à c. de coriandre moulue"
+      - line: "1 c. à c. de cumin moulu"
+    technique: mixer
+    duration: 10
+  - id: s3
+    label: "ajouter bicarb., farine, sel"
+    inputs:
+      - s2
+      - line: "1 c. à c. de bicarbonate de soude"
+      - line: "2 c. à s. de farine"
+      - line: "1 c. à c. de sel"
+    technique: ajouter
+    duration: 3
+  - id: s4
+    label: "laisser reposer"
+    detail: "30 min"
+    inputs: [s3]
+    technique: reposer
+    duration: 30
+  - id: s5
+    label: "façonner des boulettes"
+    detail: "1 c. à s. rase chacune"
+    inputs: [s4]
+    technique: faconner
+    duration: 10
+  - id: s6
+    label: "laisser reposer"
+    detail: "10 min"
+    inputs: [s5]
+    technique: reposer
+    duration: 10
+  - id: s7
+    label: "frire, égoutter"
+    detail: "en plusieurs fois, jusqu'à doré"
+    inputs:
+      - s6
+      - line: "huile végétale pour la friture"
+    technique: frire
+    duration: 15

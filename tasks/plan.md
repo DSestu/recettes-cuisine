@@ -1,345 +1,180 @@
-# Plan — "Recettes de saison" mode on `/calendrier/`
+# Implementation Plan: Ingredient & technique IDs
 
-Feature spec: `SPEC.md`. Design direction: see prior conversation turn (seasonality
-strip signature, almanac typography, warm palette reused, tabular numerals, no stars).
+Source spec: none (designed in conversation, 2026-11-30). Task list: `tasks/todo.md`.
 
-Prior `tasks/plan.md` (En ce moment header) is shipped; this file supersedes it.
+## Overview
+
+Turn the plain-text recipe corpus (217 recipes + 50 components) into data:
+
+1. **Ingredient IDs** — every ingredient line maps to canonical IDs from
+   `_data/recipe_tags.yml`, plus the quantity/unit the scaler already parses.
+   Output is a generated sidecar, rebuilt on every commit.
+2. **Technique steps** — every recipe gets a reviewed per-step record
+   (technique, duration, active/passive, equipment, ingredients, dependencies).
+   Output is a hand-reviewed sidecar, extracted once per recipe by Claude.
+
+Both stay in sync for **new and edited** recipes through pre-commit checks and
+the `format-pasted-recipe.md` rule. Consumers (shopping list, cooking timeline,
+multi-dish planning) are out of scope here — they get their own plan.
+
+## Architecture Decisions
+
+- **Recipe text stays the source of truth.** No change to how recipes are
+  written; IDs live in sidecars. No migration of the 267 files.
+- **Ingredient IDs reuse the tag registry.** Entries with `ingredient: true`
+  are the ID space (432 today). New optional field: `aliases:` (list).
+  One registry, no second vocabulary to drift.
+- **Ingredient links are generated, deterministic.** `scripts/generate_ingredient_links.py`
+  reuses `parse_line` / `canonical_unit` from `generate_recipe_scaling.py`
+  (same pattern as `tests/test_ingredient_parser.py` imports). Longest alias
+  wins (`huile d'olive` beats `olives`). Output: `_data/ingredient_links.json`.
+- **Rare ambiguous lines get a frontmatter pin**, `ingredient_ids: {"4 c. à soupe d'huile d'olive": [huile d'olive]}`,
+  keyed by the line's exact text (not its index, so inserting a line by hand
+  never shifts pins). A pin whose line no longer exists fails `--check`.
+- **Component references** in an ingredient line (`1 portion de dashi`) link
+  to the component by title (`component: Dashi`), so a future shopping list
+  can expand it into the component's own ingredients.
+- **Hand edits are first-class.** See "What happens on a hand edit" below.
+- **Technique steps are extracted, not parsed.** Direction bullets are too
+  free-form for regex. Claude extracts them at scaffolding time; a human
+  reviews. Stored per recipe in `_data/steps/<slug>.yml` (small, reviewable
+  diffs; no merge churn on one big file).
+- **Staleness is detected by hash.** Each steps file stores a hash of the
+  recipe's directions text. If the directions change, `--check` fails until
+  the steps are re-extracted. This is what keeps *edited* recipes in sync.
+- **Gates = pre-commit hooks**, same pattern as `generate-recipe-scaling` and
+  `validate-seasonality`. No CI exists, so pre-commit is the only gate.
+
+### Line-shape taxonomy the matcher must handle (seen in corpus)
+
+| Shape | Example | Expected output |
+|---|---|---|
+| Plain | `400 g de morue séchée et salée` | `[morue]`, q=400 g |
+| Multi-ingredient | `Sel et poivre` | `[sel, poivre]`, no q |
+| Section header | `Pour la frangipane` | `section`, no ids |
+| Header + items | `Pour l'accompagnement&nbsp;: 1 kg de pommes de terre, 2 bottes de carottes…` | several ids, q per token |
+| Note / memo | `-- (Grand plat, repère mémo):` | `note`, no ids |
+| Prep words | `1 oignon émincé` | `[oignon]`, `prep: [emincer]` |
+
+### Steps schema (`_data/steps/<slug>.yml`)
+
+One schema serves two consumers: the « Tableau » recipe grid (a
+Cooking-for-Engineers-style view: ingredients down the left, each step a cell
+spanning the ingredient rows it combines; chosen style « Cartes », numbered by
+reading order, column by column) and the future kitchen planner.
+
+```yaml
+source_hash: 3f9a…        # hash of directions text (body or YAML list)
+steps:
+  - id: s0
+    label: "Beurrer un moule"
+    before: true          # setup row drawn above the grid; not part of the tree
+  - id: s1                # stable within the recipe
+    label: "fouetter jusqu'à blanchiment"   # grid cell, French verb phrase, ≤ 30 chars
+    inputs:               # what the step combines
+      - { line: "4 œufs (blancs et jaunes séparés)", part: jaunes }   # split by part
+      - { line: "85 g de beurre mou", qty: "70 g" }                   # split by quantity
+      - { line: "150 g de sucre en poudre" }                          # whole line
+    technique: fouetter   # id in _data/techniques.yml   (planner)
+    active: true          # needs the cook's hands       (planner)
+    duration: 5           # minutes, integer             (planner)
+    equipment: [saladier] #                              (planner)
+  - id: s2
+    label: "cuire 1 h"
+    detail: "th. 5–6 (160–180 °C)"   # optional: duration or temperature
+    inputs: [s1]          # earlier step ids, mixed freely with line inputs
+```
+
+- `line` is keyed by the ingredient line's text, normalised like pins, so a
+  hand edit of that line orphans the reference and blocks the commit.
+  Ingredient ids come from `ingredient_links.json` through the line; the
+  step doesn't repeat them.
+- **No positions are stored.** The renderer computes columns (step depth in
+  the tree) and row order (inputs grouped so each step covers contiguous rows).
+- **Validator rules:** every ingredient line is used by exactly one step,
+  or split with distinct `part`s or `qty`s that sum to the line's quantity;
+  every non-`before` step except the last is used as an input exactly once,
+  so the steps form one tree ending in one final step; no step references
+  itself or a later step.
+- Dependencies for the planner come from the tree (`after:` is gone).
+
+`_data/techniques.yml`: `{ id, label, active, equipment: [] }` — `active` is
+the default, overridable per step.
+
+Hand-made reference for the pilot: `tasks/reference/tableau-mock-data.js`
+(copied from the mockup thread; `acts` = `[column, firstRow, lastRow, label, detail]`).
+
+## What happens on a hand edit
+
+| You change… | At commit | Fix |
+|---|---|---|
+| An ingredient line, known ingredient | Links regenerate silently | Nothing |
+| An ingredient line, unknown ingredient | Blocked: `file: line: text — aucun ingrédient connu` | Add an alias (or ask Claude) |
+| A pinned line's text | Blocked: orphan pin | Update or delete the pin |
+| Add, remove or reword an ingredient line | Blocked: a step input no longer matches a line, or a line is used by no step | Re-extract steps |
+| A direction bullet | Blocked: steps stale (hash mismatch) | « mets à jour les étapes de X » → Claude re-extracts that one file |
+| Title, tags, times, images | Nothing blocks | Nothing |
+
+Bypass: a commit with `--no-verify` or an edit on the GitHub web UI skips the
+hooks; the next local commit touching that recipe flags it.
 
 ## Dependency graph
 
 ```
-                       ┌───────────────────────────────┐
-                       │  _data/seasonality.yml        │
-                       │  _data/recipe_tags.yml        │
-                       │  _recipes/*.md                │
-                       │  _components/*.md             │
-                       └──────────────┬────────────────┘
-                                      │
-                                      ▼
-                       ┌───────────────────────────────┐
-              T1       │ scripts/generate_recipe_      │
-              (data)   │   seasonality.py              │
-                       │      +                        │
-                       │ .pre-commit-config.yaml hook  │
-                       └──────────────┬────────────────┘
-                                      │ writes
-                                      ▼
-                       ┌───────────────────────────────┐
-                       │ assets/data/                  │
-                       │   recipe-seasonality.json     │
-                       └──────────────┬────────────────┘
-                                      │ fetched by
-                                      ▼
-   ┌───────────────────┐    ┌───────────────────────────────┐
-   │ calendrier.html   │    │ assets/js/calendrier.js       │
-   │  · mode toggle    │◀──▶│  · URL param helpers          │
-   │  · list mount     │    │  · state extension            │
-   │  · CSS tokens     │    │  · scoring engine (pure fn)   │
-   └───────────────────┘    │  · list renderer              │
-                            │  · signature strip renderer   │
-                            │  · quinzaine picker           │
-                            │  · category-scope toggles     │
-                            │  · components toggle          │
-                            └───────────────────────────────┘
-
-                             T2 → T3 → T4 → T5 → T6 → T7 → T8
+recipe_tags.yml (+aliases)
+   │
+   ├── generate_ingredient_links.py ── ingredient_links.json
+   │        │                              │
+   │        └── --check ── pre-commit hook ┤
+   │                                       │
+   └── techniques.yml                      │
+          │                                │
+          └── validate_steps.py ── steps/<slug>.yml (needs ingredient ids)
+                   │
+                   └── --check (hash) ── pre-commit hook
+                                           │
+                     format-pasted-recipe.md rule (both checks)
 ```
 
-**Hard dependency edges:**
+## Task List
 
-- T1 (JSON generator) must ship first — nothing else can render without the data.
-- T2 (mode shell) gates T3–T7; the URL param and mount points need to exist before
-  we can render into them.
-- T3 (list MVP with default state) must land before T5/T6/T7 (interactive controls
-  operate on the rendered list).
-- T4 (strip) is visually the signature but functionally independent of T5/T6/T7 — it
-  reads the same scoring engine. Ordered here so the strip is reviewable before we
-  invest in interactive controls.
-- T8 (polish + verification) runs last.
+### Phase 1: Ingredient IDs
+- [x] Task 1: Generator produces ingredient links for the corpus, with coverage report
+- [x] Task 2: Aliases, pins and `--check` gate
+- [x] Task 3: Backfill aliases to 100% coverage, audit false positives
+- [x] Task 4: Keep new recipes in sync (pre-commit hook + rule)
 
-## Vertical slicing
+### Checkpoint: Ingredient IDs
+- [x] `uv run pytest` green; `--check` exits 0 on the whole corpus
+- [x] Adding a recipe with an unknown ingredient blocks the commit with a clear message
+- [ ] Human review of the false-positive audit
 
-Each task delivers one shippable slice: the page keeps working end-to-end (ingredient
-mode always intact), and after each task the new mode gets one more capability the
-user can see. No task ships dead code that a later task activates.
+### Phase 2: Technique steps
+- [x] Task 5: Techniques registry, steps schema and validator
+- [x] Task 6: Pilot extraction on 6 recipes (human quality gate)
+- [x] Task 7: Backfill steps for the remaining recipes and components (batches)
+- [x] Task 8: Keep new/edited recipes in sync (hash check, hook, rule)
 
-Every task:
-- Touches the minimum set of files needed for its slice.
-- Preserves the existing ingredient calendar path (no regressions in `?vue=fit|wide`,
-  `?ing=`, `?apercu=0`, `?explore=1`, `?cats=`).
-- Uses existing constants (`MONTHS`, `CATEGORY_ORDER`, `CATEGORY_LABELS`,
-  `CATEGORY_COLORS`, `TOKEN_RE`) — no duplication.
-- Ships with acceptance checks the reviewer can run in a browser at
-  `http://localhost:4000/calendrier/`.
+### Checkpoint: Complete
+- [x] Every recipe and component has a valid, non-stale steps file
+- [x] Both hooks run in `pre-commit run --all-files`
+- [ ] Formatting a pasted recipe produces links + steps with no manual step
 
----
+## Risks and Mitigations
 
-## Task list
+| Risk | Impact | Mitigation |
+|---|---|---|
+| Substring false positives (`olives` in `huile d'olive`) | High — wrong shopping list | Longest-match-wins + Task 3 audit listing each id's matched lines |
+| Alias collisions (one alias → two ids) | Med | Validator rejects duplicate aliases across entries |
+| LLM step extraction is inaccurate (durations, deps) | High — planning is wrong | Pilot + human gate (Task 6) before backfill; durations must reconcile with frontmatter times |
+| Backfill of ~260 files is costly | Med | Multi-agent workflow (opted in 2026-11-30), batches of ~50, validator after each batch |
+| Directions edited without re-extracting steps | Med | `source_hash` check blocks the commit |
+| Registry grows near-duplicates while adding aliases | Med | Prefer alias over new entry; existing tag normalisation rules apply |
 
-### T1 — JSON generator + pre-commit wiring
+## Open Questions
 
-**Goal.** A committed `assets/data/recipe-seasonality.json` matching SPEC §4 exactly,
-regenerated automatically on relevant file changes.
+None.
 
-**Deliverables.**
-- `scripts/generate_recipe_seasonality.py` (new). Uv PEP-723 header, `pyyaml` +
-  stdlib only. Mirrors `scripts/generate_ingredient_index.py` — same frontmatter
-  regex, deterministic sort, same OUT_DIR.
-- `assets/data/recipe-seasonality.json` (new, committed).
-- `.pre-commit-config.yaml` (modified): new hook `generate-recipe-seasonality`,
-  `files:` covers
-  `^(_recipes/.*\.md|_components/.*\.md|_data/(seasonality|recipe_tags)\.yml|scripts/generate_recipe_seasonality\.py)$`.
-
-**Implementation notes.**
-- Parse `season` via `TOKEN_RE` — mirror `validate_seasonality.py`.
-- Emit `phases` as `dict[str, str]` keyed by fortnight index `"0".."23"`.
-- Emit `_recipes/*.md` (`kind: "recipe"`) and `_components/*.md`
-  (`kind: "component"`).
-- URL derivation: recipes → `/{slug}/`; components → `/composants/{slug}/`
-  (verify against the Jekyll permalink convention for `_components` before
-  committing; if different, adjust here rather than in JS).
-- Sort recipes by `slug` asc; sort `temporal_ingredients` by `id` asc; sort
-  `phases` map by numeric key. Deterministic diffs.
-
-**Acceptance criteria.**
-- `uv run python scripts/generate_recipe_seasonality.py` exits 0.
-- JSON validates against SPEC §4 schema. Spot-check three hand-picked recipes
-  (e.g. `ratatouille`, one winter recipe, one component).
-- Pre-commit picks up changes to `_recipes/*.md` and re-runs the generator.
-- Other existing generators unaffected.
-
-**Verification.**
-```
-uv run python scripts/generate_recipe_seasonality.py
-python -c "import json; d=json.load(open('assets/data/recipe-seasonality.json')); \
-           print(len(d['recipes']), d['recipes'][0])"
-pre-commit run generate-recipe-seasonality --all-files
-```
-
----
-
-### T2 — Mode shell (HTML mount + URL param + toggle)
-
-**Goal.** `?affichage=recettes-de-saison` swaps the ingredient calendar for an empty
-placeholder panel; a visible toggle at the top of the page switches modes. No list
-yet. Ingredient mode fully intact.
-
-**Deliverables.**
-- `calendrier.html` (modified):
-  - New mount `<section id="calendrier-recipes" hidden>…</section>` above
-    `#calendrier-controls-mount`.
-  - Segmented toggle `<div id="calendrier-mode-toggle">` with two buttons.
-  - Inline styles matching the site's warm palette.
-- `assets/js/calendrier.js` (modified):
-  - `AFFICHAGE_URL_PARAM = "affichage"`, `MODE_INGREDIENTS`, `MODE_RECETTES`.
-  - `initialAffichage()` / `writeAffichageToUrl()` mirroring
-    `initialLayoutMode()` / `writeLayoutModeToUrl()`.
-  - `state.affichage` field.
-  - `renderMode()` swaps `hidden` on `#calendrier-root` / `#calendrier-now` /
-    `#calendrier-recipes`.
-  - Toggle click handlers.
-
-**Acceptance criteria.**
-- `/calendrier/` renders exactly as today.
-- `/calendrier/?affichage=recettes-de-saison` hides the ingredient Gantt and the
-  "Cette quinzaine" section; shows an empty placeholder panel.
-- Toggle click updates URL via `replaceState`; no reload.
-- Back button restores prior mode.
-- QR code updates on toggle.
-- `affichage=xyz` (bogus) falls back to `MODE_INGREDIENTS`.
-
-**Verification.** Load both URLs, click toggle, hit back, confirm no console
-errors and QR updates.
-
-**⏸ Checkpoint.** Human review of mode-toggle UX, styling, and URL contract before
-investing in T3+.
-
----
-
-### T3 — Recipe list MVP (default quinzaine, no controls)
-
-**Goal.** In `affichage=recettes-de-saison`, render a sorted list of recipes for the
-*current* quinzaine (from `new Date()`), with numeric score, phase breakdown,
-out-of-season inline list, and the "Sans contrainte de saison" pinned section. All
-four temporal categories active. No components, no picker, no toggles.
-
-**Deliverables.**
-- `assets/js/calendrier.js` (modified):
-  - Extend init to fetch `recipe-seasonality.json` alongside the existing indices
-    (`data-url-recipe-seasonality` on `#calendrier-root`).
-  - Pure `scoreRecipe(recipe, fortnightIdx, activeCategories)` →
-    `{ score, weightedIn, peakCount, startCount, endCount, total, outOfSeason }`
-    or `null`.
-  - `currentFortnightIdx()` — `(month - 1) * 2 + (day <= 15 ? 0 : 1)`.
-  - `renderRecipesList(recipesData, state)` — sorts (`score desc, title asc`),
-    groups into ranked + "Sans contrainte" pinned, renders rows.
-- `calendrier.html` (modified):
-  - `data-url-recipe-seasonality="{{ '/assets/data/recipe-seasonality.json' | relative_url }}"`
-    on `#calendrier-root`.
-  - Row template CSS: title | tabular score | breakdown | out-of-season inline;
-    muted "Sans contrainte" section below.
-
-**Acceptance criteria.**
-- List shows all `kind: "recipe"` entries, sorted `score desc, title asc`.
-- Recipes with `score === null` land in "Sans contrainte de saison".
-- Score displayed to two decimals; breakdown `P pleine, S début, E fin / N`.
-- Out-of-season list shows only temporal ingredients with weight 0 that quinzaine.
-- Row is a link to the recipe URL.
-- No horizontal scroll on mobile; no console errors.
-- Ingredient mode still untouched.
-
-**Verification.** On 2026-07-17: `ratatouille` scores high; a winter recipe scores
-low; one recipe's `P/S/E/N` matches `_data/seasonality.yml` by hand.
-
----
-
-### T4 — Signature: seasonality strip
-
-**Goal.** Under each recipe title, a 24-cell horizontal strip showing the recipe's
-aggregate phase weight per quinzaine, with a marker on the current quinzaine. Tap
-expands per-ingredient strips.
-
-**Deliverables.**
-- `assets/js/calendrier.js` (modified):
-  - `buildAggregateStrip(recipe, activeCategories)` → `Float32Array(24)`.
-  - `renderStrip(container, values, currentIdx, opts)` — inline SVG or divs;
-    fills use phase colors (`#2F8F3F` peak, `#F6C667` start, `#C8794D` end,
-    `#EADDD0` parchment).
-  - Row tap unfolds a per-ingredient sub-strip block; second tap collapses; only
-    one row expanded at a time.
-- `calendrier.html` (modified): inline CSS for cells, marker tick, unfold
-  animation (`prefers-reduced-motion: reduce` → instant).
-
-**Acceptance criteria.**
-- Strip renders under every ranked row (not "Sans contrainte" entries).
-- Marker sits above the current-quinzaine cell.
-- 3★-equivalent recipe has a mostly-green strip.
-- Tap unfolds/collapses per-ingredient strips (each labelled).
-- Reduced-motion → instant.
-- Keyboard focus ring visible when strip is the target.
-
-**Verification.** Visual pass desktop + mobile; motion preference toggled via
-DevTools emulation.
-
-**⏸ Checkpoint.** Human review of the visual signature. The strip is the design
-risk; sign-off gates T5–T8.
-
----
-
-### T5 — Quinzaine picker
-
-**Goal.** `‹` / `›` buttons and keyboard `←` / `→` step through 24 quinzaines with
-wrap-around (Dec-2 ↔ Jan-1). URL sync via `?quinzaine=jul-2`.
-
-**Deliverables.**
-- `assets/js/calendrier.js` (modified):
-  - `QUINZAINE_URL_PARAM = "quinzaine"`, `initialQuinzaine()`,
-    `writeQuinzaineToUrl()`, `parseQuinzaine(str)`, `formatQuinzaine(idx)`.
-  - `state.quinzaineIdx`.
-  - Picker element in the eyebrow area: long-form label
-    (`Première/Deuxième quinzaine de <mois>`) + `mmm-N` short code + `‹` / `›`.
-  - Keyboard listener active only when `state.affichage === MODE_RECETTES`.
-
-**Acceptance criteria.**
-- `?quinzaine=dec-2` loads the Dec-2 view.
-- `›` on Dec-2 wraps to Jan-1; URL updates.
-- Keyboard `←`/`→` stepping when recipes section is focused; ignored elsewhere.
-- Long-form label correct for each quinzaine.
-- Malformed `?quinzaine=bogus` → current quinzaine, no error.
-- QR updates on every change.
-
-**Verification.** Step all 24; wrap both directions; refresh from a shared URL.
-
----
-
-### T6 — Category-scope toggles
-
-**Goal.** Four pill toggles for `{legumes, fruits, champignons, coquillages}` narrow
-the scoring scope. URL sync via `?categories-saison=…`. Empty state when all off.
-
-**Deliverables.**
-- `assets/js/calendrier.js` (modified):
-  - `CATS_SAISON_URL_PARAM = "categories-saison"`, `initialCategoriesSaison()`,
-    `writeCategoriesSaisonToUrl()`.
-  - `state.activeSeasonCategories: Set<string>` (default = all four temporal cats).
-  - Plural-to-singular URL mapping (`legumes → legume`, etc.).
-  - Pill row in recipes section header; toggle → state → URL → re-render.
-  - Empty-state branch in `renderRecipesList` when set is empty.
-
-**Acceptance criteria.**
-- Default: all four active; URL param absent.
-- Turning off `legumes` re-scores instantly; a legume-only recipe drops into "Sans
-  contrainte".
-- URL becomes `?categories-saison=fruits,champignons,coquillages` (canonical order).
-- Empty string → empty-state message; "Sans contrainte" still visible.
-- Malformed values ignored silently.
-- QR updates on every toggle.
-
-**Verification.** Toggle combinations; verify one recipe's score changes as
-expected.
-
----
-
-### T7 — Components toggle
-
-**Goal.** `Inclure les composants` checkbox (off by default) adds `kind: "component"`
-entries to the list with a small "composant" badge. URL sync via
-`?inclure-composants=1`.
-
-**Deliverables.**
-- `assets/js/calendrier.js` (modified):
-  - `COMPOSANTS_URL_PARAM = "inclure-composants"`, initial + write helpers.
-  - `state.includeComponents` boolean.
-  - `renderRecipesList` filters `kind` based on the flag.
-  - Component-row badge markup (small pill, muted color).
-
-**Acceptance criteria.**
-- Default: components hidden.
-- Toggling on adds them with a "composant" badge, sorted correctly.
-- URL becomes `?inclure-composants=1`; `?inclure-composants=0` and absent both
-  behave as off.
-- QR updates.
-
-**Verification.** Toggle on/off; confirm a component (e.g.
-`sauce_aromatique_karaage`) appears with badge and disappears cleanly.
-
----
-
-### T8 — Polish + verification pass
-
-**Goal.** Meet SPEC §9 acceptance criteria; motion respects
-`prefers-reduced-motion`; mobile and desktop both good.
-
-**Deliverables.**
-- Motion tuning per design plan (row hover, strip cross-fade on category toggle,
-  reduced-motion instant paths).
-- Focus rings + tab order (mode toggle → picker → category pills → components
-  toggle → list rows).
-- Empty-state polish + copy review.
-- QR wiring end-to-end verification.
-- Malformed-URL fallback verification across all four new params.
-
-**Acceptance criteria.** Full SPEC §9 checklist passes (desktop + mobile,
-picker/wrap, all 16 category combos, components toggle, zero-temporal recipe pinned,
-mixed-phase weighting, one recipe per star bucket at 2026-07-17, back button, bogus
-URL fallback, QR).
-
-**Verification.** Manual pass documented in the commit message.
-
----
-
-## Checkpoints (human review gates)
-
-- **After T2** — mode-toggle UX and URL contract.
-- **After T4** — visual signature (the strip). Design risk; needs sign-off.
-- **After T7** — full functional behaviour before polish.
-
-## Out of scope
-
-- Any change to the ingredient calendar rendering path.
-- New JS dependencies.
-- Server-side computation.
-- Recipe frontmatter changes.
-- Auto-filtering recipes by excluded category (SPEC §10 forbids).
-- Percentage display of scores (design plan mandates tabular decimals).
-- Star ratings in the final UI (design plan supersedes the star language in SPEC §3).
+Decided 2026-11-30: no `rayon:` (shopping list only); component lines link by
+title; Phase 2 backfill runs as a multi-agent workflow; step durations vs
+frontmatter times → warning only (±25%), never blocks.

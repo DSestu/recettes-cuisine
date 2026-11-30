@@ -15,7 +15,7 @@ tags:
 - vermicelles de soja
 - huile aux piments
 - huile d'arachide
-- oignons
+- oignon
 - ail
 - gingembre
 - miel

@@ -1,0 +1,74 @@
+# Steps for _recipes/filet_de_poulet_creme_champignons.md — schema: scripts/validate_steps.py
+source_hash: a21aa99818ec
+steps:
+  - id: s1
+    label: "couper en aiguillettes"
+    inputs:
+      - line: "1 kg de filets de poulet fermier"
+    technique: couper
+    duration: 5
+  - id: s2
+    label: "émincer finement"
+    inputs:
+      - line: "500 g de champignons bruns"
+    technique: emincer
+    duration: 5
+  - id: s3
+    label: "peler, tailler en tranches"
+    inputs:
+      - line: "2 oignons"
+    technique: emincer
+    duration: 4
+  - id: s4
+    label: "saisir, réserver"
+    detail: "10 min en tournant"
+    inputs:
+      - s1
+      - line: "2 c. à soupe d'huile"
+      - line: "20 g de beurre"
+    technique: saisir
+    duration: 12
+  - id: s5
+    label: "ajouter oignons, champignons"
+    detail: "5 min, assaisonner, 5 min"
+    inputs:
+      - s3
+      - s2
+      - line: "Sel et poivre"
+    technique: revenir
+    duration: 10
+  - id: s6
+    label: "saupoudrer de farine"
+    inputs:
+      - s5
+      - line: "1 c. à soupe de farine"
+    technique: saupoudrer
+    duration: 2
+  - id: s7
+    label: "verser, ajouter crème, épices"
+    detail: "cuire jusqu'à épaississement"
+    inputs:
+      - s6
+      - line: "20 cl de bouillon de volaille"
+      - line: "20 cl de crème liquide"
+      - line: "½ c. à café de sauce Worcestershire"
+      - line: "2 pincées de muscade"
+    technique: mijoter
+    duration: 8
+  - id: s8
+    label: "déposer les aiguillettes"
+    detail: "5 min"
+    inputs: [s7, s4]
+    technique: cuire
+    duration: 5
+  - id: s9
+    label: "ciseler"
+    inputs:
+      - line: "4 brins de persil"
+    technique: ciseler
+    duration: 2
+  - id: s10
+    label: "parsemer de persil, servir"
+    inputs: [s8, s9]
+    technique: servir
+    duration: 2

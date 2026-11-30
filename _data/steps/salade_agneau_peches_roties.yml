@@ -1,0 +1,68 @@
+# Steps for _recipes/salade_agneau_peches_roties.md — schema: scripts/validate_steps.py
+source_hash: 35d12de3799a
+steps:
+  - id: s1
+    label: "concasser, torréfier"
+    detail: "quelques min à la poêle"
+    inputs:
+      - line: "30 g de noisettes"
+    technique: griller
+    duration: 5
+  - id: s2
+    label: "dénoyauter, quartiers"
+    inputs:
+      - line: "2 pêches"
+    technique: couper
+    duration: 5
+  - id: s3
+    label: "faire rôtir avec le beurre"
+    detail: "10 min, légèrement caramélisées"
+    inputs:
+      - s2
+      - line: "1 noix de beurre"
+    technique: rotir
+    duration: 10
+  - id: s4
+    label: "émincer"
+    inputs:
+      - line: "300 g d'épaule d'agneau"
+    technique: emincer
+    duration: 5
+  - id: s5
+    label: "faire revenir les lamelles"
+    detail: "5 min, filet d'huile de noisette"
+    inputs:
+      - s4
+      - { line: "6 c. à soupe d'huile de noisette", part: filet }
+    technique: revenir
+    duration: 5
+  - id: s6
+    label: "déglacer, saler"
+    detail: "2 c. à s. de vinaigre"
+    inputs:
+      - s5
+      - { line: "5 c. à soupe de vinaigre de cidre", qty: "2 c. à soupe" }
+      - { line: "Sel et poivre", part: sel }
+    technique: deglacer
+    duration: 2
+  - id: s7
+    label: "préparer la vinaigrette"
+    inputs:
+      - { line: "5 c. à soupe de vinaigre de cidre", qty: "3 c. à soupe" }
+      - { line: "6 c. à soupe d'huile de noisette", part: reste }
+      - line: "1 c. à soupe de miel"
+      - { line: "Sel et poivre", part: poivre }
+    technique: emulsionner
+    duration: 3
+  - id: s8
+    label: "dresser, arroser, servir"
+    inputs:
+      - line: "4 poignées de roquette"
+      - s6
+      - s3
+      - line: "100 g de chèvre frais"
+      - line: "100 g de myrtilles"
+      - s1
+      - s7
+    technique: dresser
+    duration: 5

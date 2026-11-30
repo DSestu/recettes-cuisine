@@ -1,0 +1,77 @@
+# Steps for _recipes/faux_fillet_sauce_poivre.md — schema: scripts/validate_steps.py
+source_hash: c57d42a0d5b1
+steps:
+  - id: s0
+    label: "Préchauffer le four"
+    detail: "180 °C"
+    before: true
+    technique: prechauffer
+    duration: 15
+  - id: s1
+    label: "cuire les pommes de terre"
+    detail: "15 à 20 min, eau salée"
+    inputs:
+      - line: "800 g de pommes de terre grenaille"
+    technique: cuire
+    duration: 20
+  - id: s2
+    label: "émincer les champignons"
+    inputs:
+      - line: "400 g de champignons de Paris"
+    technique: emincer
+    duration: 3
+  - id: s3
+    label: "faire sauter les champignons"
+    detail: "10 min, feu moyen"
+    inputs:
+      - s2
+      - { line: "80 g de beurre", qty: "15 g" }
+      - { line: "3 c. à soupe d'huile", qty: "1 c. à soupe" }
+    technique: sauter
+    duration: 10
+  - id: s4
+    label: "égoutter, dorer"
+    detail: "5 min, feu vif, sauteuse"
+    inputs:
+      - s1
+      - { line: "80 g de beurre", qty: "10 g" }
+    technique: dorer
+    duration: 5
+  - id: s5
+    label: "ajouter champignons et beurre"
+    detail: "saler, poivrer"
+    inputs:
+      - s4
+      - s3
+      - { line: "80 g de beurre", qty: "30 g" }
+      - { line: "Sel et poivre", part: garniture }
+    technique: melanger
+    duration: 3
+  - id: s6
+    label: "enfourner"
+    detail: "20 min"
+    inputs: [s5]
+    technique: cuire-four
+    duration: 20
+  - id: s7
+    label: "effeuiller le cerfeuil"
+    inputs:
+      - line: "½ botte de cerfeuil"
+    technique: couper
+    duration: 2
+  - id: s8
+    label: "saisir les faux-filets"
+    detail: "3 + 3 min vif, 2 + 2 min doux"
+    inputs:
+      - line: "6 faux-filets de 150 g"
+      - { line: "80 g de beurre", qty: "25 g" }
+      - { line: "3 c. à soupe d'huile", qty: "2 c. à soupe" }
+      - { line: "Sel et poivre", part: viande }
+    technique: saisir
+    duration: 10
+  - id: s9
+    label: "servir avec la sauce"
+    detail: "parsemer de cerfeuil"
+    inputs: [s6, s8, s7]
+    technique: servir
+    duration: 2

@@ -1,0 +1,91 @@
+# Steps for _recipes/risoto_gambas_chorizo_sauce_tomate.md — schema: scripts/validate_steps.py
+source_hash: 1b197f898302
+steps:
+  - id: s1
+    label: "peler, ciseler finement"
+    inputs:
+      - line: "1 oignon"
+    technique: ciseler
+    duration: 3
+  - id: s2
+    label: "faire suer sans coloration"
+    inputs:
+      - s1
+      - line: "2 c. à soupe d'huile d'olive"
+    technique: revenir
+    duration: 3
+  - id: s3
+    label: "verser le riz, nacrer"
+    detail: "2 min, feu vif"
+    inputs:
+      - s2
+      - line: "450 g de riz à risotto"
+    technique: revenir
+    duration: 2
+  - id: s4
+    label: "couper en dés"
+    inputs:
+      - line: "100 g de chorizo"
+    technique: couper
+    duration: 2
+  - id: s5
+    label: "ajouter le chorizo"
+    inputs: [s3, s4]
+    technique: ajouter
+    duration: 1
+  - id: s6
+    label: "déglacer, laisser réduire"
+    inputs:
+      - s5
+      - line: "10 cl de vin blanc sec"
+    technique: deglacer
+    duration: 2
+  - id: s7
+    label: "cuire en ajoutant le bouillon"
+    detail: "16 à 18 min, louche par louche"
+    inputs:
+      - s6
+      - line: "1,5 L de bouillon de légumes"
+    technique: cuire
+    active: true
+    duration: 16
+  - id: s8
+    label: "incorporer beurre et parmesan"
+    detail: "couvrir, reposer 2 min"
+    inputs:
+      - s7
+      - line: "30 g de beurre froid"
+      - line: "100 g de parmesan"
+    technique: incorporer
+    duration: 3
+  - id: s9
+    label: "réchauffer la sauce tomate"
+    inputs:
+      - line: "400 g de sauce tomate au Parmigiano Reggiano (Mutti)"
+    technique: chauffer
+    duration: 2
+  - id: s10
+    label: "incorporer la sauce tomate"
+    inputs: [s8, s9]
+    technique: incorporer
+    duration: 1
+  - id: s11
+    label: "faire revenir les gambas"
+    detail: "jusqu'à dorure, saler, poivrer"
+    inputs:
+      - line: "200 g de gambas"
+      - line: "Sel et poivre du moulin"
+    technique: revenir
+    duration: 4
+  - id: s12
+    label: "ciseler basilic et persil"
+    inputs:
+      - line: "Feuilles de basilic"
+      - line: "Persil"
+    technique: ciseler
+    duration: 2
+  - id: s13
+    label: "servir, gambas, herbes"
+    inputs: [s10, s11, s12]
+    technique: servir
+    duration: 1

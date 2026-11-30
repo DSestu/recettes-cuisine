@@ -1,0 +1,67 @@
+# Steps for _recipes/lasagnes.md — schema: scripts/validate_steps.py
+source_hash: cc11e9071fcd
+steps:
+  - id: s0
+    label: "Beurrer un plat"
+    before: true
+    technique: beurrer
+    duration: 2
+  - id: s1
+    label: "faire fondre le beurre"
+    inputs:
+      - line: "70 g de beurre"
+    technique: fondre
+    duration: 3
+  - id: s2
+    label: "ajouter la farine hors du feu"
+    inputs:
+      - s1
+      - line: "70 g de farine"
+    technique: melanger
+    duration: 2
+  - id: s3
+    label: "ajouter le lait peu à peu"
+    detail: "sans grumeaux"
+    inputs:
+      - s2
+      - line: "50 cl de lait"
+    technique: incorporer
+    duration: 5
+  - id: s4
+    label: "épaissir sur feu doux"
+    inputs: [s3]
+    technique: cuire
+    active: true
+    duration: 5
+  - id: s5
+    label: "saler, poivrer, muscade"
+    inputs:
+      - s4
+      - line: "sel"
+      - line: "poivre"
+      - line: "pincée de noix de muscade"
+    technique: assaisonner
+    duration: 1
+  - id: s6
+    label: "monter en couches"
+    detail: "béchamel, pâtes, sauce, emmental"
+    inputs:
+      - s5
+      - line: "8 feuilles de lasagnes"
+      - line: "100 g d'emmental râpé"
+    technique: assembler
+    duration: 15
+  - id: s7
+    label: "terminer, ajouter parmesan"
+    detail: "dernière couche de béchamel"
+    inputs:
+      - s6
+      - line: "50 g de parmesan râpé"
+    technique: saupoudrer
+    duration: 3
+  - id: s8
+    label: "enfourner"
+    detail: "45 min à 165 °C, bien gratiné"
+    inputs: [s7]
+    technique: gratiner
+    duration: 45

@@ -1,0 +1,16 @@
+# Steps for _components/sauce_moutarde_soja_japonaise.md — schema: scripts/validate_steps.py
+source_hash: 8959d5a66126
+steps:
+  - id: s1
+    label: "fouetter les ingrédients"
+    detail: "jusqu'à sauce onctueuse"
+    inputs:
+      - line: "125 g de mayonnaise"
+      - line: "1/4 de c. à c. de moutarde japonaise"
+      - line: "1 1/2 c. à s. de vinaigre de riz"
+      - line: "1 c. à s. de saké"
+      - line: "2 c. à c. de sauce soja japonaise"
+      - line: "1 c. à c. de sucre extrafin"
+      - line: "1/2 c. à c. d'huile de sésame"
+    technique: fouetter
+    duration: 5

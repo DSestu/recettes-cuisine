@@ -1,0 +1,13 @@
+# Steps for _components/sauce_gingembre_ciboules.md — schema: scripts/validate_steps.py
+source_hash: b71da3c284c9
+steps:
+  - id: s1
+    label: "mélanger dans un shaker"
+    inputs:
+      - line: "80 ml d'huile d'arachide"
+      - line: "1 c. à s. de vinaigre de riz"
+      - line: "1 c. à c. de sauce soja"
+      - line: "1 c. à s. de gingembre frais râpé"
+      - line: "2 ciboules émincées"
+    technique: melanger
+    duration: 8

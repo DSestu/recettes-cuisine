@@ -1,0 +1,38 @@
+# Steps for _recipes/baba_ganoush.md — schema: scripts/validate_steps.py
+source_hash: 2053b7d5d2bd
+steps:
+  - id: s0
+    label: "Préchauffer le gril du four"
+    before: true
+    technique: prechauffer
+    duration: 10
+  - id: s1
+    label: "piquer, griller"
+    detail: "30 min, en retournant"
+    inputs:
+      - line: "2 grosses aubergines (1 kg)"
+    technique: griller
+    duration: 30
+  - id: s2
+    label: "laisser refroidir"
+    detail: "15 min"
+    inputs: [s1]
+    technique: refroidir
+    duration: 15
+  - id: s3
+    label: "peler, faire dégorger"
+    detail: "10 min en passoire"
+    inputs: [s2]
+    technique: egoutter
+    duration: 10
+  - id: s4
+    label: "mixer avec le reste"
+    inputs:
+      - s3
+      - line: "3 gousses d'ail écrasées"
+      - line: "2 c. à s. de tahini"
+      - line: "60 ml de jus de citron"
+      - line: "2 c. à s. d'huile d'olive"
+      - line: "½ c. à c. de paprika doux"
+    technique: mixer
+    duration: 3

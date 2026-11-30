@@ -1,0 +1,20 @@
+# Steps for _components/pesto_maison.md — schema: scripts/validate_steps.py
+source_hash: 10ec273a015d
+steps:
+  - id: s1
+    label: "mixer jusqu'à homogène"
+    inputs:
+      - line: "1 petit bouquet de basilic"
+      - line: "30 g de pignons de pin"
+      - line: "80 g de parmesan râpé"
+      - line: "1 gousse d'ail"
+      - line: "4 c. à soupe d'huile d'olive"
+    technique: mixer
+    duration: 5
+  - id: s2
+    label: "saler, poivrer"
+    inputs:
+      - s1
+      - line: "Sel et poivre"
+    technique: assaisonner
+    duration: 1

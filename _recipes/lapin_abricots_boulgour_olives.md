@@ -17,7 +17,7 @@ tags:
 - vin blanc
 - farine
 - huile d'olive
-- oignons
+- oignon
 - ail
 - laurier
 - celeri

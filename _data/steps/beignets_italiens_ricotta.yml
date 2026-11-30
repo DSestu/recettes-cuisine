@@ -1,0 +1,47 @@
+# Steps for _recipes/beignets_italiens_ricotta.md — schema: scripts/validate_steps.py
+source_hash: 6e51022ed8ec
+steps:
+  - id: s1
+    label: "mélanger en crème lisse"
+    inputs:
+      - line: "250 g de ricotta"
+      - line: "80 g de sucre"
+      - line: "40 g de jaune d'œuf (environ 2 jaunes)"
+    technique: melanger
+    duration: 5
+  - id: s2
+    label: "ajouter huile et lait"
+    inputs:
+      - s1
+      - line: "50 g d'huile"
+      - line: "80 ml de lait"
+    technique: ajouter
+    duration: 3
+  - id: s3
+    label: "incorporer farine et levure"
+    detail: "pâte épaisse mais souple"
+    inputs:
+      - s2
+      - line: "farine (quantité ajustée pour obtenir une pâte épaisse)"
+      - line: "16 g de levure chimique"
+    technique: incorporer
+    duration: 4
+  - id: s4
+    label: "façonner boules ou bâtonnets"
+    inputs: [s3]
+    technique: faconner
+    duration: 8
+  - id: s5
+    label: "frire jusqu'à dorure"
+    inputs:
+      - s4
+      - line: "huile pour la friture"
+    technique: frire
+    duration: 15
+  - id: s6
+    label: "égoutter, saupoudrer, servir"
+    inputs:
+      - s5
+      - line: "sucre glace (pour saupoudrer)"
+    technique: saupoudrer
+    duration: 2

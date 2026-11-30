@@ -1,0 +1,90 @@
+# Steps for _recipes/agneau_aux_oignons.md — schema: scripts/validate_steps.py
+source_hash: 44bac809d873
+steps:
+  - id: s1
+    label: "détailler en tranches fines"
+    inputs:
+      - { line: "4 gros oignons (800 g)", part: moitié }
+    technique: emincer
+    duration: 5
+  - id: s2
+    label: "faire revenir, réserver"
+    detail: "jusqu'à légère coloration"
+    inputs:
+      - s1
+      - { line: "3 c. à s. de ghee", part: moitié }
+    technique: revenir
+    duration: 10
+  - id: s3
+    label: "hacher"
+    inputs:
+      - { line: "4 gros oignons (800 g)", part: reste }
+    technique: hacher
+    duration: 5
+  - id: s4
+    label: "faire sauter"
+    inputs:
+      - s3
+      - line: "5 gousses d'ail écrasées"
+      - line: "1 c. à s. de gingembre frais râpé"
+      - { line: "3 c. à s. de ghee", part: reste }
+    technique: sauter
+    duration: 5
+  - id: s5
+    label: "incorporer les épices"
+    detail: "jusqu'à ce que ça embaume"
+    inputs:
+      - s4
+      - line: "½ c. à c. de piment en poudre"
+      - line: "½ c. à c. de coriandre moulue"
+      - line: "1 c. à c. de cumin moulu"
+      - line: "½ c. à c. de curcuma moulu"
+      - line: "4 clous de girofle"
+      - line: "½ c. à c. de graines de cardamome"
+    technique: incorporer
+    duration: 3
+  - id: s6
+    label: "ajouter l'agneau"
+    inputs:
+      - s5
+      - line: "1,2 kg d'épaule d'agneau en morceaux"
+    technique: ajouter
+    duration: 3
+  - id: s7
+    label: "incorporer le yaourt"
+    detail: "en 6 fois"
+    inputs:
+      - s6
+      - line: "250 ml de yaourt"
+    technique: incorporer
+    duration: 10
+  - id: s8
+    label: "mijoter à couvert"
+    detail: "1 h 30"
+    inputs:
+      - s7
+      - line: "400 g de tomates pelées en conserve"
+    technique: mijoter
+    duration: 90
+  - id: s9
+    label: "mijoter sans couvercle"
+    detail: "30 min, sauce épaissie"
+    inputs: [s8]
+    technique: mijoter
+    duration: 30
+  - id: s10
+    label: "réchauffer les oignons"
+    inputs: [s2]
+    technique: chauffer
+    duration: 3
+  - id: s11
+    label: "ajouter, servir"
+    detail: "oignons, herbes, garam masala"
+    inputs:
+      - s9
+      - s10
+      - line: "2 c. à s. de coriandre ciselée"
+      - line: "2 c. à s. de menthe ciselée"
+      - line: "1 ½ c. à c. de garam masala"
+    technique: servir
+    duration: 3

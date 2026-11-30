@@ -1,0 +1,56 @@
+# Steps for _recipes/pave_agneau_girolles_beurre_estragon.md — schema: scripts/validate_steps.py
+source_hash: 4350389b6273
+steps:
+  - id: s1
+    label: "nettoyer les girolles"
+    inputs:
+      - line: "400 g de girolles"
+    technique: laver
+    duration: 5
+  - id: s2
+    label: "effeuiller, ciseler"
+    detail: "grossièrement"
+    inputs:
+      - line: "1 botte d'estragon"
+    technique: ciseler
+    duration: 4
+  - id: s3
+    label: "hacher"
+    inputs:
+      - line: "2 échalotes"
+    technique: hacher
+    duration: 3
+  - id: s4
+    label: "colorer, puis cuire les pavés"
+    detail: "1 min vif par côté, 5 min modéré"
+    inputs:
+      - line: "4 pavés d'agneau bio"
+      - line: "2 c. à soupe d'huile d'olive"
+      - line: "Sel et poivre"
+    technique: saisir
+    duration: 7
+  - id: s5
+    label: "réserver au chaud"
+    inputs: [s4]
+    technique: reposer
+    duration: 2
+  - id: s6
+    label: "cuire girolles et échalotes"
+    detail: "5 min, feu vif, dans le jus"
+    inputs: [s1, s3]
+    technique: sauter
+    duration: 5
+  - id: s7
+    label: "ajouter beurre et estragon"
+    detail: "hors du feu, saler, poivrer"
+    inputs:
+      - s6
+      - line: "100 g de beurre demi-sel"
+      - s2
+    technique: incorporer
+    duration: 2
+  - id: s8
+    label: "servir les pavés et girolles"
+    inputs: [s5, s7]
+    technique: servir
+    duration: 2

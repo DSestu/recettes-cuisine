@@ -1,0 +1,16 @@
+# Steps for _components/aromatic_sauce_for_karaage.md — schema: scripts/validate_steps.py
+source_hash: a1f4e2c06736
+steps:
+  - id: s1
+    label: "mélanger les ingrédients"
+    inputs:
+      - line: "1 c. à café de vinaigre"
+      - line: "1 c. à café de sauce soja foncée"
+      - line: "3/2 c. à café de mirin"
+      - line: "1 c. à café de dashi"
+      - line: "1 c. à café de prune salée"
+      - line: "10g de radis (râpé)"
+      - line: "2g de pousses de radis (coupées en trois)"
+      - line: "Une feuille de shiso"
+    technique: melanger
+    duration: 5

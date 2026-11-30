@@ -1,0 +1,11 @@
+# Steps for _components/creme_mascarpone_confiture_de_lait.md — schema: scripts/validate_steps.py
+source_hash: 70acbd55071b
+steps:
+  - id: s1
+    label: "fouetter jusqu'à homogène"
+    detail: "1 min"
+    inputs:
+      - line: "80 g de mascarpone"
+      - line: "60 g de confiture de lait"
+    technique: fouetter
+    duration: 1

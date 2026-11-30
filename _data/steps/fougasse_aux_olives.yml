@@ -1,0 +1,68 @@
+# Steps for _recipes/fougasse_aux_olives.md — schema: scripts/validate_steps.py
+source_hash: 41f30b45307b
+steps:
+  - id: s0
+    label: "Préchauffer le four"
+    detail: "210 °C"
+    before: true
+    technique: prechauffer
+    duration: 10
+  - id: s1
+    label: "délayer la levure"
+    detail: "eau tiède, 5 min de repos"
+    inputs:
+      - line: "20 g de levure fraîche"
+      - line: "2 pincées de sucre"
+    technique: emietter
+    duration: 5
+  - id: s2
+    label: "pétrir la pâte"
+    detail: "une dizaine de minutes"
+    inputs:
+      - s1
+      - line: "500 g de farine"
+      - line: "Sel"
+      - { line: "2 c. à soupe d'huile d'olive", part: pâte }
+    technique: petrir
+    duration: 10
+  - id: s3
+    label: "laisser pousser"
+    detail: "2 h, jusqu'à doubler de volume"
+    inputs: [s2]
+    technique: lever
+    duration: 120
+  - id: s4
+    label: "couper en morceaux"
+    inputs:
+      - line: "100 g de tomates confites à l'huile"
+    technique: couper
+    duration: 3
+  - id: s5
+    label: "dégazer, étaler, entailler"
+    detail: "sur plaque chemisée"
+    inputs: [s3]
+    technique: etaler
+    duration: 8
+  - id: s6
+    label: "badigeonner, garnir"
+    inputs:
+      - s5
+      - { line: "2 c. à soupe d'huile d'olive", part: garniture }
+      - line: "Pour la garniture : 100 g d'olives noires dénoyautées"
+      - s4
+      - line: "1 c. à soupe d'herbes de Provence"
+    technique: assembler
+    duration: 5
+  - id: s7
+    label: "cuire"
+    detail: "20 min, 210 °C"
+    inputs: [s6]
+    technique: cuire-four
+    duration: 20
+  - id: s8
+    label: "ajouter la fleur de sel"
+    inputs:
+      - s7
+      - line: "Fleur de sel"
+    technique: saupoudrer
+    duration: 2

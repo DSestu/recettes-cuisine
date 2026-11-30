@@ -1,0 +1,62 @@
+# Steps for _components/sauce_chasseur.md — schema: scripts/validate_steps.py
+source_hash: "723c6090300a"
+steps:
+  - id: s1
+    label: "émincer les champignons"
+    inputs:
+      - line: "250 g de champignons de Paris"
+    technique: emincer
+    duration: 4
+  - id: s2
+    label: "peler, hacher les échalotes"
+    inputs:
+      - line: "2 échalotes"
+    technique: hacher
+    duration: 3
+  - id: s3
+    label: "faire suer les échalotes"
+    detail: "3 min, beurre et huile"
+    inputs:
+      - s2
+      - line: "10 g de beurre"
+      - line: "1 c. à soupe d'huile"
+    technique: revenir
+    duration: 3
+  - id: s4
+    label: "ajouter les champignons"
+    detail: "5 min à feu vif en remuant"
+    inputs: [s3, s1]
+    technique: revenir
+    duration: 5
+  - id: s5
+    label: "saupoudrer de farine"
+    inputs:
+      - s4
+      - line: "1 c. à soupe de farine"
+    technique: saupoudrer
+    duration: 1
+  - id: s6
+    label: "incorporer le vin, réduire"
+    detail: "3 min en remuant"
+    inputs:
+      - s5
+      - line: "10 cl de vin blanc sec"
+    technique: reduire
+    duration: 3
+  - id: s7
+    label: "ajouter fond, tomate, aromates"
+    inputs:
+      - s6
+      - line: "15 cl de fond de veau"
+      - line: "2 c. à soupe de concentré de tomate"
+      - line: "1 feuille de laurier"
+      - line: "2 brins de thym"
+      - line: "Sel et poivre"
+    technique: ajouter
+    duration: 3
+  - id: s8
+    label: "laisser cuire sans couvrir"
+    detail: "une dizaine de minutes"
+    inputs: [s7]
+    technique: mijoter
+    duration: 12

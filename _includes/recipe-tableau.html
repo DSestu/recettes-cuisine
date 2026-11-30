@@ -1,0 +1,390 @@
+{%- comment -%}
+« Tableau » view of a recipe: ingredients down the left, each step a card
+spanning the ingredient rows it combines (Cooking-for-Engineers style, visual
+style « Cartes » — see tasks/reference/tableau-styles.html).
+
+Two layouts, one grid:
+- ≥ 768 px: each card shows its number and its label, horizontal and wrapped.
+  Switching to Tableau animates the photo column from half the screen down
+  to a 200 px strip (`#recipe-layout` in the layout) so the grid gets the
+  room; ‹ › buttons and mouse drag scroll whatever still overflows.
+- < 768 px: cards shrink to their number and the labels move to a numbered
+  legend under the grid. Tapping a number or a legend line opens a sheet with
+  the full step and what it combines, and highlights the rows it uses.
+
+Data: `_data/steps/<slug>.yml` (schema: scripts/validate_steps.py), inlined
+for this page only. Grid positions are computed here from the step tree,
+never stored: a step's column is its depth (1 + deepest step input), rows
+come from a depth-first walk from the final step, inputs in listed order, so
+every step covers contiguous rows. `before` steps render as chips above.
+
+The board is built by an inline script while the page parses, before the
+deferred servings scaler runs, so its chips (`data-scale-ing` inside a
+`data-scale-scope`) rescale with the stepper like the list does; the sheet
+copies the chips' current text when it opens.
+Needs `#recipe-ingredients-list` and `#recipe-directions` in the layout.
+{%- endcomment -%}
+{%- assign tb_slug = page.path | split: "/" | last | replace: ".md", "" -%}
+{%- assign tb_steps = site.data.steps[tb_slug] -%}
+{%- if tb_steps and page.ingredients -%}
+<style>
+  .tableau { --line: rgba(67,20,7,.13); --ink: #431407; --ink-soft: #7C4A33; --primary: #F53200; --primary-ink: #B32600;
+    --primary-solid: #C22A00; --paper: #FFF7ED; --wait: rgba(245,50,0,.32); --tint-strong: rgba(245,50,0,.16);
+    --lift: 0 1px 2px rgba(60,20,0,.06), 0 6px 16px rgba(60,20,0,.07); --ease: cubic-bezier(.22,1,.36,1); margin-bottom: 2rem; }
+  .tableau-seg { display: inline-flex; padding: 3px; background: #fff; border-radius: 999px;
+    box-shadow: 0 1px 2px rgba(60,20,0,.06), 0 6px 16px rgba(60,20,0,.07); }
+  .tableau-seg button { font: inherit; font-size: 14px; font-weight: 600; border: 0; background: transparent; color: #7C4A33;
+    padding: 6px 14px; border-radius: 999px; cursor: pointer; min-height: 36px; }
+  .tableau-seg button[aria-pressed="true"] { background: #C22A00; color: #fff; }
+  .tableau-seg button:focus-visible, .tableau .card:focus-visible, .tableau .legend button:focus-visible,
+  .tableau-sheet button:focus-visible { outline: 2px solid #F53200; outline-offset: 2px; }
+
+  .tableau .top-row { display: flex; align-items: flex-start; gap: 12px; margin: 0 0 12px; }
+  .tableau .setup { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; }
+  .tableau .nav { display: flex; gap: 6px; margin-left: auto; }
+  .tableau .nav[hidden] { display: none; }
+  .tableau .nav button { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--line);
+    background: #fff; color: var(--primary-ink); cursor: pointer; box-shadow: var(--lift); transition: opacity 200ms, border-color 200ms; }
+  .tableau .nav button:hover:not(:disabled) { border-color: var(--primary); }
+  .tableau .nav button:disabled { opacity: .35; cursor: default; box-shadow: none; }
+  .tableau .nav button:focus-visible { outline: 2px solid #F53200; outline-offset: 2px; }
+  .tableau-scroll.more { mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); }
+  .tableau-scroll.can-drag { cursor: grab; }
+  .tableau-scroll.dragging { cursor: grabbing; user-select: none; }
+  .tableau-scroll.dragging .card { cursor: grabbing; }
+  .tableau.enter { animation: tableau-in 420ms cubic-bezier(.22,1,.36,1) both; }
+  @keyframes tableau-in { from { opacity: 0; transform: translateY(8px); } }
+  @media (min-width: 768px) {
+    #recipe-layout { grid-template-columns: 50% minmax(0, 1fr); }
+    html[data-recipe-view="tableau"] #recipe-layout { grid-template-columns: 200px minmax(0, 1fr); }
+    html.tableau-anim #recipe-layout { transition: grid-template-columns 640ms cubic-bezier(.22,1,.36,1); }
+  }
+  .tableau .setup span { border: 1.5px dashed var(--wait); border-radius: 10px; padding: 6px 10px; font-size: 14px; font-weight: 600;
+    color: var(--primary-ink); background: #fff; }
+  .tableau .setup small { font-weight: 500; color: var(--ink-soft); margin-left: 4px; font-variant-numeric: tabular-nums; }
+
+  .tableau-scroll { overflow-x: auto; padding: 0 0 8px; scrollbar-width: thin; scrollbar-color: var(--wait) transparent; overscroll-behavior-x: contain; }
+  .tableau-board { display: grid; width: max-content; min-width: 100%; font-size: 14px; line-height: 1.3; color: var(--ink); }
+  /* No grid gap: cells pad themselves, so the pinned column has no see-through seams. */
+  .tableau .ing { position: sticky; left: 0; z-index: 2; background: var(--paper); padding: 3px 8px 3px 0; display: flex; align-items: center; width: 13rem; }
+  .tableau .scrolled .ing { box-shadow: 8px 0 10px -8px rgba(67,20,7,.28); }
+  .tableau .chip { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 5px 10px; font-size: 13px; width: 100%;
+    transition: border-color 250ms var(--ease), box-shadow 250ms var(--ease); }
+  .tableau .chip b { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .tableau .chip .part { color: var(--ink-soft); font-style: italic; }
+  .tableau .ing.hl .chip { border-color: var(--primary); box-shadow: 0 0 0 2px var(--tint-strong); }
+  .tableau .slot { padding: 3px; display: flex; min-width: 0; }
+  .tableau .card { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 6px; width: 8rem;
+    background: #fff; border: 0; border-radius: 10px; box-shadow: var(--lift); padding: 10px 8px; font: inherit; font-weight: 700;
+    color: var(--ink); text-align: center; cursor: pointer; hyphens: auto; overflow-wrap: break-word; -webkit-tap-highlight-color: transparent;
+    transition: box-shadow 250ms var(--ease); }
+  .tableau .card:hover { box-shadow: 0 1px 2px rgba(60,20,0,.08), 0 10px 24px rgba(60,20,0,.10); }
+  .tableau .card small { display: block; font-weight: 500; color: var(--ink-soft); margin-top: 3px; font-variant-numeric: tabular-nums; }
+  .tableau .card.sel { box-shadow: 0 0 0 2px var(--primary), var(--lift); }
+  .tableau .n { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--primary);
+    color: var(--primary-ink); font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; background: #fff; }
+  .tableau .leaf .n { border-style: dashed; }
+  .tableau .final .n { background: var(--primary-solid); border-color: var(--primary-solid); color: #fff; }
+  .tableau .final .lbl { font-family: gelica, Georgia, serif; color: var(--primary); font-size: 16px; }
+  .tableau .wait { position: relative; }
+  .tableau .wait::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: var(--tint-strong); }
+  .tableau .legend { display: none; }
+
+  @media (max-width: 767px) {
+    .tableau .ing { width: 11rem; }
+    .tableau .card { width: 40px; padding: 8px 0; box-shadow: none; border: 1.5px solid var(--line); }
+    .tableau .nav { display: none; }
+    .tableau .card .lbl { display: none; }
+    .tableau .card.sel { border-color: var(--primary); box-shadow: 0 0 0 2px var(--tint-strong); }
+    .tableau .legend { display: grid; gap: 2px; list-style: none; margin: 14px 0 0; padding: 0; }
+    .tableau .legend button { display: flex; gap: 10px; align-items: flex-start; width: 100%; text-align: left; font: inherit; font-size: 16px;
+      line-height: 1.35; color: var(--ink); background: transparent; border: 0; border-radius: 10px; padding: 9px 10px; min-height: 44px; cursor: pointer;
+      -webkit-tap-highlight-color: transparent; }
+    .tableau .legend button small { display: block; color: var(--ink-soft); font-size: 14px; }
+    .tableau .legend button .n { margin-top: 1px; }
+    .tableau .legend button.sel { background: #fff; box-shadow: var(--lift); }
+    .tableau .legend li:last-child .lbl { font-family: gelica, Georgia, serif; color: var(--primary); font-weight: 700; }
+  }
+
+  .tableau-sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: #fff; color: #431407; border-radius: 18px 18px 0 0;
+    box-shadow: 0 -8px 28px rgba(67,20,7,.18); padding: 10px 16px calc(18px + env(safe-area-inset-bottom)); max-height: 70vh; overflow-y: auto;
+    transform: translateY(105%); visibility: hidden; transition: transform 320ms cubic-bezier(.22,1,.36,1), visibility 0s linear 320ms; }
+  .tableau-sheet.open { transform: none; visibility: visible; transition: transform 320ms cubic-bezier(.22,1,.36,1); }
+  .tableau-sheet .grab { width: 36px; height: 4px; border-radius: 2px; background: rgba(67,20,7,.15); margin: 0 auto 12px; }
+  .tableau-sheet .top { display: flex; gap: 10px; align-items: flex-start; }
+  .tableau-sheet .top > div { flex: 1; }
+  .tableau-sheet h4 { margin: 0; font-size: 19px; line-height: 1.25; font-weight: 700; }
+  .tableau-sheet .final-h { font-family: gelica, Georgia, serif; color: #F53200; }
+  .tableau-sheet .det { color: #7C4A33; font-size: 15px; margin-top: 2px; }
+  .tableau-sheet .close { flex: none; width: 44px; height: 44px; margin: -8px -8px 0 0; display: grid; place-items: center; border: 0; background: transparent;
+    color: #7C4A33; border-radius: 50%; cursor: pointer; }
+  .tableau-sheet .uses { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 4px; }
+  .tableau-sheet .uses span { border: 1px solid rgba(67,20,7,.13); border-radius: 12px; padding: 5px 10px; font-size: 14px; background: #FFF7ED; }
+  .tableau-sheet .uses b { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .tableau-sheet .uses .part { color: #7C4A33; font-style: italic; }
+  .tableau-sheet .uses span.step { border-style: dashed; border-color: rgba(245,50,0,.32); color: #B32600; font-weight: 600; }
+  .tableau-sheet .n { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 50%; border: 2px solid #F53200;
+    color: #B32600; font-size: 12px; font-weight: 700; margin-top: 1px; font-variant-numeric: tabular-nums; }
+  .tableau-sheet .n.final { background: #C22A00; border-color: #C22A00; color: #fff; }
+  @media (min-width: 768px) { .tableau-sheet { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .tableau, .tableau *, .tableau-sheet, html.tableau-anim #recipe-layout { transition: none !important; animation: none !important; } }
+  [data-view="tableau"] #recipe-ingredients-list, [data-view="tableau"] .tableau-hide { display: none !important; }
+  [data-view="liste"] .tableau { display: none; }
+</style>
+<div class="tableau" id="recipe-tableau" data-scale-scope="{{ page.path }}" hidden>
+  <div class="top-row"><div class="setup"></div>
+    <div class="nav" hidden>
+      <button type="button" class="prev" aria-label="Étapes précédentes"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button type="button" class="next" aria-label="Étapes suivantes"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+  </div>
+  <div class="tableau-scroll"><div class="tableau-board" role="table" aria-label="Recette en tableau"></div></div>
+  <ol class="legend" aria-label="Étapes"></ol>
+</div>
+<div class="tableau-sheet" id="recipe-tableau-sheet" role="dialog" aria-modal="false" aria-labelledby="recipe-tableau-sheet-title"></div>
+<script type="application/json" id="recipe-tableau-data">{"steps":{{ tb_steps.steps | jsonify }},"lines":{{ page.ingredients | jsonify }},"scaling":{{ site.data.scaling[page.path] | jsonify }}}</script>
+<script>
+(function () {
+  var root = document.getElementById("recipe-tableau");
+  var sheet = document.getElementById("recipe-tableau-sheet");
+  var data;
+  try { data = JSON.parse(document.getElementById("recipe-tableau-data").textContent); } catch (e) { return; }
+  var KEY = "recipe-view";
+  var PHONE = window.matchMedia("(max-width: 767px)");
+
+  // Same normalisation as `clean()` in scripts/generate_ingredient_links.py.
+  function clean(s) { return String(s).replace(/&nbsp;/g, " ").replace(/ /g, " ").replace(/[’‘]/g, "'").trim(); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function plain(s) { return clean(s).replace(/\*\*|__/g, "").replace(/(^|\s)[*_](\S[^*_]*)[*_]/g, "$1$2"); }
+  function detail(s) { return s.detail ? "<small>" + esc(s.detail) + "</small>" : ""; }
+
+  var lineIndex = {};
+  data.lines.forEach(function (l, i) { if (typeof l === "string") lineIndex[clean(l)] = i; });
+
+  // Bold the line's quantity, using the scaler's own token so the stepper can still find it.
+  var scaling = data.scaling || {};
+  function chip(ref, idx) {
+    var text = plain(ref.line);
+    var tok = scaling.ing && scaling.ing[idx] && scaling.ing[idx][0];
+    if (ref.qty && tok) text = text.replace(tok.m, ref.qty);
+    var html = esc(text);
+    var m = ref.qty || (tok && tok.m);
+    var at = m ? text.indexOf(m) : -1;
+    if (at >= 0) html = esc(text.slice(0, at)) + "<b>" + esc(m) + "</b>" + esc(text.slice(at + m.length));
+    if (ref.part) html += ' <span class="part">· ' + esc(ref.part) + "</span>";
+    return html;
+  }
+
+  var steps = data.steps || [];
+  var main = steps.filter(function (s) { return !s.before; });
+  var before = steps.filter(function (s) { return s.before; });
+  if (!main.length) return;
+  var byId = {};
+  main.forEach(function (s) { byId[s.id] = s; });
+
+  // Depth-first from the final step: rows in input order, each step spanning its subtree's rows.
+  var rows = [], acts = {};
+  (function visit(s) {
+    var lo = rows.length, col = 1, own = [];
+    (s.inputs || []).forEach(function (ref) {
+      if (typeof ref === "string") {
+        if (!byId[ref]) return;
+        visit(byId[ref]);
+        col = Math.max(col, acts[ref].col + 1);
+      } else if (ref && ref.line) {
+        own.push(rows.length);
+        rows.push(ref);
+      }
+    });
+    acts[s.id] = { step: s, col: col, a: lo, b: Math.max(lo, rows.length - 1), own: own };
+  })(main[main.length - 1]);
+
+  var list = Object.keys(acts).map(function (k) { return acts[k]; });
+  var cols = Math.max.apply(null, list.map(function (x) { return x.col; }));
+  // Reading order: column by column, top to bottom.
+  list.sort(function (x, y) { return x.col - y.col || x.a - y.a; });
+  list.forEach(function (x, n) { x.n = n + 1; x.final = x.col === cols; });
+
+  root.querySelector(".setup").innerHTML = before.map(function (s) {
+    return "<span>" + esc(s.label) + (s.detail ? "<small>" + esc(s.detail) + "</small>" : "") + "</span>";
+  }).join("");
+
+  var h = "", covered = {};
+  rows.forEach(function (ref, i) {
+    var idx = lineIndex[clean(ref.line)];
+    // A qty split no longer carries the line's own quantity, so the scaler can't rescale it.
+    var scale = idx !== undefined && !ref.qty ? ' data-scale-ing="' + idx + '"' : "";
+    h += '<div class="ing" role="rowheader" data-row="' + i + '"' + scale + ' style="grid-row:' + (i + 1) + ';grid-column:1"><span class="chip">' + chip(ref, idx) + "</span></div>";
+  });
+  list.forEach(function (x) {
+    for (var r = x.a; r <= x.b; r++) covered[x.col + ":" + r] = true;
+    var leaf = !(x.step.inputs || []).some(function (ref) { return typeof ref === "string"; });
+    var cls = (x.final ? " final" : "") + (leaf && !x.final ? " leaf" : "");
+    h += '<div class="slot" style="grid-row:' + (x.a + 1) + "/" + (x.b + 2) + ";grid-column:" + (x.col + 1) + '">' +
+      '<button type="button" class="card' + cls + '" data-id="' + esc(x.step.id) + '" aria-label="Étape ' + x.n + " : " + esc(x.step.label) + '">' +
+      '<span class="n" aria-hidden="true">' + x.n + '</span><span class="lbl">' + esc(x.step.label) + detail(x.step) + "</span></button></div>";
+  });
+  rows.forEach(function (_, i) {
+    for (var c = 1; c <= cols; c++) if (!covered[c + ":" + i])
+      h += '<div class="wait" aria-hidden="true" style="grid-row:' + (i + 1) + ";grid-column:" + (c + 1) + '"></div>';
+  });
+  var board = root.querySelector(".tableau-board");
+  board.style.gridTemplateColumns = "auto repeat(" + cols + ", auto)";
+  board.innerHTML = h;
+
+  root.querySelector(".legend").innerHTML = list.map(function (x) {
+    return '<li><button type="button" data-id="' + esc(x.step.id) + '" aria-haspopup="dialog"><span class="n' + (x.final ? " final" : "") + '" aria-hidden="true">' + x.n +
+      '</span><span><span class="lbl">' + esc(x.step.label) + "</span>" + detail(x.step) + "</span></button></li>";
+  }).join("");
+
+  var sc = root.querySelector(".tableau-scroll");
+  var nav = root.querySelector(".nav"), prev = nav.querySelector(".prev"), next = nav.querySelector(".next");
+  var REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)");
+  function updateNav() {
+    var max = sc.scrollWidth - sc.clientWidth;
+    var over = max > 2;
+    nav.hidden = !over;
+    sc.classList.toggle("can-drag", over);
+    sc.classList.toggle("scrolled", sc.scrollLeft > 2);
+    sc.classList.toggle("more", over && sc.scrollLeft < max - 2);
+    prev.disabled = sc.scrollLeft <= 2;
+    next.disabled = sc.scrollLeft >= max - 2;
+  }
+  sc.addEventListener("scroll", updateNav, { passive: true });
+  if (window.ResizeObserver) new ResizeObserver(updateNav).observe(sc); else addEventListener("resize", updateNav);
+  // One press moves most of the visible step area; the pinned ingredient column stays.
+  function page(dir) {
+    var pinned = board.querySelector(".ing");
+    var step = Math.max(120, (sc.clientWidth - (pinned ? pinned.offsetWidth : 0)) * 0.8);
+    sc.scrollBy({ left: dir * step, behavior: REDUCED.matches ? "auto" : "smooth" });
+  }
+  prev.addEventListener("click", function () { page(-1); });
+  next.addEventListener("click", function () { page(1); });
+
+  // Mouse drag to scroll. A press that moves less than 5 px is still a click on a step.
+  var drag = null, dragged = false;
+  sc.addEventListener("pointerdown", function (e) {
+    if (e.pointerType !== "mouse" || e.button !== 0 || sc.scrollWidth <= sc.clientWidth) return;
+    drag = { x: e.clientX, left: sc.scrollLeft };
+    dragged = false;
+  });
+  addEventListener("pointermove", function (e) {
+    if (!drag) return;
+    var dx = e.clientX - drag.x;
+    if (!dragged && Math.abs(dx) < 5) return;
+    if (!dragged) { dragged = true; sc.classList.add("dragging"); }
+    sc.scrollLeft = drag.left - dx;
+  });
+  addEventListener("pointerup", function () { if (!drag) return; drag = null; sc.classList.remove("dragging"); });
+  sc.addEventListener("click", function (e) { if (dragged) { e.stopPropagation(); e.preventDefault(); dragged = false; } }, true);
+
+  // Selecting a step highlights its card, its legend line and the ingredient rows it spans.
+  var current = null, opener = null;
+  function select(id) {
+    root.querySelectorAll(".sel, .hl").forEach(function (e) { e.classList.remove("sel", "hl"); });
+    current = id;
+    if (!id) return;
+    var x = acts[id];
+    root.querySelectorAll('[data-id="' + id + '"]').forEach(function (e) { e.classList.add("sel"); });
+    for (var r = x.a; r <= x.b; r++) { var row = board.querySelector('.ing[data-row="' + r + '"]'); if (row) row.classList.add("hl"); }
+  }
+  function openSheet(id, keyboard) {
+    var x = acts[id], s = x.step;
+    var uses = (s.inputs || []).map(function (ref) {
+      if (typeof ref === "string") return acts[ref] ? '<span class="step">étape ' + acts[ref].n + "</span>" : "";
+      return "";
+    });
+    // Ingredient chips copied from the grid, so they carry the stepper's current quantities.
+    x.own.forEach(function (r) {
+      var row = board.querySelector('.ing[data-row="' + r + '"] .chip');
+      if (row) uses.push("<span>" + row.innerHTML + "</span>");
+    });
+    sheet.innerHTML = '<div class="grab" aria-hidden="true"></div><div class="top"><span class="n' + (x.final ? " final" : "") + '" aria-hidden="true">' + x.n + "</span><div>" +
+      '<h4 id="recipe-tableau-sheet-title"' + (x.final ? ' class="final-h"' : "") + ">" + esc(s.label) + "</h4>" +
+      (s.detail ? '<div class="det">' + esc(s.detail) + "</div>" : "") + "</div>" +
+      '<button type="button" class="close" aria-label="Fermer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
+      (uses.join("") ? '<div class="uses">' + uses.join("") + "</div>" : "");
+    sheet.classList.add("open");
+    // Move focus into the sheet for keyboard users only; a tap keeps its place.
+    if (keyboard) sheet.querySelector(".close").focus({ preventScroll: true });
+  }
+  function closeSheet() {
+    if (!sheet.classList.contains("open")) return;
+    sheet.classList.remove("open");
+    select(null);
+    if (opener) opener.focus({ preventScroll: true });
+    opener = null;
+  }
+  root.addEventListener("click", function (e) {
+    var t = e.target.closest("[data-id]");
+    if (!t) return;
+    var id = t.getAttribute("data-id");
+    if (PHONE.matches) {
+      if (current === id && sheet.classList.contains("open")) { closeSheet(); return; }
+      opener = t;
+      select(id);
+      openSheet(id, e.detail === 0);
+    } else {
+      select(current === id ? null : id);
+    }
+  });
+  sheet.addEventListener("click", function (e) { if (e.target.closest(".close")) closeSheet(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closeSheet(); select(null); } });
+  document.addEventListener("click", function (e) {
+    if (sheet.classList.contains("open") && !sheet.contains(e.target) && !root.contains(e.target)) closeSheet();
+  });
+  PHONE.addEventListener && PHONE.addEventListener("change", function () { closeSheet(); select(null); });
+
+  // The directions block comes after this script in the page, so mark it once parsed.
+  function markDirections() {
+    var dirs = document.getElementById("recipe-directions");
+    var ul = dirs && dirs.querySelector('[itemprop="recipeInstructions"]');
+    if (!ul) return;
+    if (ul.tagName === "UL") {
+      ul.classList.add("tableau-hide");
+      var t = ul.previousElementSibling;
+      if (t && t.tagName === "H2") t.classList.add("tableau-hide");
+      return;
+    }
+    var on = false;
+    Array.prototype.forEach.call(ul.children, function (el) {
+      if (el.tagName === "H2") on = /pr[ée]paration/i.test(el.textContent);
+      if (on) el.classList.add("tableau-hide");
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", markDirections);
+  else markDirections();
+
+  // « Liste / Tableau » toggle, next to the ingredients heading. Remembered per browser.
+  var pageEl = root.closest(".post-content") || document.body;
+  var mount = document.getElementById("servings-scaler-mount");
+  var seg = document.createElement("div");
+  seg.className = "tableau-seg";
+  seg.setAttribute("role", "group");
+  seg.setAttribute("aria-label", "Affichage de la recette");
+  seg.innerHTML = '<button type="button" data-v="liste">Liste</button><button type="button" data-v="tableau">Tableau</button>';
+  if (mount && mount.parentNode) mount.parentNode.insertBefore(seg, mount); else root.parentNode.insertBefore(seg, root);
+  var layout = document.getElementById("recipe-layout");
+  if (layout) layout.addEventListener("transitionend", function (e) { if (e.target === layout) updateNav(); });
+  function setView(v, animate) {
+    var was = pageEl.getAttribute("data-view");
+    pageEl.setAttribute("data-view", v);
+    document.documentElement.setAttribute("data-recipe-view", v);
+    root.hidden = v !== "tableau";
+    if (animate && v === "tableau" && was !== "tableau") {
+      root.classList.remove("enter"); void root.offsetWidth; root.classList.add("enter");
+    }
+    updateNav();
+    if (v !== "tableau") closeSheet();
+    seg.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-v") === v); });
+    try { localStorage.setItem(KEY, v); } catch (e) {}
+  }
+  seg.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) setView(b.getAttribute("data-v"), true); });
+  var saved = "liste";
+  try { saved = localStorage.getItem(KEY) || "liste"; } catch (e) {}
+  setView(saved === "tableau" ? "tableau" : "liste", false);
+  // Only animate after the first paint, so a remembered « Tableau » opens without a slide.
+  requestAnimationFrame(function () { requestAnimationFrame(function () { document.documentElement.classList.add("tableau-anim"); }); });
+})();
+</script>
+{%- endif -%}

@@ -58,6 +58,36 @@ Canonical registry: `_data/recipe_tags.yml` — a list of `{ id, ingredient }` o
 **Cold pass** (on explicit user request: "normalise tous les tags", "fais un cold run"):
 - Walk every `.md` under `_recipes/` and `_components/`, canonicalize tag lists against `_data/recipe_tags.yml`, add new entries for genuinely new tags, rewrite `tags:` blocks with canonical `id`s, write back the registry preserving existing `ingredient` values.
 
+## Ingredient links (shopping-list ids)
+
+Every `ingredients:` line must link to at least one ingredient id of `_data/recipe_tags.yml` (`ingredient: true`). `scripts/generate_ingredient_links.py` builds `_data/ingredient_links.json`, and the `generate-ingredient-links` pre-commit hook blocks the commit on any unmatched line.
+
+**After writing or editing a recipe/component, run:**
+
+```bash
+uv run python scripts/generate_ingredient_links.py --check
+```
+
+For each reported line (`file:index: text — aucun ingrédient connu`), fix it in this order — never by editing the recipe line:
+
+1. **Alias** (preferred) — the ingredient exists under another name: append the name as written to that entry's `aliases:` (`aliases: ["patate"]` on `pommes de terre`). Case, accents, plurals and articles (`de`, `d'`, `à la`…) are ignored by the matcher.
+2. **New entry** — a genuinely new ingredient: add `{ id, ingredient: true }` following the tag rules above (ASCII, one form per concept). A product sold as such gets its own id even when its head word exists (`ail en poudre`, `beurre demi-sel`, `bouillon de poulet`).
+3. **Pin** — only for a line the matcher gets wrong: `ingredient_ids:` in the recipe's frontmatter, keyed by the line's exact text: `"3 pincées de 4 épices": [quatre-epices]`. An empty list marks a line that names no ingredient.
+
+Also check the **wrong** matches, not just the missing ones: a line linked to its head word when it names a distinct product (`ail` for « ail en poudre ») needs a new entry or alias. `--check` also fails when a pin's line no longer exists, a pin names an unknown id, or two entries claim the same name — fix the pin or the registry.
+
+`_data/recipe_tags.yml` uses CRLF line endings — keep them.
+
+## Recipe steps
+
+Every recipe and component has a step tree in `_data/steps/<slug>.yml` (drives the « Tableau » grid and the kitchen planner). After creating a recipe/component, or editing its directions or ingredient lines, write or re-extract that file following `.claude/rules/recipe-steps.md`, then run:
+
+```bash
+uv run python scripts/validate_steps.py --check
+```
+
+The `validate-steps` pre-commit hook blocks the commit when a steps file is missing, stale (directions changed since it was written) or no longer matches the ingredient lines.
+
 ## Components (sub-recipes)
 
 If the recipe references a sub-recipe (sauce, bouillon, etc.): create `_components/<snake_case>.md` with the same frontmatter/body format. List in the main recipe via `components:` using **exact titles** (e.g. `- Dashi`, `- Sauce aromatique pour Karaage`). Component filenames are snake_case from the title.

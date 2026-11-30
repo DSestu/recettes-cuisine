@@ -1,0 +1,56 @@
+# Steps for _components/creme_pralinee.md — schema: scripts/validate_steps.py
+source_hash: 7923d93419b0
+steps:
+  - id: s1
+    label: "porter à ébullition"
+    inputs:
+      - line: "35 cl de lait"
+    technique: bouillir
+    duration: 5
+  - id: s2
+    label: "fouetter jusqu'à blanchiment"
+    inputs:
+      - line: "4 jaunes d'œufs"
+      - line: "80 g de sucre"
+    technique: fouetter
+    duration: 4
+  - id: s3
+    label: "ajouter la Maïzena, mélanger"
+    inputs:
+      - s2
+      - line: "30 g de Maïzena"
+    technique: ajouter
+    duration: 1
+  - id: s4
+    label: "verser le lait en fouettant"
+    detail: "progressivement"
+    inputs: [s1, s3]
+    technique: verser
+    duration: 3
+  - id: s5
+    label: "épaissir"
+    detail: "feu moyen, en remuant"
+    inputs: [s4]
+    technique: cuire
+    active: true
+    duration: 5
+  - id: s6
+    label: "incorporer beurre et praliné"
+    detail: "hors du feu"
+    inputs:
+      - s5
+      - line: "60 g de beurre"
+      - line: "110 g de praliné"
+    technique: incorporer
+    duration: 3
+  - id: s7
+    label: "filmer, réfrigérer"
+    detail: "1 h, film au contact"
+    inputs: [s6]
+    technique: refrigerer
+    duration: 60
+  - id: s8
+    label: "fouetter pour assouplir"
+    inputs: [s7]
+    technique: fouetter
+    duration: 2

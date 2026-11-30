@@ -1,0 +1,40 @@
+# Steps for _recipes/crepes_broquet.md — schema: scripts/validate_steps.py
+source_hash: 9ab9ba1d33b2
+steps:
+  - id: s1
+    label: "mélanger"
+    inputs:
+      - line: "450 g de farine"
+      - line: "2 c. à soupe de sucre en poudre"
+      - line: "1 sachet de sucre vanillé"
+      - line: "1 sachet de levure chimique"
+      - { line: "4 œufs", part: jaunes }
+      - { line: "4 œufs", part: 2 blancs }
+    technique: melanger
+    duration: 3
+  - id: s2
+    label: "incorporer le lait"
+    detail: "petit à petit"
+    inputs:
+      - s1
+      - line: "1 L de lait"
+    technique: incorporer
+    duration: 4
+  - id: s3
+    label: "battre 2 blancs en neige"
+    inputs:
+      - { line: "4 œufs", part: 2 blancs restants }
+    technique: monter
+    duration: 5
+  - id: s4
+    label: "incorporer les blancs"
+    detail: "délicatement"
+    inputs: [s2, s3]
+    technique: incorporer
+    duration: 2
+  - id: s5
+    label: "laisser reposer"
+    detail: "1 à 2 h, température ambiante"
+    inputs: [s4]
+    technique: reposer
+    duration: 90

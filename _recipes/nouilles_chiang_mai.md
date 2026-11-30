@@ -17,7 +17,7 @@ tags:
 - lait de coco
 - ail
 - curcuma
-- oignons
+- oignon
 - oignon vert
 - coriandre
 - nuoc-mam

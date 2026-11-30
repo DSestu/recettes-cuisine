@@ -1,0 +1,19 @@
+# Steps for _components/chantilly_vanillee.md — schema: scripts/validate_steps.py
+source_hash: 73e231e24350
+steps:
+  - id: s1
+    label: "fouetter crème et vanille"
+    detail: "jusqu'à épaississement"
+    inputs:
+      - line: "12,5 cl de crème fleurette"
+      - line: "1/8 c. à café d'extrait de vanille"
+    technique: fouetter
+    duration: 4
+  - id: s2
+    label: "ajouter le sucre glace"
+    detail: "progressivement, jusqu'à fermeté"
+    inputs:
+      - s1
+      - line: "12 g de sucre glace"
+    technique: monter
+    duration: 4

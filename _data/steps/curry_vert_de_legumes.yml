@@ -1,0 +1,59 @@
+# Steps for _recipes/curry_vert_de_legumes.md — schema: scripts/validate_steps.py
+source_hash: 05ea5e4fd011
+steps:
+  - id: s1
+    label: "faire revenir oignon, kaffir"
+    detail: "jusqu'à oignon tendre"
+    inputs:
+      - line: "1 c. à s. d'huile d'arachide"
+      - line: "1 oignon jaune émincé"
+      - line: "3 feuilles de citron kaffir ciselées"
+    technique: revenir
+    duration: 5
+  - id: s2
+    label: "incorporer la pâte de curry"
+    detail: "sur le feu, arômes libérés"
+    inputs:
+      - s1
+      - line: "2 c. à s. de pâte de curry verte"
+    technique: incorporer
+    duration: 2
+  - id: s3
+    label: "ajouter carotte, aubergine"
+    detail: "sans couvrir, juste tendres"
+    inputs:
+      - s2
+      - line: "1 carotte en fines rondelles"
+      - line: "2 mini-aubergines en tranches fines"
+    technique: cuire
+    duration: 8
+  - id: s4
+    label: "verser le lait de coco"
+    detail: "ébullition, puis feu doux"
+    inputs:
+      - s3
+      - line: "800 ml de lait de coco"
+    technique: bouillir
+    duration: 5
+  - id: s5
+    label: "ajouter champignons, pâtisson"
+    detail: "frémir quelques minutes"
+    inputs:
+      - s4
+      - line: "100 g de champignons de Paris émincés"
+      - line: "4 pâtissons jaunes, en quartiers"
+    technique: mijoter
+    duration: 5
+  - id: s6
+    label: "ajouter le reste, frémir"
+    detail: "5 min en remuant, servir aussitôt"
+    inputs:
+      - s5
+      - line: "100 g de haricots verts coupés en deux"
+      - line: "280 g de broccolinis coupés en gros morceaux"
+      - line: "1 petit poivron rouge, en fines lamelles"
+      - line: "230 g de pousses de bambou en conserve, rincées et égouttées"
+      - line: "350 g de potiron, en tranches fines"
+    technique: mijoter
+    active: true
+    duration: 8

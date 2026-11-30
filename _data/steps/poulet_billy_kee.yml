@@ -1,0 +1,47 @@
+# Steps for _recipes/poulet_billy_kee.md — schema: scripts/validate_steps.py
+source_hash: 94b0417fe3d6
+steps:
+  - id: s1
+    label: "fouetter jusqu'à homogène"
+    inputs:
+      - line: "1 c. à c. de poivre du Sichuan"
+      - line: "4 jaunes d'œufs"
+      - line: "2 c. à s. de fécule de maïs"
+    technique: fouetter
+    duration: 3
+  - id: s2
+    label: "ajouter le poulet, remuer"
+    inputs:
+      - s1
+      - line: "1 kg de blancs de poulet"
+    technique: ajouter
+    duration: 3
+  - id: s3
+    label: "frire par petites quantités"
+    detail: "cuit et doré, égoutter"
+    inputs:
+      - s2
+      - line: "Huile végétale pour friture"
+    technique: frire
+    duration: 15
+  - id: s4
+    label: "porter à ébullition"
+    inputs:
+      - line: "60 ml de xérès sec"
+      - line: "60 ml de sauce tomate"
+      - line: "1 c. à s. de sauce d'huître"
+      - line: "1 c. à s. de vinaigre de riz"
+    technique: bouillir
+    duration: 3
+  - id: s5
+    label: "laisser mijoter"
+    detail: "2 min sans couvrir"
+    inputs: [s4]
+    technique: mijoter
+    duration: 2
+  - id: s6
+    label: "incorporer le poulet, revenir"
+    detail: "jusqu'à bien chaud"
+    inputs: [s3, s5]
+    technique: revenir
+    duration: 5

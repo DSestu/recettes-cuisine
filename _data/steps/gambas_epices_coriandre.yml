@@ -1,0 +1,30 @@
+# Steps for _recipes/gambas_epices_coriandre.md — schema: scripts/validate_steps.py
+source_hash: 2e0cbfad30fe
+steps:
+  - id: s1
+    label: "décortiquer les gambas"
+    detail: "queue intacte"
+    inputs:
+      - line: "1,5 kg de grosses gambas crues"
+    technique: eplucher
+    duration: 25
+  - id: s2
+    label: "faire dorer l'oignon"
+    detail: "huile chaude, grande poêle"
+    inputs:
+      - line: "1 gros oignon (200 g) émincé"
+      - line: "2 c. à s. d'huile végétale"
+    technique: dorer
+    duration: 5
+  - id: s3
+    label: "ajouter la pâte masala"
+    detail: "feu vif, jusqu'à ce qu'elle embaume"
+    inputs: [s2]
+    technique: ajouter
+    duration: 2
+  - id: s4
+    label: "ajouter les gambas, cuire"
+    detail: "5 min, chair bien blanche"
+    inputs: [s3, s1]
+    technique: cuire
+    duration: 5
