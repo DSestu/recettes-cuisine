@@ -9,8 +9,11 @@ Two layouts, one grid:
   to a 200 px strip (`#recipe-layout` in the layout) so the grid gets the
   room; ‹ › buttons and mouse drag scroll whatever still overflows.
 - < 768 px: cards shrink to their number and the labels move to a numbered
-  legend under the grid. Tapping a number or a legend line opens a sheet with
-  the full step and what it combines, and highlights the rows it uses.
+  legend under the grid. A bar docked at the bottom follows the current step
+  (‹ › to move, or tap a number / a legend line): full label, detail and
+  what the step combines; the grid scrolls to the step's card and its
+  ingredient rows light up. The bar shows only while the grid is on screen.
+- Tapping an ingredient lights up the steps that use it (both layouts).
 
 Data: `_data/steps/<slug>.yml` (schema: scripts/validate_steps.py), inlined
 for this page only. Grid positions are computed here from the step tree,
@@ -20,8 +23,8 @@ every step covers contiguous rows. `before` steps render as chips above.
 
 The board is built by an inline script while the page parses, before the
 deferred servings scaler runs, so its chips (`data-scale-ing` inside a
-`data-scale-scope`) rescale with the stepper like the list does; the sheet
-copies the chips' current text when it opens.
+`data-scale-scope`) rescale with the stepper like the list does; the bar
+copies the chips' current text each time it changes step.
 Needs `#recipe-ingredients-list` and `#recipe-directions` in the layout.
 {%- endcomment -%}
 {%- assign tb_slug = page.path | split: "/" | last | replace: ".md", "" -%}
@@ -37,7 +40,7 @@ Needs `#recipe-ingredients-list` and `#recipe-directions` in the layout.
     padding: 6px 14px; border-radius: 999px; cursor: pointer; min-height: 36px; }
   .tableau-seg button[aria-pressed="true"] { background: #C22A00; color: #fff; }
   .tableau-seg button:focus-visible, .tableau .card:focus-visible, .tableau .legend button:focus-visible,
-  .tableau-sheet button:focus-visible { outline: 2px solid #F53200; outline-offset: 2px; }
+  .tableau .chip:focus-visible, .tableau-dock button:focus-visible { outline: 2px solid #F53200; outline-offset: 2px; }
 
   .tableau .top-row { display: flex; align-items: flex-start; gap: 12px; margin: 0 0 12px; }
   .tableau .setup { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; }
@@ -59,20 +62,26 @@ Needs `#recipe-ingredients-list` and `#recipe-directions` in the layout.
     html[data-recipe-view="tableau"] #recipe-layout { grid-template-columns: 200px minmax(0, 1fr); }
     html.tableau-anim #recipe-layout { transition: grid-template-columns 640ms cubic-bezier(.22,1,.36,1); }
   }
-  .tableau .setup span { border: 1.5px dashed var(--wait); border-radius: 10px; padding: 6px 10px; font-size: 14px; font-weight: 600;
-    color: var(--primary-ink); background: #fff; }
-  .tableau .setup small { font-weight: 500; color: var(--ink-soft); margin-left: 4px; font-variant-numeric: tabular-nums; }
+  /* Setup steps read as a note, not as a button: they are not interactive. */
+  .tableau .setup { align-items: center; column-gap: 14px; row-gap: 4px; font-size: 14px; color: var(--ink-soft); padding-top: 4px; }
+  .tableau .setup span { display: inline-flex; align-items: center; gap: 6px; }
+  .tableau .setup svg { flex: none; color: var(--primary); }
+  .tableau .setup b { color: var(--ink); font-weight: 600; }
+  .tableau .setup small { font-size: 14px; font-variant-numeric: tabular-nums; }
 
   .tableau-scroll { overflow-x: auto; padding: 0 0 8px; scrollbar-width: thin; scrollbar-color: var(--wait) transparent; overscroll-behavior-x: contain; }
   .tableau-board { display: grid; width: max-content; min-width: 100%; font-size: 14px; line-height: 1.3; color: var(--ink); }
   /* No grid gap: cells pad themselves, so the pinned column has no see-through seams. */
   .tableau .ing { position: sticky; left: 0; z-index: 2; background: var(--paper); padding: 3px 8px 3px 0; display: flex; align-items: center; width: 13rem; }
   .tableau .scrolled .ing { box-shadow: 8px 0 10px -8px rgba(67,20,7,.28); }
-  .tableau .chip { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 5px 10px; font-size: 13px; width: 100%;
-    transition: border-color 250ms var(--ease), box-shadow 250ms var(--ease); }
+  .tableau .chip { display: block; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 5px 10px; font: inherit; font-size: 13px;
+    color: inherit; text-align: left; width: 100%; cursor: pointer; -webkit-tap-highlight-color: transparent;
+    transition: border-color 250ms var(--ease), box-shadow 250ms var(--ease), background-color 250ms var(--ease); }
   .tableau .chip b { font-weight: 700; font-variant-numeric: tabular-nums; }
   .tableau .chip .part { color: var(--ink-soft); font-style: italic; }
   .tableau .ing.hl .chip { border-color: var(--primary); box-shadow: 0 0 0 2px var(--tint-strong); }
+  .tableau .ing.pick .chip { background: #FFE4D6; border-color: var(--primary); }
+  .tableau .card.uses, .tableau .legend button.uses { background: #FFE4D6; }
   .tableau .slot { padding: 3px; display: flex; min-width: 0; }
   .tableau .card { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 6px; width: 8rem;
     background: #fff; border: 0; border-radius: 10px; box-shadow: var(--lift); padding: 10px 8px; font: inherit; font-weight: 700;
@@ -91,7 +100,14 @@ Needs `#recipe-ingredients-list` and `#recipe-directions` in the layout.
   .tableau .legend { display: none; }
 
   @media (max-width: 767px) {
-    .tableau .ing { width: 11rem; }
+    .tableau .ing { width: 152px; }
+    .tableau .chip b { display: block; }
+    /* The grid runs to the screen's right edge instead of stopping at the page margin. */
+    .tableau-scroll { margin-right: -2rem; }
+    .tableau-board::after { content: ""; grid-row: 1; grid-column: -1; width: 1rem; }
+    .tableau-head { column-gap: 8px; }
+    .tableau-head > h2 { flex-basis: 100%; }
+    .tableau-seg button { padding: 5px 10px; font-size: 13px; }
     .tableau .card { width: 40px; padding: 8px 0; box-shadow: none; border: 1.5px solid var(--line); }
     .tableau .nav { display: none; }
     .tableau .card .lbl { display: none; }
@@ -106,28 +122,36 @@ Needs `#recipe-ingredients-list` and `#recipe-directions` in the layout.
     .tableau .legend li:last-child .lbl { font-family: gelica, Georgia, serif; color: var(--primary); font-weight: 700; }
   }
 
-  .tableau-sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: #fff; color: #431407; border-radius: 18px 18px 0 0;
-    box-shadow: 0 -8px 28px rgba(67,20,7,.18); padding: 10px 16px calc(18px + env(safe-area-inset-bottom)); max-height: 70vh; overflow-y: auto;
-    transform: translateY(105%); visibility: hidden; transition: transform 320ms cubic-bezier(.22,1,.36,1), visibility 0s linear 320ms; }
-  .tableau-sheet.open { transform: none; visibility: visible; transition: transform 320ms cubic-bezier(.22,1,.36,1); }
-  .tableau-sheet .grab { width: 36px; height: 4px; border-radius: 2px; background: rgba(67,20,7,.15); margin: 0 auto 12px; }
-  .tableau-sheet .top { display: flex; gap: 10px; align-items: flex-start; }
-  .tableau-sheet .top > div { flex: 1; }
-  .tableau-sheet h4 { margin: 0; font-size: 19px; line-height: 1.25; font-weight: 700; }
-  .tableau-sheet .final-h { font-family: gelica, Georgia, serif; color: #F53200; }
-  .tableau-sheet .det { color: #7C4A33; font-size: 15px; margin-top: 2px; }
-  .tableau-sheet .close { flex: none; width: 44px; height: 44px; margin: -8px -8px 0 0; display: grid; place-items: center; border: 0; background: transparent;
-    color: #7C4A33; border-radius: 50%; cursor: pointer; }
-  .tableau-sheet .uses { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 4px; }
-  .tableau-sheet .uses span { border: 1px solid rgba(67,20,7,.13); border-radius: 12px; padding: 5px 10px; font-size: 14px; background: #FFF7ED; }
-  .tableau-sheet .uses b { font-weight: 700; font-variant-numeric: tabular-nums; }
-  .tableau-sheet .uses .part { color: #7C4A33; font-style: italic; }
-  .tableau-sheet .uses span.step { border-style: dashed; border-color: rgba(245,50,0,.32); color: #B32600; font-weight: 600; }
-  .tableau-sheet .n { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 50%; border: 2px solid #F53200;
-    color: #B32600; font-size: 12px; font-weight: 700; margin-top: 1px; font-variant-numeric: tabular-nums; }
-  .tableau-sheet .n.final { background: #C22A00; border-color: #C22A00; color: #fff; }
-  @media (min-width: 768px) { .tableau-sheet { display: none; } }
-  @media (prefers-reduced-motion: reduce) { .tableau, .tableau *, .tableau-sheet, html.tableau-anim #recipe-layout { transition: none !important; animation: none !important; } }
+  .tableau-dock { position: fixed; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom) + var(--tb-lift, 0px)); z-index: 60;
+    background: #fff; color: #431407; border-radius: 18px; padding: 10px 12px 12px 14px;
+    box-shadow: 0 10px 30px rgba(67,20,7,.22), 0 1px 2px rgba(67,20,7,.08);
+    transition: bottom 250ms ease, transform 320ms cubic-bezier(.22,1,.36,1), opacity 200ms ease; }
+  .tableau-dock[hidden] { display: block; transform: translateY(calc(100% + 24px)); opacity: 0; pointer-events: none; visibility: hidden;
+    transition: transform 320ms cubic-bezier(.22,1,.36,1), opacity 200ms ease, visibility 0s linear 320ms; }
+  .tableau-dock .row { display: flex; align-items: center; gap: 10px; }
+  .tableau-dock .count { flex: 1; font-size: 13px; color: #7C4A33; font-variant-numeric: tabular-nums; }
+  .tableau-dock .arrows { display: flex; gap: 6px; }
+  .tableau-dock .arrows button { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid rgba(67,20,7,.13);
+    background: #fff; color: #B32600; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .tableau-dock .arrows button:disabled { opacity: .35; cursor: default; }
+  .tableau-dock h4 { margin: 6px 0 0; font-size: 18px; line-height: 1.25; font-weight: 700; }
+  .tableau-dock h4.final-h { font-family: gelica, Georgia, serif; color: #F53200; }
+  .tableau-dock .det { color: #7C4A33; font-size: 14px; margin-top: 2px; }
+  .tableau-dock .uses { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; max-height: 5.5rem; overflow-y: auto; }
+  .tableau-dock .uses span { border: 1px solid rgba(67,20,7,.13); border-radius: 12px; padding: 4px 10px; font-size: 13.5px; background: #FFF7ED; }
+  .tableau-dock .uses b { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .tableau-dock .uses .part { color: #7C4A33; font-style: italic; }
+  .tableau-dock .uses span.step { border-style: dashed; border-color: rgba(245,50,0,.32); color: #B32600; font-weight: 600; }
+  .tableau-dock .n { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 50%; border: 2px solid #F53200;
+    color: #B32600; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .tableau-dock .n.final { background: #C22A00; border-color: #C22A00; color: #fff; }
+  @media (min-width: 768px) { .tableau-dock { display: none !important; } }
+  @media (max-width: 767px) {
+    /* The search button would sit on the bar; it steps aside while the bar is shown. */
+    html.tableau-dock-on a[title="Recherche avancée"] { opacity: 0; pointer-events: none; transform: scale(.8); }
+    html.tableau-dock-on .tableau { padding-bottom: 12rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .tableau, .tableau *, .tableau-dock, html.tableau-anim #recipe-layout { transition: none !important; animation: none !important; } }
   [data-view="tableau"] #recipe-ingredients-list, [data-view="tableau"] .tableau-hide { display: none !important; }
   [data-view="liste"] .tableau { display: none; }
 </style>
@@ -141,12 +165,12 @@ Needs `#recipe-ingredients-list` and `#recipe-directions` in the layout.
   <div class="tableau-scroll"><div class="tableau-board" role="table" aria-label="Recette en tableau"></div></div>
   <ol class="legend" aria-label="Étapes"></ol>
 </div>
-<div class="tableau-sheet" id="recipe-tableau-sheet" role="dialog" aria-modal="false" aria-labelledby="recipe-tableau-sheet-title"></div>
+<div class="tableau-dock" id="recipe-tableau-dock" role="region" aria-label="Étape en cours" hidden></div>
 <script type="application/json" id="recipe-tableau-data">{"steps":{{ tb_steps.steps | jsonify }},"lines":{{ page.ingredients | jsonify }},"scaling":{{ site.data.scaling[page.path] | jsonify }}}</script>
 <script>
 (function () {
   var root = document.getElementById("recipe-tableau");
-  var sheet = document.getElementById("recipe-tableau-sheet");
+  var dock = document.getElementById("recipe-tableau-dock");
   var data;
   try { data = JSON.parse(document.getElementById("recipe-tableau-data").textContent); } catch (e) { return; }
   var KEY = "recipe-view";
@@ -205,8 +229,11 @@ Needs `#recipe-ingredients-list` and `#recipe-directions` in the layout.
   list.sort(function (x, y) { return x.col - y.col || x.a - y.a; });
   list.forEach(function (x, n) { x.n = n + 1; x.final = x.col === cols; });
 
+  var ICON_OVEN = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg>';
+  var ICON_PREP = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16a8 8 0 0 1-16 0Z"/><path d="M8 7c0-1 1-2 2-2M12 7c0-1 1-2 2-2"/></svg>';
   root.querySelector(".setup").innerHTML = before.map(function (s) {
-    return "<span>" + esc(s.label) + (s.detail ? "<small>" + esc(s.detail) + "</small>" : "") + "</span>";
+    return "<span>" + (s.technique === "prechauffer" ? ICON_OVEN : ICON_PREP) + "<b>" + esc(s.label) + "</b>" +
+      (s.detail ? "<small>" + esc(s.detail) + "</small>" : "") + "</span>";
   }).join("");
 
   var h = "", covered = {};
@@ -214,7 +241,7 @@ Needs `#recipe-ingredients-list` and `#recipe-directions` in the layout.
     var idx = lineIndex[clean(ref.line)];
     // A qty split no longer carries the line's own quantity, so the scaler can't rescale it.
     var scale = idx !== undefined && !ref.qty ? ' data-scale-ing="' + idx + '"' : "";
-    h += '<div class="ing" role="rowheader" data-row="' + i + '"' + scale + ' style="grid-row:' + (i + 1) + ';grid-column:1"><span class="chip">' + chip(ref, idx) + "</span></div>";
+    h += '<div class="ing" role="rowheader" data-row="' + i + '"' + scale + ' style="grid-row:' + (i + 1) + ';grid-column:1"><button type="button" class="chip" title="Voir les étapes qui l’utilisent">' + chip(ref, idx) + "</button></div>";
   });
   list.forEach(function (x) {
     for (var r = x.a; r <= x.b; r++) covered[x.col + ":" + r] = true;
@@ -233,7 +260,7 @@ Needs `#recipe-ingredients-list` and `#recipe-directions` in the layout.
   board.innerHTML = h;
 
   root.querySelector(".legend").innerHTML = list.map(function (x) {
-    return '<li><button type="button" data-id="' + esc(x.step.id) + '" aria-haspopup="dialog"><span class="n' + (x.final ? " final" : "") + '" aria-hidden="true">' + x.n +
+    return '<li><button type="button" data-id="' + esc(x.step.id) + '"><span class="n' + (x.final ? " final" : "") + '" aria-hidden="true">' + x.n +
       '</span><span><span class="lbl">' + esc(x.step.label) + "</span>" + detail(x.step) + "</span></button></li>";
   }).join("");
 
@@ -279,61 +306,107 @@ Needs `#recipe-ingredients-list` and `#recipe-directions` in the layout.
   sc.addEventListener("click", function (e) { if (dragged) { e.stopPropagation(); e.preventDefault(); dragged = false; } }, true);
 
   // Selecting a step highlights its card, its legend line and the ingredient rows it spans.
-  var current = null, opener = null;
+  var current = null;
+  function clear() { root.querySelectorAll(".sel, .hl, .uses, .pick").forEach(function (e) { e.classList.remove("sel", "hl", "uses", "pick"); }); }
   function select(id) {
-    root.querySelectorAll(".sel, .hl").forEach(function (e) { e.classList.remove("sel", "hl"); });
+    clear();
     current = id;
     if (!id) return;
     var x = acts[id];
     root.querySelectorAll('[data-id="' + id + '"]').forEach(function (e) { e.classList.add("sel"); });
     for (var r = x.a; r <= x.b; r++) { var row = board.querySelector('.ing[data-row="' + r + '"]'); if (row) row.classList.add("hl"); }
   }
-  function openSheet(id, keyboard) {
-    var x = acts[id], s = x.step;
+  // Tapping an ingredient shows every step that uses it.
+  function pick(row) {
+    clear();
+    current = null;
+    var r = +row.getAttribute("data-row");
+    row.classList.add("pick");
+    list.forEach(function (x) {
+      if (x.own.indexOf(r) >= 0) root.querySelectorAll('[data-id="' + x.step.id + '"]').forEach(function (e) { e.classList.add("uses"); });
+    });
+  }
+  function smooth() { return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"; }
+  // Bring the step's card into the grid's visible area, right of the pinned ingredient column.
+  function revealCard(id) {
+    var card = board.querySelector('.card[data-id="' + id + '"]');
+    var pinned = board.querySelector(".ing");
+    if (!card || !pinned) return;
+    // Positions in the scroll area's own coordinates (offsetLeft would be relative to the page column).
+    var r = card.parentElement.getBoundingClientRect(), box = sc.getBoundingClientRect();
+    var left = r.left - box.left + sc.scrollLeft, pin = pinned.offsetWidth;
+    if (left < sc.scrollLeft + pin || left + r.width > sc.scrollLeft + sc.clientWidth)
+      sc.scrollTo({ left: Math.max(0, left - pin - 16), behavior: smooth() });
+  }
+  // Keep the touched legend line above the bar.
+  function keepAbove(el) {
+    if (dock.hidden) return;
+    var limit = dock.getBoundingClientRect().top - 12, bottom = el.getBoundingClientRect().bottom;
+    if (bottom > limit) window.scrollBy({ top: bottom - limit, behavior: smooth() });
+  }
+
+  // Phone: the bar that follows the current step.
+  var ARROW_L = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
+  var ARROW_R = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+  function renderDock(id) {
+    var x = acts[id] || list[0], s = x.step, k = list.indexOf(x);
     var uses = (s.inputs || []).map(function (ref) {
-      if (typeof ref === "string") return acts[ref] ? '<span class="step">étape ' + acts[ref].n + "</span>" : "";
-      return "";
+      return typeof ref === "string" && acts[ref] ? '<span class="step">étape ' + acts[ref].n + "</span>" : "";
     });
-    // Ingredient chips copied from the grid, so they carry the stepper's current quantities.
+    // Chips copied from the grid, so they carry the stepper's current quantities.
     x.own.forEach(function (r) {
-      var row = board.querySelector('.ing[data-row="' + r + '"] .chip');
-      if (row) uses.push("<span>" + row.innerHTML + "</span>");
+      var c = board.querySelector('.ing[data-row="' + r + '"] .chip');
+      if (c) uses.push("<span>" + c.innerHTML + "</span>");
     });
-    sheet.innerHTML = '<div class="grab" aria-hidden="true"></div><div class="top"><span class="n' + (x.final ? " final" : "") + '" aria-hidden="true">' + x.n + "</span><div>" +
-      '<h4 id="recipe-tableau-sheet-title"' + (x.final ? ' class="final-h"' : "") + ">" + esc(s.label) + "</h4>" +
-      (s.detail ? '<div class="det">' + esc(s.detail) + "</div>" : "") + "</div>" +
-      '<button type="button" class="close" aria-label="Fermer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
+    dock.setAttribute("data-step", s.id);
+    dock.innerHTML = '<div class="row"><span class="n' + (x.final ? " final" : "") + '" aria-hidden="true">' + x.n + "</span>" +
+      '<span class="count">Étape ' + x.n + " sur " + list.length + "</span>" +
+      '<span class="arrows"><button type="button" data-go="-1" aria-label="Étape précédente"' + (k === 0 ? " disabled" : "") + ">" + ARROW_L + "</button>" +
+      '<button type="button" data-go="1" aria-label="Étape suivante"' + (k === list.length - 1 ? " disabled" : "") + ">" + ARROW_R + "</button></span></div>" +
+      '<h4 aria-live="polite"' + (x.final ? ' class="final-h"' : "") + ">" + esc(s.label) + "</h4>" +
+      (s.detail ? '<div class="det">' + esc(s.detail) + "</div>" : "") +
       (uses.join("") ? '<div class="uses">' + uses.join("") + "</div>" : "");
-    sheet.classList.add("open");
-    // Move focus into the sheet for keyboard users only; a tap keeps its place.
-    if (keyboard) sheet.querySelector(".close").focus({ preventScroll: true });
   }
-  function closeSheet() {
-    if (!sheet.classList.contains("open")) return;
-    sheet.classList.remove("open");
-    select(null);
-    if (opener) opener.focus({ preventScroll: true });
-    opener = null;
+  function goTo(id, fromLegend) {
+    select(id);
+    if (!PHONE.matches) return;
+    renderDock(id);
+    revealCard(id);
+    if (fromLegend) keepAbove(fromLegend);
   }
+  dock.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-go]");
+    if (!b || b.disabled) return;
+    var k = list.indexOf(acts[dock.getAttribute("data-step")] || list[0]) + +b.getAttribute("data-go");
+    if (list[k]) goTo(list[k].step.id, null);
+  });
+
   root.addEventListener("click", function (e) {
+    var c = e.target.closest(".chip");
+    if (c) { pick(c.closest(".ing")); return; }
     var t = e.target.closest("[data-id]");
     if (!t) return;
     var id = t.getAttribute("data-id");
-    if (PHONE.matches) {
-      if (current === id && sheet.classList.contains("open")) { closeSheet(); return; }
-      opener = t;
-      select(id);
-      openSheet(id, e.detail === 0);
-    } else {
-      select(current === id ? null : id);
-    }
+    if (!PHONE.matches && current === id) { select(null); return; }
+    goTo(id, t.closest(".legend") ? t : null);
   });
-  sheet.addEventListener("click", function (e) { if (e.target.closest(".close")) closeSheet(); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closeSheet(); select(null); } });
-  document.addEventListener("click", function (e) {
-    if (sheet.classList.contains("open") && !sheet.contains(e.target) && !root.contains(e.target)) closeSheet();
-  });
-  PHONE.addEventListener && PHONE.addEventListener("change", function () { closeSheet(); select(null); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !PHONE.matches) select(null); });
+
+  // The bar shows on phones only while the Tableau view is on and the grid is on screen.
+  var inView = false;
+  function updateDock() {
+    var on = PHONE.matches && inView && pageEl.getAttribute("data-view") === "tableau";
+    if (on && dock.hidden) { if (!current) select(list[0].step.id); renderDock(current || list[0].step.id); }
+    dock.hidden = !on;
+    document.documentElement.classList.toggle("tableau-dock-on", on);
+  }
+  if (window.IntersectionObserver) new IntersectionObserver(function (es) { inView = es[0].isIntersecting; updateDock(); }).observe(root);
+  else inView = true;
+  if (PHONE.addEventListener) PHONE.addEventListener("change", function () { select(null); updateDock(); });
+  // Rise above the site's bottom navigation when it slides in.
+  var siteNav = document.querySelector("nav.mobile-nav");
+  function lift() { dock.style.setProperty("--tb-lift", siteNav && siteNav.classList.contains("nav-visible") ? siteNav.offsetHeight + "px" : "0px"); }
+  if (siteNav && window.MutationObserver) { new MutationObserver(lift).observe(siteNav, { attributes: true, attributeFilter: ["class"] }); lift(); }
 
   // The directions block comes after this script in the page, so mark it once parsed.
   function markDirections() {
@@ -363,7 +436,8 @@ Needs `#recipe-ingredients-list` and `#recipe-directions` in the layout.
   seg.setAttribute("role", "group");
   seg.setAttribute("aria-label", "Affichage de la recette");
   seg.innerHTML = '<button type="button" data-v="liste">Liste</button><button type="button" data-v="tableau">Tableau</button>';
-  if (mount && mount.parentNode) mount.parentNode.insertBefore(seg, mount); else root.parentNode.insertBefore(seg, root);
+  if (mount && mount.parentNode) { mount.parentNode.insertBefore(seg, mount); mount.parentNode.classList.add("tableau-head"); }
+  else root.parentNode.insertBefore(seg, root);
   var layout = document.getElementById("recipe-layout");
   if (layout) layout.addEventListener("transitionend", function (e) { if (e.target === layout) updateNav(); });
   function setView(v, animate) {
@@ -375,7 +449,8 @@ Needs `#recipe-ingredients-list` and `#recipe-directions` in the layout.
       root.classList.remove("enter"); void root.offsetWidth; root.classList.add("enter");
     }
     updateNav();
-    if (v !== "tableau") closeSheet();
+    updateDock();
+    if (v !== "tableau") select(null);
     seg.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-v") === v); });
     try { localStorage.setItem(KEY, v); } catch (e) {}
   }
